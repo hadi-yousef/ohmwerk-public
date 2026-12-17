@@ -132,7 +132,9 @@ async function ohmApiSelbst(req, res, url, teile, { eigeneSeite }) {
       const x = await koerper(req);
       if (!x.analyse || typeof x.analyse !== 'object') return json(res, { fehler: 'analyse fehlt (Objekt mit art: op, dc, tran oder ac).' }, 400);
       if (!x.id && !x.aufbau) return json(res, { fehler: 'id oder aufbau fehlt.' }, 400);
-      const ergebnis = await O.simulieren(x.id ?? null, { aufbau: x.aufbau ?? null, analyse: x.analyse, optionen: x.optionen });
+      const voll = await O.simulieren(x.id ?? null, { aufbau: x.aufbau ?? null, analyse: x.analyse, optionen: x.optionen });
+      // Agenten bekommen höchstens x.punkte Punkte je Reihe (Vorgabe 100), mit antwort: "voll" alle (O.reihenKuerzen)
+      const ergebnis = vomAgenten(req) && x.antwort !== 'voll' ? O.reihenKuerzen(voll, x.punkte ?? O.REIHEN_AGENT) : voll;
       return json(res, { ergebnis, ...(x.id ? { zeige: x.id } : {}) });
     }
     if (a === 'datenblatt' && id) {

@@ -7,7 +7,7 @@ Mensch und KI-Agent (Claude Code oder Codex) arbeiten live am selben Aufbau in b
 <p align="center">
   <a href="docs/medien/ohmwerk-demo.mp4"><img src="docs/medien/ohmwerk-demo-vorschau.webp" width="880" alt="Ohmwerk in Bewegung: Leitungen auf der Lötseite einer Lochrasterplatine, danach ein NE555 im Zeitbereich mit Oszilloskop und Potentialen"></a>
   <br>
-  <a href="docs/medien/ohmwerk-demo.mp4"><b>▶ Überblick (50 s)</b></a> · <a href="docs/medien/ohmwerk-agent-chat.mp4"><b>▶ Agent-Chat (1:49, HD)</b></a>
+  <a href="docs/medien/ohmwerk-demo.mp4"><b>▶ Überblick (1:13, vertont)</b></a> · <a href="docs/medien/ohmwerk-agent-chat-555.mp4"><b>▶ Agent-Chat: 555-Blinker (2:17, vertont)</b></a> · <a href="docs/medien/ohmwerk-agent-chat.mp4"><b>▶ Agent-Chat mit Claude Code (1:49)</b></a>
 </p>
 
 ## Auf einen Blick
@@ -22,9 +22,10 @@ Mensch und KI-Agent (Claude Code oder Codex) arbeiten live am selben Aufbau in b
 
 ## Agent-Chat
 
-[![Claude Code im Agent-Chat von Ohmwerk: Antwort mit dem errechneten LED-Strom neben dem Aufbau auf der Lochrasterplatine](docs/medien/agent-chat.png)](docs/medien/ohmwerk-agent-chat.mp4)
-
-[▶ Video zum Agent-Chat (1:49, HD, MP4)](docs/medien/ohmwerk-agent-chat.mp4): Claude Code bekommt im Chat eine Bitte und fragt vor der ersten Änderung nach. Dann setzt es eine rote LED, einen Widerstand mit 470 Ω und einen 9-V-Block auf die Lochrasterplatine, zieht drei Leitungen auf der Lötseite und rechnet den LED-Strom (15,1 mA) mit Rechenweg aus. Der Agent benutzt nur die Werkzeuge der App. Wartezeiten laufen im Video schneller.
+| | |
+|---|---|
+| [![Vorbereitete Demo im Agent-Chat: ein NE555-LED-Blinker, Schritt für Schritt auf dem Steckbrett gebaut, daneben die Zusammenfassung des Agenten](docs/medien/agent-chat-555.png)](docs/medien/ohmwerk-agent-chat-555.mp4) | [![Claude Code im Agent-Chat von Ohmwerk: Antwort mit dem errechneten LED-Strom neben dem Aufbau auf der Lochrasterplatine](docs/medien/agent-chat.png)](docs/medien/ohmwerk-agent-chat.mp4) |
+| **[▶ Vorbereitete Demo, vertont (2:17, MP4)](docs/medien/ohmwerk-agent-chat-555.mp4)**: Der Agent baut einen NE555-LED-Blinker Schritt für Schritt: acht Bauteile, fünfzehn Leitungen, eine Prüfung und 6 s Simulation im Zeitbereich. Danach blinkt die LED in 3D, während die Simulationszeit läuft. Die Antworten des Agenten sind vorbereitet, jeder Werkzeugaufruf läuft echt in Ohmwerk. | **[▶ Claude Code, echter Lauf (1:49, MP4)](docs/medien/ohmwerk-agent-chat.mp4)**: Claude Code bekommt im Chat eine Bitte und fragt vor der ersten Änderung nach. Dann setzt es eine rote LED, einen Widerstand mit 470 Ω und einen 9-V-Block auf die Lochrasterplatine, zieht drei Leitungen auf der Lötseite und rechnet den LED-Strom (15,1 mA) mit Rechenweg aus. Der Agent benutzt nur die Werkzeuge der App. Wartezeiten laufen im Video schneller. |
 
 ## Bilder
 
@@ -35,7 +36,7 @@ Mensch und KI-Agent (Claude Code oder Codex) arbeiten live am selben Aufbau in b
 | ![Steckfolge Schritt für Schritt zum NE555-Aufbau](docs/medien/ne555-doku.png) | ![Schaltplan-Blatt zum NE555-Aufbau im hellen Aussehen](docs/medien/ne555-schaltplan-hell.png) |
 | **Doku**: Steckfolge Schritt für Schritt, Enden in 3D markiert, abhakbare Liste und Schaltplan daneben | **Schaltplan**: erzeugtes Schaltplan-Blatt, hier im hellen Aussehen |
 
-Bilder und Videos zeigen die eingebaute Demo mit erfundenen Beispieldaten (`node werkzeuge/demo.mjs`).
+Bilder und Videos zeigen die eingebaute Demo mit erfundenen Beispieldaten (`node werkzeuge/demo.mjs`). Die vertonten Videos sind englisch gesprochen (KI-Stimme) und haben eingebrannte englische Untertitel.
 
 ## Bereiche
 

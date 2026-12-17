@@ -161,7 +161,7 @@ kern/tests/sim/*.json      Prüffälle
 kern/tests/sim.rs          läuft alle Fälle
 ```
 
-Die Engine ruft `simulieren` über `werkzeuge/kern.mjs` (`kernSimulieren(aufbau, analyse, optionen)`), den Weg `POST /api/app/ohm/simulieren` und das Werkzeug `schaltung_simulieren` (Eintrag in `engine.json` → `aktionen.eigene`). Die Werte der Bauteile kommen wie bei `rechnen` aus dem Katalog und dem Aufbau (`werkzeuge/ohmwerk.mjs`).
+Die Engine ruft `simulieren` über `werkzeuge/kern.mjs` (`kernSimulieren(aufbau, analyse, optionen)`), den Weg `POST /api/app/ohm/simulieren` und das Werkzeug `schaltung_simulieren` (Eintrag in `engine.json` → `aktionen.eigene`). Die Werte der Bauteile kommen wie bei `rechnen` aus dem Katalog und dem Aufbau (`werkzeuge/ohmwerk.mjs`). Agenten bekommen über den Weg höchstens 100 Punkte je Reihe (Eingabe `punkte`, gleichmäßig über die Achse verteilt, Vermerk `gekuerzt`); `extreme`, `ereignisse` und `pruefungen` bleiben vollständig, `antwort: "voll"` liefert alle Punkte bis zur Grenze des Agenten-Dienstes von 1 MiB (`reihenKuerzen()` in `werkzeuge/ohmwerk.mjs`).
 
 ## 12. Ersatzschaltungen für ICs und Module (M7, Kern 0.3)
 

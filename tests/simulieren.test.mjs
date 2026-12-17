@@ -183,6 +183,66 @@ test('Oberfläche liest die echte Kernausgabe: Netznamen im Zeitbereich aus netz
   }
 });
 
+// Kurze Reihen für Agenten: Der Zeitbereich des NE555-Blinkers (6 s, 1201 Punkte, 22 Netze) ergab 1 471 476 Zeichen,
+// der Agenten-Dienst nimmt höchstens 1 MiB, und schaltung_simulieren meldete im Agent-Chat „Werkzeugantwort zu groß“.
+test('reihenKuerzen: gleichmäßig verteilte Punkte, Werte unverändert, Extreme und Ereignisse vollständig', () => {
+  const n = 1001, zeit = Array.from({ length: n }, (_, i) => i * 1e-3), reihe = (f) => zeit.map(f);
+  const e = {
+    zustand: 'geloest', zeit,
+    netze: { N1: reihe((t) => Math.sin(t)), N2: reihe((t) => t * 2) },
+    stroeme: { R1: reihe((t) => -t) }, leistung: { R1: reihe((t) => t * t) }, elemente: { 'U1/FF.q': reihe((t) => (t > 0.5 ? 1 : 0)) },
+    extreme: { netze: { N1: { min: -1, max: 1, t_min: 0, t_max: 0.5 } } }, ereignisse: [{ t: 0.5, bauteil: 'U1/FF', zustand: 'high' }],
+    netzliste: Array.from({ length: n }, (_, i) => ({ id: `X${i}` })),   // gleiche Länge wie die Achse, aber keine Reihe: bleibt ganz
+  };
+  const k = O.reihenKuerzen(e, 100);
+  assert.equal(k.zeit.length, 100);
+  assert.equal(k.zeit[0], zeit[0]); assert.equal(k.zeit.at(-1), zeit.at(-1));
+  for (const [i, t] of k.zeit.entries()) {
+    const j = zeit.indexOf(t);
+    assert.ok(j >= 0, `Punkt ${t} gibt es in der vollen Reihe nicht`);
+    assert.equal(k.netze.N1[i], e.netze.N1[j]); assert.equal(k.stroeme.R1[i], e.stroeme.R1[j]);
+    assert.equal(k.leistung.R1[i], e.leistung.R1[j]); assert.equal(k.elemente['U1/FF.q'][i], e.elemente['U1/FF.q'][j]);
+  }
+  assert.deepEqual(k.extreme, e.extreme); assert.deepEqual(k.ereignisse, e.ereignisse);
+  assert.equal(k.netzliste.length, n);
+  assert.deepEqual({ achse: k.gekuerzt.achse, punkte_voll: k.gekuerzt.punkte_voll, punkte: k.gekuerzt.punkte }, { achse: 'zeit', punkte_voll: n, punkte: 100 });
+  assert.equal(e.zeit.length, n, 'das volle Ergebnis bleibt unverändert');
+
+  // Wechselstrom (Betrag und Phase je Netz) und Gleichstrom-Durchlauf (Größen je Bauteil) genauso
+  const f = Array.from({ length: 401 }, (_, i) => 10 ** (1 + i / 100));
+  const ac = O.reihenKuerzen({ frequenz: f, netze: { N1: { betrag: f.map((x) => 1 / x), phase_grad: f.map(() => -45) } } }, 50);
+  assert.equal(ac.frequenz.length, 50); assert.equal(ac.netze.N1.betrag.length, 50); assert.equal(ac.netze.N1.phase_grad.length, 50);
+  assert.equal(ac.netze.N1.betrag[0], 1 / f[0]);
+  const w = Array.from({ length: 301 }, (_, i) => i / 100);
+  const dc = O.reihenKuerzen({ werte: w, netze: { N1: w }, groessen: { B1: { U: w, I: w.map((x) => -x) } } }, 30);
+  assert.equal(dc.werte.length, 30); assert.equal(dc.groessen.B1.I.length, 30); assert.equal(dc.groessen.B1.I.at(-1), -w.at(-1));
+
+  // Kurz genug: dasselbe Ergebnis ohne Vermerk; zu groß fürs Budget: weniger Punkte, bis es passt
+  const klein = { zeit: [0, 1], netze: { N1: [0, 1] } };
+  assert.equal(O.reihenKuerzen(klein, 100), klein);
+  const eng = O.reihenKuerzen(e, 1000, 20000);
+  assert.ok(JSON.stringify(eng).length <= 20000, `Budget überschritten: ${JSON.stringify(eng).length}`);
+  assert.ok(eng.zeit.length < 1000 && eng.zeit.length >= 2);
+});
+
+test('Weg POST /api/app/ohm/simulieren kürzt die Reihen nur für Agenten, antwort: "voll" liefert alle Punkte', { skip: ohneKern }, async () => {
+  const analyse = { art: 'tran', t_stop: 0.02, t_schritt: 1e-5 };   // 2001 Ausgabepunkte
+  const agent = { ...fenster(basis), 'x-engine-aktion': 'schaltung_simulieren' };
+  const voll = await post('/api/app/ohm/simulieren', { aufbau: RC_AUFBAU, analyse });
+  assert.equal(voll.code, 200, JSON.stringify(voll.d).slice(0, 300));
+  assert.equal(voll.d.ergebnis.zeit.length, 2001, 'das Fenster bekommt alle Punkte');
+  assert.equal(voll.d.ergebnis.gekuerzt, undefined);
+  const kurz = await post('/api/app/ohm/simulieren', { aufbau: RC_AUFBAU, analyse }, agent);
+  assert.equal(kurz.code, 200, JSON.stringify(kurz.d).slice(0, 300));
+  assert.equal(kurz.d.ergebnis.zeit.length, 100);
+  assert.equal(kurz.d.ergebnis.gekuerzt.punkte_voll, 2001);
+  assert.deepEqual(kurz.d.ergebnis.extreme, voll.d.ergebnis.extreme, 'Extreme aus allen inneren Schritten bleiben');
+  const eigen = await post('/api/app/ohm/simulieren', { aufbau: RC_AUFBAU, analyse, punkte: 250 }, agent);
+  assert.equal(eigen.d.ergebnis.zeit.length, 250);
+  const alle = await post('/api/app/ohm/simulieren', { aufbau: RC_AUFBAU, analyse, antwort: 'voll' }, agent);
+  assert.equal(alle.d.ergebnis.zeit.length, 2001);
+});
+
 test('Werkzeug schaltung_simulieren ist in engine.json eingetragen und gültig', () => {
   const V = aktionen(wurzel);
   assert.deepEqual(V.fehler, [], `Fehler im Aktionenverzeichnis: ${V.fehler.join('; ')}`);

@@ -7,7 +7,7 @@ Humans and AI agents (Claude Code or Codex) work live on the same circuit in bot
 <p align="center">
   <a href="docs/medien/ohmwerk-demo.mp4"><img src="docs/medien/ohmwerk-demo-vorschau.webp" width="880" alt="Ohmwerk demo: wires on the solder side of a perfboard, then an NE555 timer simulated in the time domain with oscilloscope and potentials"></a>
   <br>
-  <a href="docs/medien/ohmwerk-demo.mp4"><b>▶ Overview (50 s)</b></a> · <a href="docs/medien/ohmwerk-agent-chat.mp4"><b>▶ Agent chat (1:49, HD)</b></a>
+  <a href="docs/medien/ohmwerk-demo.mp4"><b>▶ Overview (1:13, narrated)</b></a> · <a href="docs/medien/ohmwerk-agent-chat-555.mp4"><b>▶ Agent chat: 555 blinker (2:17, narrated)</b></a> · <a href="docs/medien/ohmwerk-agent-chat.mp4"><b>▶ Agent chat with Claude Code (1:49)</b></a>
 </p>
 
 ## Highlights
@@ -22,9 +22,10 @@ Humans and AI agents (Claude Code or Codex) work live on the same circuit in bot
 
 ## Agent chat
 
-[![Claude Code in the Ohmwerk agent chat: its answer with the calculated LED current next to the perfboard build](docs/medien/agent-chat.png)](docs/medien/ohmwerk-agent-chat.mp4)
-
-[▶ Agent chat demo (1:49, HD, MP4)](docs/medien/ohmwerk-agent-chat.mp4): Claude Code gets a request in the chat, asks before its first change, places a red LED, a 470 Ω resistor and a 9 V battery on a perfboard, routes three wires on the solder side and calculates the LED current (15.1 mA) with its working. The agent uses only the app's own tools. Waiting times are sped up in the video.
+| | |
+|---|---|
+| [![Scripted agent chat demo: an NE555 LED blinker built step by step on a breadboard, with the agent's summary in the chat](docs/medien/agent-chat-555.png)](docs/medien/ohmwerk-agent-chat-555.mp4) | [![Claude Code in the Ohmwerk agent chat: its answer with the calculated LED current next to the perfboard build](docs/medien/agent-chat.png)](docs/medien/ohmwerk-agent-chat.mp4) |
+| **[▶ Scripted demo, narrated (2:17, MP4)](docs/medien/ohmwerk-agent-chat-555.mp4)**: the agent builds an NE555 LED blinker step by step, with eight parts, fifteen wires, a circuit check and a 6 s transient simulation; afterwards the LED blinks in 3D as the simulation time runs. The agent's replies are prepared; every tool call runs for real in Ohmwerk. | **[▶ Claude Code, real run (1:49, MP4)](docs/medien/ohmwerk-agent-chat.mp4)**: Claude Code gets a request in the chat, asks before its first change, places a red LED, a 470 Ω resistor and a 9 V battery on a perfboard, routes three wires on the solder side and calculates the LED current (15.1 mA) with its working. The agent uses only the app's own tools. Waiting times are sped up in the video. |
 
 ## Screenshots
 
@@ -35,7 +36,7 @@ Humans and AI agents (Claude Code or Codex) work live on the same circuit in bot
 | ![Step-by-step wiring documentation of the NE555 build](docs/medien/ne555-doku.png) | ![Schematic sheet of the NE555 build in light mode](docs/medien/ne555-schaltplan-hell.png) |
 | **Docs**: wiring sequence step by step, wire ends marked in 3D, checkable list and schematic next to it | **Schematic**: generated schematic sheet, here in light mode |
 
-Screenshots and videos use the built-in demo with sample data (`node werkzeuge/demo.mjs`).
+Screenshots and videos use the built-in demo with sample data (`node werkzeuge/demo.mjs`). The narrated videos have an English AI voice and burned-in English subtitles.
 
 ## Areas
 

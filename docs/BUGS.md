@@ -6,6 +6,13 @@ Erledigtes kommt nach `docs/archiv/BUGS-ERLEDIGT.md`.
 
 ## Offen
 
+### Agent-Chat: Rückfrage-Karte unten abgeschnitten, wenn die Aktionsleiste erscheint (17.12.2026)
+- **Symptom:** In der Aufnahme „555-Blinker“ kam die erste Karte („Darf ich das ändern?“) im selben Moment wie die Aktionsleiste über der Fußleiste. Das Chatfenster wurde niedriger, die Knopfreihe „Immer in diesem Gespräch / Erlauben“ stand nur halb im Bild, bis man scrollt. Spätere Karten waren ganz zu sehen.
+- **Ursache:** `public/agent-chat.js` merkt sich „unten“ (`amEnde`) nur beim Scrollen und hält den Verlauf nur beim Einfügen unten (`unten()`, `dazu()`). Wird der Verlauf niedriger, weil sich die Seite darunter ändert (Aktionsleiste, Teiler, Fenstergröße), scrollt nichts nach. Im Video zu sehen: Das Eingabefeld rückt beim Erscheinen der Leiste nach oben, die Karte bleibt stehen (Aufnahme vom 17.12.2026, 14:21). Die Vorlage der Engines hat dieselben Zeilen (`public/agent-chat.js`, Zeilen 144–146); dort im Fenster nicht nachgestellt.
+- **Fix / Umgehung:** Im Chat einen `ResizeObserver` auf den Verlauf setzen: Stand er vor der Größenänderung unten, wieder ans Ende scrollen. Gehört in die Vorlage, weil der Agent-Chat ein gemeinsamer Teil ist; danach in Ohmwerk übernehmen. Umgehung: einmal nach unten scrollen.
+- **Nachstellen:** Gespräch im Modus „Fragen“ mit einem ändernden Werkzeug als erstem Schritt beginnen, solange die Aktionsleiste noch nicht zu sehen ist.
+- **Status:** offen.
+
 ### Aufdruck der axialen Dioden mit Lücken in den Zeichen (17.12.2026)
 - **Symptom:** Im Probebild von oben fehlen in „FR107“ Teile der Ziffern 1 und 7 (auch bei FR207, 1N5399, 1N5408, 1N5822 sichtbar), in der .glb von Ohmwerk wie im Export für die Modellsammlung.
 - **Ursache (Vermutung, nicht nachgemessen):** `_aufdruck()` in `modelle/blender/diode_axial.py` legt die Dreiecke der Schrift ungeteilt auf den Zylinder; lange Dreiecke liegen als Sehne unter dem Mantel. Die Modellsammlung kennt das von den Rundzellen und unterteilt die Schrift vor dem Aufwickeln (README der Modellsammlung, Batterien).

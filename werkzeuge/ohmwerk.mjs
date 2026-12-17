@@ -16,6 +16,7 @@ import { eigeneDaten } from './agent-heikel.mjs';   // Datenordner des Systems (
 import { mitEingabe, python3 } from './ohm/plattform.mjs';
 import { einstellungen } from './ohm/einstellungen.mjs';
 import { kernRechnen, kernSimulieren } from './kern.mjs';
+import { WEGE_JSON_GRENZE } from './wege-ergebnis.mjs';
 import { alleLoecher, fussabdruck, lochLokal, lochWelt, traegerMasse, STECKBRETTER } from '../public/ohm/raster.js';
 import { leitungLaengeMm, leitungsMasse } from '../public/ohm/leitung.js';
 import { leitungswege, freierPlatz } from './kollision.mjs';   // Wege der Steckbrücken um Körper und Pins, freier Platz neben dem Träger
@@ -701,6 +702,31 @@ export async function rechnen(id, { aufbau = null } = {}) {
 export async function simulieren(id, { aufbau = null, analyse = { art: 'op' }, optionen = undefined } = {}) {
   const a = aufbau ?? aufbauLesen(id), plan = aufbauVollstaendig(a);
   return kernSimulieren(plan, analyse, optionen);
+}
+// Kurze Reihen für Agenten: Der Zeitbereich des NE555-Blinkers (6 s, 1201 Punkte, 22 Netze, 15 Ströme) ergab 1 471 476 Zeichen;
+// der Agenten-Dienst nimmt höchstens WEGE_JSON_GRENZE (1 MiB), schaltung_simulieren meldete im Agent-Chat „Werkzeugantwort zu groß“.
+// Ein Agent bekommt darum höchstens `punkte` Punkte je Reihe, gleichmäßig über die Achse verteilt, erster und letzter immer dabei. Jeder Wert ist
+// ein Wert des Kerns an genau diesem Punkt (nichts gemittelt oder gerundet); extreme (aus allen inneren Schritten), ereignisse und pruefungen
+// bleiben vollständig. Passt es dann nicht ins Budget, halbiert sich die Zahl der Punkte. Budget: die halbe Grenze, Platz für Umschlag und
+// Kontext des Agenten (Wahl, nicht gemessen). Das Fenster rechnet selbst und bekommt alle Punkte (public/ohm/simulation.js).
+const REIHEN_ACHSEN = ['zeit', 'frequenz', 'werte'], REIHEN_FELDER = ['netze', 'stroeme', 'leistung', 'elemente', 'groessen'];
+export const REIHEN_AGENT = 100;   // Wahl: 100 Punkte zeigen die Form einer Kurve, Zeitpunkte genau stehen in ereignisse und extreme
+export function reihenKuerzen(e, punkte = REIHEN_AGENT, budget = WEGE_JSON_GRENZE / 2) {
+  const achse = REIHEN_ACHSEN.find((k) => Array.isArray(e?.[k]));
+  if (!achse) return e;
+  const n = e[achse].length;
+  let p = Math.min(n, Math.max(2, Math.floor(Number(punkte)) || REIHEN_AGENT));
+  if (p >= n && JSON.stringify(e).length <= budget) return e;
+  for (;;) {
+    const idx = [...new Set(Array.from({ length: p }, (_, k) => Math.round((k * (n - 1)) / (p - 1))))];
+    const duenn = (v) => (Array.isArray(v) ? (v.length === n ? idx.map((i) => v[i]) : v)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, duenn(w)])) : v);
+    const r = { ...e, [achse]: idx.map((i) => e[achse][i]) };
+    for (const f of REIHEN_FELDER) if (e[f] && typeof e[f] === 'object') r[f] = duenn(e[f]);
+    r.gekuerzt = { achse, punkte_voll: n, punkte: idx.length, hinweis: 'Für Agenten gekürzt: gleichmäßig verteilte Punkte der vollen Rechnung; extreme, ereignisse und pruefungen vollständig. Alle Punkte mit antwort: "voll" (bis 1 MiB) oder im Fenster unter Simulation.' };
+    if (p <= 2 || JSON.stringify(r).length <= budget) return r;
+    p = Math.max(2, Math.floor(p / 2));
+  }
 }
 const SI = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
 export function si(x, einheit) {

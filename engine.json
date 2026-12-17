@@ -975,7 +975,7 @@
       },
       {
         "name": "schaltung_simulieren",
-        "beschreibung": "Schaltung mit dem SPICE-Rechenwerk simulieren: Arbeitspunkt (op), Gleichstrom-Durchlauf (dc), Zeitbereich (tran) oder Wechselstrom-Kleinsignal (ac). Für einen gespeicherten Aufbau (id) oder einen freien Aufbau (aufbau); Katalogwerte werden ergänzt.",
+        "beschreibung": "Schaltung mit dem SPICE-Rechenwerk simulieren: Arbeitspunkt (op), Gleichstrom-Durchlauf (dc), Zeitbereich (tran) oder Wechselstrom-Kleinsignal (ac). Für einen gespeicherten Aufbau (id) oder einen freien Aufbau (aufbau); Katalogwerte werden ergänzt. Agenten bekommen höchstens 100 Punkte je Reihe (gleichmäßig verteilt, Vermerk gekuerzt); extreme, ereignisse und pruefungen kommen aus der vollen Rechnung.",
         "weg": "POST /api/app/ohm/simulieren",
         "eingabe": {
           "?id": "Kennung eines gespeicherten Aufbaus",
@@ -990,7 +990,12 @@
           "?optionen": [
             "Toleranzen und Grenzen (reltol, vntol, abstol, gmin, temperatur_c ...)",
             "object"
-          ]
+          ],
+          "?punkte": [
+            "Höchstens so viele Punkte je Reihe in der Antwort (Vorgabe 100)",
+            "number"
+          ],
+          "?antwort": "voll: alle Punkte (Antwort höchstens 1 MiB)"
         },
         "stufe": "harmlos",
         "aendert": false,
