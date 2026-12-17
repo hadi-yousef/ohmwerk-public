@@ -1,0 +1,5 @@
+{ "id": "beispiel-werkstatt-loeten", "titel": "Löten und Aufbau", "kurs": "beispiel-werkstatt", "fach": "loeten", "schritte": [
+ { "nr": "L-01", "titel": "Lötstelle: Temperatur, Zinn, Flussmittel", "status": "fertig", "kurstag": "2026-11-05" },
+ { "nr": "L-02", "titel": "Steckbrett und Lochraster", "status": "film" },
+ { "nr": "L-03", "titel": "Entlöten ohne Schaden", "status": "idee" }
+] }

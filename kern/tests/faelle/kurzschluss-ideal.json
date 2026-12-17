@@ -1,0 +1,12 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {}, "werte": {"U": 9}}
+  ],
+  "leitungen": [
+    {"id": "L1", "von": "B1.+", "nach": "B1.-"}
+  ],
+  "messungen": [],
+  "erwartet": {"pruefungen": [["fehler", "B1", "Kurzschluss"]]}
+}

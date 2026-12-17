@@ -1,0 +1,30 @@
+#!/bin/sh
+# Riegel im Agent-Chat für osascript (F-059): Codex führte `osascript -e 'open location "…"'`
+# ohne Rückfrage aus, wenn die Codex-Regeln des Nutzers osascript erlauben. Liegt wie git, curl und open vorne im PATH von Codex. Ein Skript, das eine
+# Adresse öffnet oder einen Browser anspricht (in den Argumenten, in der Skriptdatei oder auf der Standardeingabe), fragt den Nutzer über die Engine
+# (werkzeuge/agent-riegel.mjs, Karte mit dem Skript); alles andere (Finder, Systemereignisse …) geht sofort an das echte osascript.
+# Grenze: ein Aufruf mit vollem Pfad (/usr/bin/osascript) geht am PATH vorbei; den fängt der Freigabeweg (risiko in agent-riegel.mjs), wenn der Motor fragt.
+hier=${0%/*}
+MUSTER='open[[:space:]]+location|https?://|file://|mailto:|safari|google chrome|chromium|firefox|brave|microsoft edge|opera|vivaldi|(^|[^a-z])arc([^a-z]|$)|orion'
+frage() { "${ENGINE_RIEGEL_NODE:-node}" "$hier/../agent-riegel.mjs" frage osascript "$@" || exit $?; }
+eingabe=1
+for a in "$@"; do
+  [ "$a" = "-e" ] && eingabe=0
+  if [ -f "$a" ]; then eingabe=0; grep -Eiq -- "$MUSTER" "$a" 2>/dev/null && frage -e "$(cat "$a")"; fi
+done
+printf '%s\n' "$*" | grep -Eiq -- "$MUSTER" && frage "$@"
+# Das echte Programm: der erste Treffer im PATH außer diesem Ordner
+echt=
+set -f; alt=$IFS; IFS=:
+for d in $PATH; do
+  case $d in "$hier"|"$ENGINE_RIEGEL"|'') continue ;; esac
+  if [ -f "$d/osascript" ] && [ -x "$d/osascript" ]; then echt=$d/osascript; break; fi
+done
+IFS=$alt; set +f
+[ -n "$echt" ] || { echo "Riegel der Engine: osascript nicht gefunden" >&2; exit 127; }
+if [ "$eingabe" = 1 ]; then   # Skript über die Standardeingabe: lesen, prüfen, weitergeben
+  s=$(cat)
+  printf '%s\n' "$s" | grep -Eiq -- "$MUSTER" && frage -e "$s"
+  printf '%s\n' "$s" | "$echt" "$@"; exit $?   # nicht „| exec“: das liefe in einer Unter-Shell, danach lief das Programm ein zweites Mal
+fi
+exec "$echt" "$@"

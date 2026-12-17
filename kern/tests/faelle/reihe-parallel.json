@@ -1,0 +1,13 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {}, "werte": {"U": 12}},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "B1.+"}, "werte": {"R": 100}},
+    {"id": "R2", "modell": "widerstand", "pins": {"1": "R1.2", "2": "B1.-"}, "werte": {"R": 200}},
+    {"id": "R3", "modell": "widerstand", "pins": {"1": "R1.2", "2": "B1.-"}, "werte": {"R": 300}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"B1.I": 0.0545454545, "R1.U": 5.4545455, "R2.I": 0.032727273, "R3.I": 0.021818182, "weg": ["R23 = 120 Ω", "R_ges = 220 Ω"]}
+}

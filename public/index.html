@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de" data-design="glassmorphism">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohmwerk</title>
+<link rel="icon" href="favicon.png"><!-- App-Symbol (64 px aus app/icon.swift), sonst fragt der Browser nach /favicon.ico und bekommt 404 (F-017) -->
+<!-- Schlüssel für das eigene Fenster: muss vor allen Modulen laden. Ohne dieses Skript gehen Karten, Rechte und alles, was etwas auslöst, nicht -->
+<script src="fenster.js"></script>
+<!-- Aussehen der Vorlage: diese fünf Stylesheets sind byte-gleich mit der Vorlage. Nie hier ändern. Reihenfolge wie dort. -->
+<link rel="stylesheet" href="engine.css">
+<link rel="stylesheet" href="design-apple.css">
+<link rel="stylesheet" href="assets.css">
+<link rel="stylesheet" href="websites.css">
+<link rel="stylesheet" href="agenten.css">
+<!-- Bausteine der Vorlage (Agent-Chat, Werkstatt, Blatt, Einzelheiten), gleich in jeder Engine -->
+<link rel="stylesheet" href="vorlage.css">
+<!-- Baustein Wahlkarten (E-019): Karten für offene Fragen an den Nutzer, public/bausteine/wahlkarten.js -->
+<link rel="stylesheet" href="wahlkarten.css">
+<!-- Werkzeuge live (Vorlage 0.6.0): Leiste mit den Aktionen der Agenten, Karten zum Erlauben, public/aktionen-live.js -->
+<link rel="stylesheet" href="aktionen.css">
+<!-- three.js für die 3D-Bühne: unverändert aus der Vorlage (MIT), Wege wie dort -->
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+<!-- uPlot für Zeitverlauf und Bode-Diagramm (MIT, public/vendor/uplot/) -->
+<link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+<!-- Eigene Regeln von Ohmwerk (Vorsilbe ow-) -->
+<link rel="stylesheet" href="ohmwerk.css">
+<!-- Glas-Stil für Doku und Werkbank -->
+<link rel="stylesheet" href="design-glas.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="top">
+    <div class="ampel" id="ampel"><i></i><i></i><i></i></div>
+    <div class="top-links" id="top-links"></div>
+    <div class="top-rechts" id="top-rechts"></div>
+  </header>
+  <div class="mitte" id="mitte">
+    <section class="feld" id="links"></section>
+    <section class="feld" id="mmitte"></section>
+    <section class="feld" id="rechts"></section>
+  </div>
+  <footer class="seiten" id="seiten">
+    <div class="st-l" id="st-l"></div>
+    <nav class="pages" id="pages"></nav>
+    <div class="st-r" id="st-r"></div>
+  </footer>
+</div>
+<script src="vendor/uplot/uPlot.iife.min.js"></script>
+<script type="module" src="engine.js"></script>
+<script type="module" src="neuladen.js"></script>
+</body>
+</html>

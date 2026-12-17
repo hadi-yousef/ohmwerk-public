@@ -1,0 +1,30 @@
+{
+  "beschreibung": "Widersprüchliche Schaltung: zwei ideale Spannungsquellen mit verschiedenen Werten parallel (RECHENWERK.md Abschnitt 8)",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 5, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "B2",
+        "modell": "spannungsquelle",
+        "pins": { "+": "B1.+", "-": "B1.-" },
+        "werte": { "U": { "wert": 9, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+", "2": "B1.-" },
+        "werte": { "R": { "wert": 1000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

@@ -1,0 +1,10 @@
+{
+ "2026-11-03|messen": {
+  "text": "## Spannung und Strom\n\n- Spannung **parallel** messen, Strom **in Reihe**\n- Messbereich vorher wählen, sonst ==Sicherung== im Gerät\n- [x] Netzteil auf 5 V gestellt und nachgemessen\n- [ ] Hausübung: drei Widerstände messen\n\n| Größe | Zeichen | Einheit |\n| --- | --- | --- |\n| Spannung | U | V |\n| Strom | I | A |\n\n$$U = R \\cdot I$$\n\n> Beispielnotiz der Vorlage, erfunden.",
+  "geaendert": "2026-11-03T20:20:00.000Z"
+ },
+ "2026-11-05|loeten": {
+  "text": "Lötkolben auf **350 °C**, Spitze vorher verzinnen.\n\n1. Bauteil und Pad gleichzeitig erwärmen\n2. Zinn an die Stelle, nicht an die Spitze\n3. Kolben weg, nicht wackeln",
+  "geaendert": "2026-11-05T20:30:00.000Z"
+ }
+}

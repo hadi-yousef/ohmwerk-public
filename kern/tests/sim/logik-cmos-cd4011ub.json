@@ -1,0 +1,39 @@
+{
+  "beschreibung": "L1 Prüffall: ungepuffertes CMOS-NAND (CD4011UB, TI SCHS022D S. 2) mit VDD-abhängiger Kennlinie, Ausgangswiderstand, Eingangsleckstrom und Flankenzeit.",
+  "formel": "U_IL = 0,2·VDD, U_IH = 0,8·VDD, U_M = 0,5·VDD; R_OH = (U_DD_ref − U_OH)/|I_OH| = 400 Ω, R_OL = U_OL/I_OL = 400 Ω; unter Last R_L: U_Y(H) = VDD·R_L/(R_L+R_OH), U_Y(L) = VDD·R_OL/(R_L+R_OL); t_pLH = t_pHL = 60 ns, t_r = t_f = 100 ns.",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      { "id": "VDD", "modell": "spannungsquelle", "pins": {}, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      { "id": "VA", "modell": "spannungsquelle", "pins": { "-": "VDD.-" }, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      { "id": "VB", "modell": "spannungsquelle", "pins": { "-": "VDD.-" }, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      {
+        "id": "G1",
+        "modell": "logik",
+        "pins": { "A1": "VA.+", "A2": "VB.+", "VDD": "VDD.+", "VSS": "VDD.-" },
+        "werte": {
+          "funktion": { "wert": "nand", "quelle": "datenblatt" },
+          "U_DD_ref": { "wert": 5.0, "quelle": "datenblatt" },
+          "U_IL_rel": { "wert": 0.2, "quelle": "datenblatt" },
+          "U_IH_rel": { "wert": 0.8, "quelle": "datenblatt" },
+          "U_OH": { "wert": 4.6, "quelle": "datenblatt" },
+          "I_OH": { "wert": -0.001, "quelle": "datenblatt" },
+          "U_OL": { "wert": 0.4, "quelle": "datenblatt" },
+          "I_OL": { "wert": 0.001, "quelle": "datenblatt" },
+          "I_IN": { "wert": 1e-11, "quelle": "datenblatt" },
+          "U_IN_ref": { "wert": 18.0, "quelle": "datenblatt" },
+          "I_ruhe": { "wert": 2.5e-9, "quelle": "datenblatt" },
+          "C_ein": { "wert": 10e-12, "quelle": "datenblatt" },
+          "t_pLH": { "wert": 60e-9, "quelle": "datenblatt" },
+          "t_pHL": { "wert": 60e-9, "quelle": "datenblatt" },
+          "t_r": { "wert": 100e-9, "quelle": "datenblatt" },
+          "t_f": { "wert": 100e-9, "quelle": "datenblatt" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

@@ -1,0 +1,12 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {}, "werte": {"U": 9}},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "B1.+"}, "werte": {"R": 330, "P_max": 0.125}},
+    {"id": "D1", "modell": "led", "pins": {"A": "R1.2", "K": "B1.-"}, "werte": {"U_F": 2, "I_max": 0.02}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"D1.I": 0.021212121, "R1.P": 0.14848485, "pruefungen": [["fehler", "R1", "P_max"], ["fehler", "D1", "I_max"]]}
+}

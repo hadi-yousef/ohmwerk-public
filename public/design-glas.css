@@ -1,0 +1,416 @@
+/* Ohmwerk · Feldbuch. Glas nach Entwurf B, Signalfarben wie bisher. */
+html[data-design="glassmorphism"] {
+  --fenster: #ece6ff; --f0: #f7f5ff; --f1: #fcfbff; --f2: #f1effc; --f3: #e6e1fa; --f4: #ccc2ee;
+  --l: rgba(42,33,64,.08); --l2: rgba(42,33,64,.18);
+  --ink: #2a2140; --ink2: #584f71; --ink3: #6b617e;
+  --akz: #6a4cff; --akz-ink: #fff; --akz-tief: rgba(106,76,255,.15); --akz-hell: #5636db; --akz-zeile: rgba(106,76,255,.08); --kopf: var(--ink);
+  --red: #ff3b30; --orange: #ff9500; --yellow: #ffcc00; --green: #34c759;
+  --hover: rgba(68,39,180,.07); --scroll: rgba(42,33,64,.25); --fehler: #aa261e;
+  --kante: rgba(255,255,255,.78); --schatten: 0 8px 32px rgba(31,38,135,.10);
+  --schwebe: 0 3px 14px rgba(62,42,110,.12); --glas: rgba(255,255,255,.58); --glas-hell: rgba(255,255,255,.79);
+  --matte: #efedff; --licht: #fff; --nebel: .56; --warntext: #954c00;
+}
+@media (prefers-color-scheme: dark) { html[data-design="glassmorphism"] {
+  --fenster: #110d21; --f0: #191627; --f1: #251f39; --f2: #332c4b; --f3: #41395c; --f4: #534871;
+  --l: rgba(243,239,255,.09); --l2: rgba(243,239,255,.2);
+  --ink: #f3efff; --ink2: #d3cae9; --ink3: #c1b6d5;
+  --akz: #c7b0ff; --akz-ink: #1a1430; --akz-tief: rgba(199,176,255,.18); --akz-hell: #d6c6ff; --akz-zeile: rgba(199,176,255,.09);
+  --red: #ff453a; --orange: #ff9f0a; --yellow: #ffd60a; --green: #30d158;
+  --hover: rgba(242,236,255,.07); --scroll: rgba(245,239,255,.25); --fehler: #ffb3ad;
+  --kante: rgba(255,255,255,.16); --schatten: 0 12px 40px rgba(0,0,0,.24);
+  --schwebe: 0 2px 12px rgba(0,0,0,.25); --glas: rgba(30,24,54,.68); --glas-hell: rgba(30,24,54,.88);
+  --matte: #221e3c; --licht: #453e67; --nebel: .27; --warntext: #ffbd65;
+} }
+/* Schrift und Formen des Stils. Das Blau der Lerninhalte der Vorlage folgt dem Akzent */
+html[data-design="glassmorphism"] { --font: "Avenir Next", "Helvetica Neue", -apple-system, system-ui, sans-serif; --titel-gewicht: 700; --titel-sperrung: -0.025em; --r: 12px;
+  --lblau: var(--akz); --lblau-tief: var(--akz-tief); }
+
+/* Fläche: drei große Fächer, Abstand statt Linie, eine feine Kante und kaum Schatten. Die Kopfleiste behält ihre Höhe (Fensterknöpfe der Mac-App) */
+html[data-design="glassmorphism"] .mitte { gap: 12px; padding: 0 12px; }
+html[data-design="glassmorphism"] .feld { border-radius: 22px; box-shadow: 0 0 0 1px var(--kante), var(--schatten); }
+html[data-design="glassmorphism"] .ow-titel { font-size: 15px; font-weight: var(--titel-gewicht); letter-spacing: var(--titel-sperrung); border-radius: 10px; }
+html[data-design="glassmorphism"] h1, html[data-design="glassmorphism"] h2, html[data-design="glassmorphism"] h3 { font-weight: var(--titel-gewicht); letter-spacing: var(--titel-sperrung); }
+
+/* Bedienelemente: Pillen. Der Hauptknopf ist die dunkle Pille des Stils ohne Schatten und Kante */
+html[data-design="glassmorphism"] .kn, html[data-design="glassmorphism"] .seg, html[data-design="glassmorphism"] .seg b, html[data-design="glassmorphism"] .tab, html[data-design="glassmorphism"] .pages,
+html[data-design="glassmorphism"] .pg, html[data-design="glassmorphism"] .suche, html[data-design="glassmorphism"] .ow-suche { border-radius: 999px; }
+html[data-design="glassmorphism"] .kn { padding: 0 14px; }
+html[data-design="glassmorphism"] .kn.haupt { border-radius: 999px; font-weight: 600; box-shadow: none; }
+html[data-design="glassmorphism"] .kn.haupt:hover { filter: none; background: color-mix(in srgb, var(--akz) 86%, var(--fenster)); }
+html[data-design="glassmorphism"] .seg { padding: 3px; }
+html[data-design="glassmorphism"] .seg b.on { box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+html[data-design="glassmorphism"] .tab { height: 28px; padding: 0 12px; }
+html[data-design="glassmorphism"] .ph { height: 44px; padding: 0 10px; }
+html[data-design="glassmorphism"] .pages { padding: 4px; background: var(--f1); box-shadow: 0 0 0 1px var(--kante), var(--schatten); }
+html[data-design="glassmorphism"] .pg { height: 34px; }
+html[data-design="glassmorphism"] .pg.on { background: var(--f3); box-shadow: none; }
+html[data-design="glassmorphism"] .li, html[data-design="glassmorphism"] .menue .eintrag { border-radius: 10px; }
+html[data-design="glassmorphism"] .menue, html[data-design="glassmorphism"] .pop { border-radius: 16px; }
+html[data-design="glassmorphism"] .agk-knopf { border-radius: 999px !important; }
+
+/* Text und Zeichen auf dem Akzent: im Hellen weiß auf der dunklen Pille, im Dunkeln dunkel auf der hellen. Die Regeln der Vorlage färben sie fest
+   weiß; diese Liste ist aus allen Stylesheets der Vorlage gezogen (jede Regel, die den Akzent als Fläche setzt und darauf Weiß) */
+html[data-design="glassmorphism"] .kn.haupt, html[data-design="glassmorphism"] .ab-knopf.haupt, html[data-design="glassmorphism"] .vchip.on, html[data-design="glassmorphism"] .kk .ms.s,
+html[data-design="glassmorphism"] .vmenue button:hover, html[data-design="glassmorphism"] .menue .eintrag:hover, html[data-design="glassmorphism"] .menue .eintrag.fokus,
+html[data-design="glassmorphism"] .li.on, html[data-design="glassmorphism"] .li.on .n, html[data-design="glassmorphism"] .li.on .i, html[data-design="glassmorphism"] .li.on small,
+html[data-design="glassmorphism"] .li.on b, html[data-design="glassmorphism"] .li.on span, html[data-design="glassmorphism"] .lernen .li.fach.on.kommt b::after,
+html[data-design="glassmorphism"] .lf.on b, html[data-design="glassmorphism"] .lf.on span, html[data-design="glassmorphism"] .lf.on .f-warn,
+html[data-design="glassmorphism"] .ziel.on b, html[data-design="glassmorphism"] .ziel.on small,
+html[data-design="glassmorphism"] .play, html[data-design="glassmorphism"] .sz-trans .play, html[data-design="glassmorphism"] .sz-leiste .ico[data-w].on, html[data-design="glassmorphism"] .sz-w.an,
+html[data-design="glassmorphism"] .bib-zahl, html[data-design="glassmorphism"] .bib-play, html[data-design="glassmorphism"] .bib-z .sym, html[data-design="glassmorphism"] .w-knoepfe .kn:active,
+html[data-design="glassmorphism"] .a-st.neu, html[data-design="glassmorphism"] .web-play, html[data-design="glassmorphism"] .ws-chip.on, html[data-design="glassmorphism"] .vl-ag-anzahl,
+html[data-design="glassmorphism"] .wk-pille.blau, html[data-design="glassmorphism"] .vl-nl-ja, html[data-design="glassmorphism"] .agk-st.an,
+html[data-design="glassmorphism"] .nb-menue button:hover, html[data-design="glassmorphism"] .nb-tplus button:hover, html[data-design="glassmorphism"] .nbd-wahl button.on,
+html[data-design="glassmorphism"] .agk-knopf.denkt, html[data-design="glassmorphism"] .agk-knopf.auf, html[data-design="glassmorphism"] .agk-ich, html[data-design="glassmorphism"] .agl-ich,
+html[data-design="glassmorphism"] .lst.kommend.naechster,
+html[data-design="glassmorphism"] .ow-marke.on, html[data-design="glassmorphism"] .ow-z.on, html[data-design="glassmorphism"] .ow-z.on .i, html[data-design="glassmorphism"] .ow-z.on.rot .w,
+html[data-design="glassmorphism"] .ow-teil.on, html[data-design="glassmorphism"] .ow-teil.on .da { color: var(--akz-ink); }
+html[data-design="glassmorphism"] .agk-ich .agk-jetzt { background: color-mix(in srgb, var(--akz-ink) 16%, transparent); }
+html[data-design="glassmorphism"] .agk-ich .agk-jetzt:hover { background: color-mix(in srgb, var(--akz-ink) 26%, transparent); }
+/* Eigene Nachrichten in der Leiste unten bleiben durchsichtig (Nutzer: „nicht transparent genug“): ein Hauch der Pille, Schrift in Textfarbe */
+html[data-design="glassmorphism"] .agk.leiste .agk-ich { background: color-mix(in srgb, var(--akz) 14%, transparent); color: var(--ink); }
+html[data-design="glassmorphism"] .menue .eintrag:hover .u, html[data-design="glassmorphism"] .menue .eintrag.fokus .u, html[data-design="glassmorphism"] .nb-menue button:hover small,
+html[data-design="glassmorphism"] .ow-z.on .w, html[data-design="glassmorphism"] .ow-teil.on .u, html[data-design="glassmorphism"] .bib-l .li.on .n,
+html[data-design="glassmorphism"] .vl-rolle .li.on small { color: color-mix(in srgb, var(--akz-ink) 80%, transparent); }
+html[data-design="glassmorphism"] .bib-l .li.on .bib-zahl { background: var(--akz-ink); color: var(--akz); }
+html[data-design="glassmorphism"] .vl-rolle .li.on i.p, html[data-design="glassmorphism"] .vl-ag-f-opt.on i::after, html[data-design="glassmorphism"] .lf.on .st7 i.j { background: var(--akz-ink); }
+html[data-design="glassmorphism"] .lf.on .st7 i { background: color-mix(in srgb, var(--akz-ink) 30%, transparent); }
+
+/* Listen links */
+html[data-design="glassmorphism"] .ow-gruppe { padding: 14px 16px 4px; color: var(--ink); font-weight: var(--titel-gewicht); }
+html[data-design="glassmorphism"] .ow-gruppe span { color: var(--ink3); font-weight: 400; }
+html[data-design="glassmorphism"] .ow-z, html[data-design="glassmorphism"] .ow-teil, html[data-design="glassmorphism"] .ow-wert { border-radius: 10px; }
+html[data-design="glassmorphism"] .ow-z { min-height: 32px; margin: 0 8px; width: calc(100% - 16px); }
+html[data-design="glassmorphism"] .ow-farbe { border-radius: 50%; }
+html[data-design="glassmorphism"] .ow-fuss { border-top: 0; margin: 0 8px 8px; border-radius: 14px; background: var(--f2); }
+
+/* Bühne der Werkbank: transparente Arbeitsfläche, Werkzeuge und Ansichten als schwebende Pillen, Marken als kleine Kacheln. Die gewählte Marke kehrt die
+   Farben um wie die Auswahl in den Listen. Im 3D-Bild bleiben die Farben des Materials (Leitungen, Bauteile, Messspitzen) und die Markierungen
+   der Szene (public/ohm/szene.js): Dunkle Tinte verschwände auf der Matte, Creme auf dem Steckbrett, Orange heißt „Warten“ */
+html[data-design="glassmorphism"] body[data-bereich="werkbank"] #mmitte { background: var(--matte); }
+html[data-design="glassmorphism"] .ow-schwebe .seg { background: var(--f1); box-shadow: var(--schwebe); padding: 3px; }
+html[data-design="glassmorphism"] .ow-schwebe .seg b { height: 30px; padding: 0 7px; }
+html[data-design="glassmorphism"] .ow-oben-rechts .seg b { padding: 0 6px; }
+html[data-design="glassmorphism"] .ow-schwebe .seg b.on { background: var(--f3); box-shadow: none; }
+html[data-design="glassmorphism"] .ow-oben-mitte, html[data-design="glassmorphism"] .ow-oben-rechts, html[data-design="glassmorphism"] .ow-oben-links { top: 16px; }
+html[data-design="glassmorphism"] .ow-marke, html[data-design="glassmorphism"] .ow-zeiger { border-radius: 10px; padding: 4px 10px; background: var(--f1); box-shadow: var(--schwebe); }
+html[data-design="glassmorphism"] .ow-marke.on { background: var(--akz); box-shadow: 0 0 0 2px var(--akz-ink), var(--schwebe); }
+html[data-design="glassmorphism"] .ow-geraet, html[data-design="glassmorphism"] .ow-farben { border-radius: 18px; background: var(--f1); box-shadow: var(--schwebe); }
+html[data-design="glassmorphism"] .ow-hinweis { left: 18px; bottom: 16px; color: var(--ink2); }
+html[data-design="glassmorphism"] .ow-hinweis b { color: var(--ink); }
+
+/* Inspektor: Steckbrief oben, Kennwerte als Fächer. Die letzte ungerade Kachel geht über die ganze Breite, Wert links, Herkunft rechts */
+html[data-design="glassmorphism"] .ow-kopf { padding: 14px 16px 6px; }
+html[data-design="glassmorphism"] .ow-bild { border-radius: 16px; width: 56px; height: 56px; }
+html[data-design="glassmorphism"] .ow-kopf b { font-size: 16px; font-weight: var(--titel-gewicht); letter-spacing: var(--titel-sperrung); }
+html[data-design="glassmorphism"] .ow-kacheln { gap: 10px; }
+html[data-design="glassmorphism"] .ow-kachel { border-radius: 18px; padding: 12px 14px; background: var(--f2); }
+html[data-design="glassmorphism"] .ow-kachel .n { color: var(--ink2); font-size: 13px; }
+html[data-design="glassmorphism"] .ow-kachel .v { font-size: 28px; font-weight: 600; letter-spacing: var(--titel-sperrung); line-height: 1.2; }
+html[data-design="glassmorphism"] .ow-kachel .q { color: var(--ink3); }
+html[data-design="glassmorphism"] #rechts .ow-kacheln > .ow-kachel:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+html[data-design="glassmorphism"] #rechts .ow-kacheln > .ow-kachel:last-child:nth-child(odd) .n { grid-column: 1 / -1; }
+html[data-design="glassmorphism"] .ow-balken { height: 8px; border-radius: 4px; }
+html[data-design="glassmorphism"] .ow-balken i { border-radius: 4px; }
+html[data-design="glassmorphism"] .ow-karte { border-radius: 16px; padding: 12px 14px; }
+
+/* Bausteine der Vorlage: gleiche Formen wie die Felder (die Regeln in design-apple.css sind teils stärker, daher hier ausdrücklich) */
+html[data-design="glassmorphism"] .zeit, html[data-design="glassmorphism"] .unten { border-radius: 22px; margin: 12px 0 0; }
+html[data-design="glassmorphism"] .vmenue, html[data-design="glassmorphism"] .sz-pop { border-radius: 16px; }
+html[data-design="glassmorphism"] .kasten, html[data-design="glassmorphism"] .det .kasten, html[data-design="glassmorphism"] .det .vorschau-gross, html[data-design="glassmorphism"] .monitor { border-radius: 14px; }
+html[data-design="glassmorphism"] .szk, html[data-design="glassmorphism"] .gk, html[data-design="glassmorphism"] .pk, html[data-design="glassmorphism"] .bkachel, html[data-design="glassmorphism"] .bk { border-radius: 16px; }
+html[data-design="glassmorphism"] .lf { border-radius: 10px; }
+html[data-design="glassmorphism"] .chip, html[data-design="glassmorphism"] .ca, html[data-design="glassmorphism"] .pchip { border-radius: 999px; }
+/* Verweise im Text („Alle anzeigen“, „Mehr“, „Zurück“) haben die Farbe der Schrift; halbfett zeigen sie, dass man sie antippen kann (Regel 7) */
+html[data-design="glassmorphism"] .agw-alle, html[data-design="glassmorphism"] .bib-h a, html[data-design="glassmorphism"] .bib-z.blau, html[data-design="glassmorphism"] .vl-ag-hlink,
+html[data-design="glassmorphism"] .vl-ag-link, html[data-design="glassmorphism"] .vl-ag-zlink, html[data-design="glassmorphism"] .vl-ag-zeile.mehr b, html[data-design="glassmorphism"] .vl-ag-art-knopf,
+html[data-design="glassmorphism"] .ak-klein, html[data-design="glassmorphism"] .ak-alle, html[data-design="glassmorphism"] .bt-mehr, html[data-design="glassmorphism"] .lzurueck { font-weight: 600; }
+html[data-design="glassmorphism"] .vl-md a { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+
+/* Leisten auf der Bühne bei schmaler Bühne (Container „buehne“ in ohmwerk.css). Gemessen am 13.12.2026 in Chrome, Fenster 1600 px: Bühne 922 px,
+   Werkzeuge 412 px, Ansichten 215 px, Lücke 27 px. Darunter stoßen sie aneinander: unter 900 px Bühne zeigen die Werkzeuge nur Symbole
+   (Name im Tooltip), unter 650 px stehen die Ansichten unten rechts */
+@container buehne (max-width: 900px) {
+  html[data-design="glassmorphism"] .ow-oben-mitte .seg b { font-size: 0; gap: 0; }
+  html[data-design="glassmorphism"] .ow-oben-links { top: 58px; right: 16px; left: auto; }
+}
+@container buehne (max-width: 710px) {
+  html[data-design="glassmorphism"] .ow-oben-rechts { top: auto; bottom: 16px; }
+  html[data-design="glassmorphism"] .ow-oben-links { top: 16px; right: 16px; left: auto; }
+  html[data-design="glassmorphism"] .ow-oben-links .seg b { font-size: 0; gap: 0; }
+  html[data-design="glassmorphism"] .ow-hinweis { right: 270px; }
+}
+
+/* Rechtsklick-Menü: weiße Karte wie die Felder, im Dunkeln eine Stufe heller als das Feld */
+html[data-design="glassmorphism"] .km { border-radius: 14px; background: color-mix(in srgb, var(--f1) 96%, transparent); }
+html[data-design="glassmorphism"] .km button { border-radius: 9px; }
+@media (prefers-color-scheme: dark) { html[data-design="glassmorphism"] .km { background: color-mix(in srgb, var(--f3) 96%, transparent); } }
+
+/* Die Unschärfe liegt auf den ruhenden Flächen, nie auf der 3D-Szene. */
+html[data-design] .app { isolation: isolate; background: var(--fenster); }
+html[data-design] .app::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--nebel);
+  background: radial-gradient(ellipse at 2% 20%, #ffadce, transparent 47%),
+    radial-gradient(ellipse at 48% 94%, #ac94ff, transparent 65%),
+    radial-gradient(ellipse at 99% 34%, #7ec9ff, transparent 62%); }
+html[data-design] :is(.mitte,.top,.seiten) { background: transparent; }
+html[data-design] .top { height: 46px; }
+html[data-design] .seiten { height: 60px; }
+html[data-design] :is(.feld,.pages), html[data-design] .ow-schwebe .seg, html[data-design] .ow-geraet {
+  background: var(--glas); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px var(--kante),var(--schatten);
+}
+html[data-design] .pages { background: var(--glas-hell); }
+html[data-design] .pg.on, html[data-design] .ow-schwebe .seg b.on { background: var(--akz-tief); color: var(--akz-hell); }
+html[data-design] .kn { border-radius: 12px; }
+html[data-design] .kn.haupt { border-radius: 12px; background: var(--akz); }
+html[data-design] .ow-kachel { background: var(--glas); border-radius: 14px; padding: 9px 12px; }
+html[data-design] .ow-kachel .v { font-size: 24px; }
+html[data-design] body[data-bereich="werkbank"] #mmitte { background: radial-gradient(ellipse, var(--licht), transparent 78%),var(--matte); }
+html[data-design] .ow-buehne { transition: bottom .15s ease; }
+#mmitte:has(.fb-auszug) .ow-buehne { bottom: min(33%, 260px); }
+.fb-auszug { position: absolute; inset: auto 0 0; height: min(33%, 260px); background: var(--glas-hell); border-top: 1px solid var(--kante); display: flex; flex-direction: column; }
+.fb-auszug header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+.fb-auszug button { padding: 4px; display: flex; }
+.fb-auszug > div { overflow: auto; padding: 0 16px 12px; }
+.fb-auszug table { font-variant-numeric: tabular-nums; width: 100%; }
+.fb-auszug td { overflow-wrap: anywhere; }
+.fb-auszug p { margin: 4px 0 8px; }
+.fb-auszug th { position: sticky; top: 0; background: var(--f2); }
+.fb-streifen { padding: 10px 12px; border-bottom: 1px solid var(--l); }
+.fb-streifen > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); gap: 3px; }
+.fb-streifen button, .fb-nav button { display: flex; gap: 7px; align-items: center; min-width: 0; min-height: 31px; border-radius: 10px; padding: 5px 8px; font-size: 13px; font-weight: 500; text-align: left; }
+.fb-streifen button:hover, .fb-nav button:hover, .fb-liste button:hover, .fb-teiler:hover { background: var(--hover); }
+.fb-streifen [aria-pressed=true], .fb-nav button.on { color: var(--akz-hell); background: var(--akz-tief); font-weight: 600; }
+.fb-streifen .fb-projekt { width: 100%; padding: 7px 8px 10px; }
+.fb-projekt span, .fb-nav span { flex: 1; min-width: 0; }
+.fb-projekt b,.fb-projekt small, .fb-nav span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fb-projekt b { font-size: 16px; }
+.fb-projekt small { color: var(--ink2); font-weight: 500; font-size: 12px; }
+.fb-projekt .i:first-child { width: 26px; height: 26px; color: var(--akz); margin-right: 4px; }
+.fb-streifen .i, .fb-nav .i { width: 16px; height: 16px; flex-shrink: 0; }
+/* Rechte Spalte der Werkbank: Werte oben, angedockter Chat darunter (public/ohm/streifen.js). Der Chat hat Vorrang:
+   Die Leiste lässt sich ziehen, eingeklappt bleiben von den Werten nur die Reiter. */
+.fb-inspektor { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: auto; }
+.ow-geteilt > .fb-inspektor { flex: 0 0 auto; }
+.ow-geteilt > .fb-inspektor.zu { overflow: hidden; }
+.ow-geteilt > .fb-inspektor.zu > :not(:first-child) { display: none; }
+.fb-inspektor > .ins { overflow: visible; flex: none; }
+.fb-inspektor > * { flex-shrink: 0; }
+.fb-leiste { flex: none; display: flex; align-items: center; gap: 4px; min-height: 38px; padding: 3px 6px; border-block: 1px solid var(--l); }
+.ow-geteilt > .fb-leiste { cursor: row-resize; touch-action: none; }
+.fb-leiste:focus-visible { outline: 2px solid var(--akz); outline-offset: -2px; }
+.fb-teiler { display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 9px; font-weight: 600; color: var(--ink2); cursor: pointer; white-space: nowrap; }
+.fb-teiler .i, .fb-werte .i { width: 15px; height: 15px; flex: none; }
+.fb-griff { flex: 1; align-self: stretch; display: grid; place-items: center; }
+.fb-griff::before { content: ''; width: 36px; height: 4px; border-radius: 2px; background: var(--l2); transition: background .15s; }
+#rechts:not(.ow-geteilt) .fb-griff::before { visibility: hidden; }
+.ow-geteilt > .fb-leiste:hover .fb-griff::before, .fb-leiste.zieht .fb-griff::before { background: var(--akz); }
+.fb-werte { display: grid; place-items: center; width: 32px; height: 30px; border-radius: 8px; color: var(--ink2); cursor: pointer; }
+.fb-teiler:hover, .fb-werte:hover { background: var(--hover); color: var(--ink); }
+body[data-bereich=werkbank] #rechts .agk.angedockt .agk-sieht { display: none; }   /* „sieht: …“ nimmt in der schmalen Spalte eine Zeile; das Auge nennt es im Hinweis */
+body[data-bereich=werkbank] #rechts .agk.angedockt .agk-verlauf { padding-bottom: 20px; scroll-padding-bottom: 20px; }
+body[data-bereich=werkbank] .agk-knopf { bottom: 13px; }
+body[data-bereich=werkbank] #rechts > .agk.angedockt { background: transparent; }
+body[data-bereich=werkbank] #rechts .agk-kopf { background: var(--glas); }
+body[data-bereich=werkbank] #rechts .agk-feld { background: var(--glas-hell); }
+@media (max-height: 760px) {
+  .fb-streifen { max-height: 146px; overflow: auto; flex: none; }
+  .fb-streifen button { min-height: 25px; padding-block: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-design] .ow-buehne { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { html[data-design] { --glas: var(--f1); --glas-hell: var(--f1); --nebel: 0; } }
+
+/* Feldbuch, Suche und Detailblatt */
+body[data-bereich=feldbuch] { --bl: 234px; --br: 352px; }
+.fb-nav, .fb-form, .fb-mitte { overflow: auto; padding: 18px; min-height: 0; flex: 1; }
+.fb-nav, .fb-mitte, .fb-titel, .fb-stand { display: flex; flex-direction: column; }
+.fb-nav { gap: 4px; }
+.fb-nav button { flex-shrink: 0; gap: 10px; font-size: 14px; }
+.fb-nav small { margin-left: auto; }
+.fb-nav h2 { font-size: 22px; margin: 0 0 10px; }
+.fb-nav h3 { font-size: 13px; margin: 15px 8px 4px; color: var(--ink2); }
+.fb-boden { margin-top: auto; padding-top: 20px; font-size: 13px; display: flex; gap: 8px; align-items: center; color: var(--ink2); }
+.fb-mitte { gap: 14px; }
+.fb-aktionen,.fb-kopf,.fb-paar,.fb-knopfreihe { display: flex; gap: 8px; align-items: center; }
+.fb-aktionen { flex-wrap: wrap; }
+.fb-kopf,.fb-knopfreihe { justify-content: space-between; }
+.fb-kopf { margin-bottom: 12px; }
+.fb-kopf b { font-size: 18px; overflow-wrap: anywhere; }
+.fb-aktionen input { flex: 1; min-width: 180px; }
+.fb-paar label { flex: 1; min-width: 0; }
+.fb-mitte input, .fb-form :is(input,textarea,select) { font: inherit; color: var(--ink); border: 1px solid var(--l2); border-radius: 10px; padding: 7px 10px; background: var(--glas-hell); min-height: 34px; }
+.fb-form :is(input,textarea,select) { width: 100%; font-size: 14px; margin-top: 4px; resize: vertical; font-weight: 500; }
+.fb-mitte input:focus, .fb-form :is(input,textarea,select):focus, html[data-design] button:focus-visible { outline: 2px solid var(--akz); outline-offset: 1px; }
+.fb-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fb-form label,.fb-form summary { display: block; font-size: 13px; color: var(--ink2); font-weight: 600; margin-bottom: 10px; overflow-wrap: anywhere; }
+.fb-form summary { display: list-item; }
+.fb-form details { padding: 10px; background: var(--glas); border-radius: 10px; margin-bottom: 10px; }
+.fb-form details:not([open]) summary { margin: 0; }
+.fb-form details small { display: block; margin: -6px 0 10px; color: var(--ink2); }
+.fb-liste { flex: 1; min-height: 0; overflow: auto; }
+.fb-liste [data-eintrag] { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--l); }
+.fb-liste [aria-pressed=true] { border-radius: 14px; background: var(--glas-hell); box-shadow: inset 3px 0 var(--akz); border-bottom-color: transparent; }
+.fb-liste [aria-pressed=true] .fb-bild { color: var(--akz); }
+.fb-bild { display: flex; padding: 10px; background: var(--akz-zeile); border-radius: 12px; }
+.fb-bild .i { width: 24px; height: 24px; }
+.fb-titel { flex: 1; min-width: 0; gap: 3px; }
+.fb-titel > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fb-titel b { font-size: 17px; }
+.fb-titel small, .fb-titel span { color: var(--ink2); font-size: 13px; }
+.fb-stand { text-align: right; gap: 5px; font-weight: 600; font-size: 13px; }
+.fb-stand small { color: var(--warntext); display: inline-flex; gap: 4px; align-items: center; justify-content: end; }
+.fb-stand small .i { width: 13px; height: 13px; }
+.fb-leer { display: grid; justify-items: start; gap: 12px; padding: 22px; color: var(--ink2); }
+.fb-meldung,.fb-warnung,.fb-import { padding: 10px 12px; font-size: 14px; background: var(--glas-hell); border-radius: 12px; overflow-wrap: anywhere; user-select: text; }
+.fb-import { max-height: 60%; overflow: auto; }
+.fb-import button { margin-right: 8px; }
+.fb-warnung,.fb-meldung { color: var(--warntext); border-left: 3px solid var(--orange); }
+
+/* Kollisionen auf der Bühne: Orange ist die feste Signalfarbe für offene Punkte */
+.ow-kollision, .ow-kollision svg { color: var(--orange); }
+
+/* Blatt „Schaltplan“: Glas wie die Schublade, der Plan selbst auf heller Fläche wie Papier auf dem Lichttisch; Auswahl im Akzent */
+.ow-sp { background: var(--glas-hell); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); }
+.ow-sp-flaeche { background: var(--f1); box-shadow: inset 0 0 0 1px var(--kante); color: var(--ink); }
+.ow-sp-flaeche .sp-symbol.on { color: var(--akz); }
+.ow-sp-flaeche .sp-symbol:hover:not(.on) { color: var(--akz-hell); }
+.ow-sp-flaeche .sp-linie { stroke: var(--ink2); }
+.ow-sp-flaeche .sp-knoten { fill: var(--ink2); }
+.ow-sp-flaeche .sp-veraltet { stroke: var(--orange); }
+.ow-sp-seg b.on { background: var(--akz-tief); color: var(--akz-hell); }
+.ow-sp-zu:hover, .ow-sp-steck tr[data-sprung]:hover { background: var(--hover); }
+.ow-sp-leer { color: var(--ink2); } .ow-sp-leer b { color: var(--ink); font-size: 16px; }
+.ow-sp-fuss, .ow-sp-grau { color: var(--ink2); }
+.ow-sp-offen { color: var(--warntext); }
+.ow-sp-meldung { padding: 8px 12px; font-size: 13px; border-radius: 12px; background: var(--glas); border-left: 3px solid var(--ink3); }
+.ow-sp-meldung[data-art="warnung"] { border-left-color: var(--orange); color: var(--warntext); }
+.ow-sp-meldung[data-art="fehler"] { border-left-color: var(--red); color: var(--fehler); }
+.ow-sp-pruefung { background: var(--glas); border-left: 3px solid var(--ink3); }
+.ow-sp-pruefung.warnung { border-left-color: var(--orange); color: var(--warntext); }
+.ow-sp-pruefung.fehler { border-left-color: var(--red); color: var(--fehler); }
+/* Karte im Chat: Beschreibung des Agenten über dem ganzen Befehl, in normaler Schrift */
+.agk-frage .agk-was.vl-ag-zweck { font: 13px/1.45 var(--font); color: var(--ink); margin: 4px 0 8px; }
+body[data-bereich=werkbank] #rechts .agk.angedockt .agk-unter { display: none; }   /* Motor und Modell stehen schon im Feld unten; der Titel bekommt den Platz */
+/* Vorschaubilder der Aufbauten: Die Werkbank malt sie mit durchsichtigem Hintergrund; hier liegt dieselbe Matte darunter wie auf der Bühne */
+.lf.ow-af .th, .ow-ak .bild, .ow-af-det .vorschau-gross { background: radial-gradient(ellipse, var(--licht), transparent 78%), var(--matte); }
+.ow-af-det .vorschau-gross img, .ow-ak .bild img { object-fit: contain; }
+.lf.ow-af.on .ow-af-titel small { color: inherit; opacity: .72; }
+/* Doku je Aufbau: Aussehen. Gelb markiert die neue Verbindung wie in der Drahtfolge, Grün den gesteckten Schritt (Signalfarbe fertig) */
+.dk-schritt:hover { background: var(--hover); }
+.dk-schritt.on { background: var(--akz-tief); }
+.dk-schritt:focus-visible { outline: 2px solid var(--akz); outline-offset: -2px; }
+.dk-haken { background: transparent; box-shadow: inset 0 0 0 1.5px var(--l2); color: #fff; }
+.dk-haken.ja { background: var(--green); box-shadow: none; }
+.dk-nr, .dk-text span, .dk-unter, .dk-bilder figcaption { color: var(--ink3); }
+.dk-schritt.on .dk-nr { color: var(--ink); }
+.dk-punkt { box-shadow: inset 0 0 0 1px rgba(0,0,0,.28); }
+.dk-ok { color: var(--green); }
+.dk-buehne { background: radial-gradient(ellipse, var(--licht), transparent 78%), var(--matte); }
+.dk-marke { background: #ffc400; color: #1a1430; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.dk-leiste input[type=range] { accent-color: var(--akz); }
+.dk-blatt { background: #f7f6f2; color: #16161a; box-shadow: 0 0 0 1px var(--l); }
+.dk-blatt .sp-linie.dk-neu { stroke: #e8a900; stroke-width: 3.6; }
+.dk-hinweis, .dk-notiz { border: 0; border-radius: 12px; padding: 10px 12px; background: var(--glas-hell); color: var(--ink); box-shadow: inset 0 0 0 1px var(--l); font: 13.5px/1.5 var(--font); }
+.dk-hinweis:focus, .dk-notiz:focus { outline: 2px solid var(--akz); outline-offset: 0; }
+.dk-wahl-o { height: 30px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--glas); box-shadow: 0 0 0 1px var(--kante); }
+.dk-wahl-o select { border: 0; background: transparent; color: var(--ink); font: 500 13px var(--font); }
+.dk-wahl-o .i { width: 15px; height: 15px; color: var(--ink2); }
+.dk-titel-aufbau { color: var(--ink2); }
+
+/* Mein Inventar (Bibliothek): ruhige Liste, Menge rechtsbündig, Entfernen erst beim zweiten Klick rot */
+.inv-neu :is(input, select), .inv-dazu input { font: inherit; font-size: 14px; color: var(--ink); border: 1px solid var(--l2); border-radius: 10px; padding: 7px 10px; background: var(--glas-hell); min-height: 34px; }
+.inv-neu :is(input, select):focus, .inv-dazu input:focus { outline: 2px solid var(--akz); outline-offset: 1px; }
+.inv-z { border-radius: 10px; }
+.inv-z:hover { background: var(--hover); }
+.inv-nm small { color: var(--ink2); font-size: 12px; }
+.inv-z .inv-menge { width: 100%; text-align: right; font: inherit; color: var(--ink); border: 1px solid var(--l2); border-radius: 8px; padding: 5px 8px; background: var(--glas-hell); min-height: 30px; }
+.inv-z .inv-menge:focus { outline: 2px solid var(--akz); outline-offset: 1px; }
+.inv-eh { color: var(--ink2); }
+.inv-weg { color: var(--ink3); }
+.inv-weg.inv-sicher { color: var(--red); }
+
+/* ── Simulationsdarstellung: Glas, Paul Tol BuRd, Signalfarben Rot/Grün/Orange nur mit Wort & Symbol ── */
+html[data-design="glassmorphism"] .ow-legende-karte,
+html[data-design="glassmorphism"] .ow-kanal-pop {
+  border-radius: 14px;
+  background: var(--glas-hell);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px var(--kante), var(--schwebe);
+}
+html[data-design="glassmorphism"] .ow-burd-balken { border-radius: 999px; box-shadow: inset 0 0 0 1px #2a2140; }
+html[data-design="glassmorphism"] .ow-burd-unbestimmt i,
+html[data-design="glassmorphism"] .ow-netz-farbe { border: 1px solid #2a2140; box-shadow: none; }
+html[data-design="glassmorphism"] .ow-tempo-skala i { border-radius: 50%; background: var(--akz); box-shadow: 0 0 0 1px #2a2140; }
+html[data-design="glassmorphism"] .ow-tempo-hinweis,
+html[data-design="glassmorphism"] .ow-leise { color: var(--ink2); }
+
+html[data-design="glassmorphism"] .ow-sim-leiste {
+  background: var(--glas-hell);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border-top: 1px solid var(--kante);
+  box-shadow: 0 -6px 24px rgba(31, 38, 135, 0.08);
+}
+html[data-design="glassmorphism"] .ow-sim-leiste.rechnet .ow-sim-plot-box canvas,
+html[data-design="glassmorphism"] .ow-sim-leiste.rechnet .ow-sim-bode-plots canvas { opacity: 0.65; filter: grayscale(0.85); }
+html[data-design="glassmorphism"] .ow-sim-teiler::after { content: ''; display: block; width: 38px; height: 3px; border-radius: 2px; margin: 2px auto 0; background: var(--l2); }
+html[data-design="glassmorphism"] .ow-sim-teiler:hover::after { background: var(--akz); }
+html[data-design="glassmorphism"] .ow-sim-badge { border-radius: 999px; background: var(--f2); color: var(--ink2); }
+html[data-design="glassmorphism"] .ow-sim-badge.ok { background: color-mix(in srgb, var(--green) 16%, var(--f1)); color: var(--ink); }
+html[data-design="glassmorphism"] .ow-sim-badge.ok .i { color: var(--green); }
+html[data-design="glassmorphism"] .ow-sim-badge.offen { background: color-mix(in srgb, var(--orange) 16%, var(--f1)); color: var(--warntext); }
+html[data-design="glassmorphism"] .ow-sim-badge.offen .i { color: var(--orange); }
+html[data-design="glassmorphism"] .ow-sim-badge.fehler { background: color-mix(in srgb, var(--red) 16%, var(--f1)); color: var(--fehler); }
+html[data-design="glassmorphism"] .ow-sim-badge.fehler .i { color: var(--red); }
+html[data-design="glassmorphism"] .ow-sim-badge.rechnet .i { color: var(--akz); }
+html[data-design="glassmorphism"] .ow-sim-warnband { background: color-mix(in srgb, var(--orange) 14%, var(--glas)); color: var(--warntext); border-bottom: 1px solid var(--l); }
+html[data-design="glassmorphism"] .ow-sim-warnband .i { color: var(--orange); }
+html[data-design="glassmorphism"] .ow-kanal-chip { border-radius: 999px; background: var(--f2); box-shadow: inset 0 0 0 1px var(--l); }
+html[data-design="glassmorphism"] .ow-kanal-punkt { border-radius: 50%; }
+html[data-design="glassmorphism"] .ow-kanal-opt { border-radius: 8px; }
+html[data-design="glassmorphism"] .ow-kanal-opt:hover { background: var(--hover); }
+html[data-design="glassmorphism"] .ow-sim-tabelle th { color: var(--ink2); font-weight: 600; border-bottom: 1px solid var(--l); position: sticky; top: 0; background: var(--f1); }
+html[data-design="glassmorphism"] .ow-sim-tabelle td { border-top: 1px solid var(--l); }
+html[data-design="glassmorphism"] .ow-zeit-regler { accent-color: var(--akz); }
+html[data-design="glassmorphism"] .ow-sim-zustand,
+html[data-design="glassmorphism"] .ow-sim-op-hinweis,
+html[data-design="glassmorphism"] .ow-sim-leere-kanaele,
+html[data-design="glassmorphism"] .ow-sim-status,
+html[data-design="glassmorphism"] .ow-sim-schalter-box,
+html[data-design="glassmorphism"] .ow-sim-modell-zeile { border-radius: 12px; background: var(--f2); box-shadow: inset 0 0 0 1px var(--l); }
+html[data-design="glassmorphism"] .ow-sim-zustand.fehler,
+html[data-design="glassmorphism"] .ow-sim-status.fehler { border-left: 3px solid var(--red); background: color-mix(in srgb, var(--red) 12%, var(--f1)); color: var(--fehler); }
+html[data-design="glassmorphism"] .ow-sim-zustand.fehler .i,
+html[data-design="glassmorphism"] .ow-sim-status.fehler .i { color: var(--red); }
+html[data-design="glassmorphism"] .ow-sim-zustand.offen,
+html[data-design="glassmorphism"] .ow-sim-status.offen,
+html[data-design="glassmorphism"] .ow-sim-modell-zeile.offen { border-left: 3px solid var(--orange); background: color-mix(in srgb, var(--orange) 12%, var(--f1)); color: var(--warntext); }
+html[data-design="glassmorphism"] .ow-sim-zustand.offen .i,
+html[data-design="glassmorphism"] .ow-sim-status.offen .i { color: var(--orange); }
+html[data-design="glassmorphism"] .ow-sim-status.ok { border-left: 3px solid var(--green); }
+html[data-design="glassmorphism"] .ow-sim-status.ok .i { color: var(--green); }
+html[data-design="glassmorphism"] .ow-sim-status.rechnet .i { color: var(--akz); }
+html[data-design="glassmorphism"] .ow-modell-stufe { border-radius: 999px; background: var(--f3); color: var(--ink2); }
+html[data-design="glassmorphism"] .ow-modell-stufe.gleichung { background: color-mix(in srgb, var(--green) 16%, var(--f1)); color: var(--ink); }
+html[data-design="glassmorphism"] .ow-modell-stufe.gleichung .i { color: var(--green); }
+html[data-design="glassmorphism"] .ow-modell-stufe.lehrbuch,
+html[data-design="glassmorphism"] .ow-modell-stufe.offen { background: color-mix(in srgb, var(--orange) 16%, var(--f1)); color: var(--warntext); }
+html[data-design="glassmorphism"] .ow-modell-stufe.lehrbuch .i,
+html[data-design="glassmorphism"] .ow-modell-stufe.offen .i { color: var(--orange); }
+html[data-design="glassmorphism"] .ow-sim-modell-grund.offen,
+html[data-design="glassmorphism"] .ow-grenz-tag.orange { color: var(--warntext); font-style: normal; font-weight: 600; }
+html[data-design="glassmorphism"] .ow-grenz-tag.rot { color: var(--fehler); font-style: normal; font-weight: 600; }
+html[data-design="glassmorphism"] .ow-balken i.orange { background: var(--orange); }
+html[data-design="glassmorphism"] .ow-pruef-zeit { padding: 1px 6px; border-radius: 999px; background: var(--f2); color: var(--ink2); }
+html[data-design="glassmorphism"] .ow-sim-form :is(input, select),
+html[data-design="glassmorphism"] .ow-sim-ereignis-zeile :is(input, select),
+html[data-design="glassmorphism"] .ow-sim-feld select {
+  font: inherit; font-size: 12.5px; color: var(--ink);
+  border: 1px solid var(--l2); border-radius: 8px; padding: 4px 7px;
+  background: var(--glas-hell); min-height: 28px;
+}
+html[data-design="glassmorphism"] .ow-sim-form :is(input, select):focus,
+html[data-design="glassmorphism"] .ow-sim-ereignis-zeile :is(input, select):focus,
+html[data-design="glassmorphism"] .ow-sim-feld select:focus { outline: 2px solid var(--akz); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { html[data-design] .ow-sim-leiste { transition: none; } }

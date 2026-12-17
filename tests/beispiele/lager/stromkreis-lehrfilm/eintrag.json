@@ -1,0 +1,38 @@
+{
+ "titel": "Der Stromkreis – einfach erklärt",
+ "art": "Lehrfilm",
+ "gruppe": "arbeit",
+ "format": "16:9",
+ "zahl": 48,
+ "einheit": "Sätze",
+ "beschreibung": "Warum die Lampe sofort leuchtet, obwohl die Elektronen langsam sind.",
+ "schritte": [
+  {
+   "name": "Drehbuch",
+   "ok": true
+  },
+  {
+   "name": "Stimme",
+   "ok": true
+  },
+  {
+   "name": "Bilder",
+   "ok": true
+  },
+  {
+   "name": "Schnitt",
+   "ok": true
+  },
+  {
+   "name": "Prüfung",
+   "ok": false
+  },
+  {
+   "name": "Fertig",
+   "ok": false
+  }
+ ],
+ "geaendert": "2026-11-09T11:05:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

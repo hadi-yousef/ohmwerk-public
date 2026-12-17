@@ -1,0 +1,311 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 14 · WL431 – Prüfpunkte ohne Pinzuordnung",
+ "beschreibung": "U16 aus test4. Offener Versuchsaufbau. Nur das Widerstandsnetz ist angeschlossen. Die drei Anschlüsse des WL431 bleiben getrennt.",
+ "erstellt": "2026-12-16T09:14:04.297Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "wl431-platzhalter",
+   "modell": "verbinder",
+   "name": "WL431 (CHMC) · Pinfolge offen, nicht verbunden",
+   "werte": {},
+   "pins": {
+    "L": "S1:f15",
+    "M": "S1:f16",
+    "R": "S1:f17"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a4",
+    "2": "S1:a8"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c4",
+    "2": "S1:c8"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:e4",
+    "2": "S1:e8"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:g4",
+    "2": "S1:g8"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i4",
+    "2": "S1:i8"
+   }
+  },
+  {
+   "id": "R6",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c12",
+    "2": "S1:c16"
+   }
+  },
+  {
+   "id": "R7",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a16",
+    "2": "S1:a20"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b4",
+   "nach": "S1:f4",
+   "farbe": "rot",
+   "laenge_mm": 28
+  },
+  {
+   "id": "L2",
+   "von": "S1:b8",
+   "nach": "S1:f8",
+   "farbe": "rot",
+   "laenge_mm": 28
+  },
+  {
+   "id": "L3",
+   "von": "S1:d8",
+   "nach": "S1:d12",
+   "farbe": "rot",
+   "laenge_mm": 21.4
+  },
+  {
+   "id": "L4",
+   "von": "S1:b20",
+   "nach": "S1:-a16",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L5",
+   "von": "S1:b12",
+   "nach": "S1:b24",
+   "farbe": "gruen",
+   "laenge_mm": 48.3
+  },
+  {
+   "id": "L6",
+   "von": "S1:b16",
+   "nach": "S1:b26",
+   "farbe": "gelb",
+   "laenge_mm": 41.1
+  },
+  {
+   "id": "L7",
+   "von": "S1:c20",
+   "nach": "S1:b28",
+   "farbe": "schwarz",
+   "laenge_mm": 31
+  },
+  {
+   "id": "L8",
+   "von": "S1:d4",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 27.5
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:14:08.037Z",
+ "zuletzt": "L8 gezogen"
+}

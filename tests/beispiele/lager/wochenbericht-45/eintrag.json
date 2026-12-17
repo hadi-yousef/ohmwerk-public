@@ -1,0 +1,31 @@
+{
+ "titel": "Wochenbericht 45",
+ "art": "Bericht",
+ "gruppe": "fertig",
+ "format": "A4",
+ "zahl": 12,
+ "einheit": "Seiten",
+ "beschreibung": "Alle Messungen der Woche in Zahlen, mit Urteil je Versuch.",
+ "datei": "wochenbericht-45.md",
+ "schritte": [
+  {
+   "name": "Zahlen",
+   "ok": true
+  },
+  {
+   "name": "Text",
+   "ok": true
+  },
+  {
+   "name": "Prüfung",
+   "ok": true
+  },
+  {
+   "name": "Abgelegt",
+   "ok": true
+  }
+ ],
+ "geaendert": "2026-11-07T09:30:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

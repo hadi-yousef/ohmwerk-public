@@ -1,0 +1,333 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 07 · LM386 – Einen Impuls verstärken",
+ "beschreibung": "U9 aus test4. T1 erzeugt einen kleinen Spannungssprung. Der Elko koppelt die Änderung zur Last aus.",
+ "erstellt": "2026-12-16T09:09:26.210Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "lm386-dip8",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f17",
+    "2": "S1:f18",
+    "3": "S1:f19",
+    "4": "S1:f20",
+    "5": "S1:e20",
+    "6": "S1:e19",
+    "7": "S1:e18",
+    "8": "S1:e17"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Kleiner Spannungssprung",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Eingangsteiler 20 Ω",
+   "werte": {
+    "R": {
+     "wert": 20,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 434bfe, Widerstand 20 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h9",
+    "2": "S1:h13"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b21",
+    "2": "S1:b23"
+   }
+  },
+  {
+   "id": "C2",
+   "typ": "elko-100u-35v",
+   "modell": "elko",
+   "name": "Ausgangskopplung",
+   "werte": {
+    "C": {
+     "wert": 0.0001,
+     "quelle": "aufdruck"
+    },
+    "U_max": {
+     "wert": 35,
+     "quelle": "aufdruck"
+    },
+    "aufdruck": {
+     "wert": "100µF 35V",
+     "quelle": "aufdruck"
+    },
+    "durchmesser_mm": {
+     "wert": 6.3,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    },
+    "hoehe_mm": {
+     "wert": 11,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    }
+   },
+   "pins": {
+    "+": "S1:c25",
+    "-": "S1:c26"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Last 20 Ω",
+   "werte": {
+    "R": {
+     "wert": 20,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 434bfe, Widerstand 20 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h24",
+    "2": "S1:h28"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b3",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L2",
+   "von": "S1:i9",
+   "nach": "S1:h19",
+   "farbe": "blau",
+   "laenge_mm": 36.1
+  },
+  {
+   "id": "L3",
+   "von": "S1:j13",
+   "nach": "S1:-j11",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L4",
+   "von": "S1:h18",
+   "nach": "S1:-j15",
+   "farbe": "schwarz",
+   "laenge_mm": 22.8
+  },
+  {
+   "id": "L5",
+   "von": "S1:b20",
+   "nach": "S1:a25",
+   "farbe": "gruen",
+   "laenge_mm": 27.8
+  },
+  {
+   "id": "L6",
+   "von": "S1:a26",
+   "nach": "S1:i24",
+   "farbe": "orange",
+   "laenge_mm": 46.9
+  },
+  {
+   "id": "L7",
+   "von": "S1:j28",
+   "nach": "S1:-j23",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L8",
+   "von": "S1:a21",
+   "nach": "S1:+a17",
+   "farbe": "rot",
+   "laenge_mm": 20.2
+  },
+  {
+   "id": "L9",
+   "von": "S1:a23",
+   "nach": "S1:-a19",
+   "farbe": "schwarz",
+   "laenge_mm": 17.7
+  },
+  {
+   "id": "L10",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 46.6
+  },
+  {
+   "id": "L11",
+   "von": "S1:h20",
+   "nach": "S1:-j17",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L12",
+   "von": "S1:b19",
+   "nach": "S1:+a15",
+   "farbe": "rot",
+   "laenge_mm": 21.8
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:09:49.920Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "T1 schaltet ein kleines Signal an Pin 3. Pin 5 verstärkt die Änderung.",
+  "naechstes": "Zuerst den Eingangsteiler betrachten, dann die positive Seite von C2 an Pin 5."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "Pins 1 und 8 bleiben bei Verstärkung 20 offen, Pin 7 ist hier unbeschaltet.",
+   "L2": "Blau führt den Spannungssprung an Pin 3.",
+   "L5": "Grün führt von Pin 5 zum Pluspol von C2.",
+   "L6": "Orange zeigt den Weg des Impulses zur Last. C2 sperrt nach dem Einschwingen den Gleichanteil."
+  },
+  "notiz": "T1 los ergibt 0 V, gedrückt 9 V × 20 Ω / (10 000 Ω + 20 Ω) = 17,96 mV am unbelasteten Teiler. Mit Spannungsverstärkung 20 beträgt die ideale Signaländerung 0,359 V. Das ist die Änderung, kein absoluter Ausgangspegel. Der Kern zeigt keinen zeitlichen Verlauf. TI LM386, S. 10 https://www.ti.com/lit/ds/symlink/lm386.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

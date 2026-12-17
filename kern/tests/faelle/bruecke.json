@@ -1,0 +1,15 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {}, "werte": {"U": 10}},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "B1.+"}, "werte": {"R": 100}},
+    {"id": "R2", "modell": "widerstand", "pins": {"1": "B1.+"}, "werte": {"R": 200}},
+    {"id": "R3", "modell": "widerstand", "pins": {"1": "R1.2", "2": "B1.-"}, "werte": {"R": 300}},
+    {"id": "R4", "modell": "widerstand", "pins": {"1": "R2.2", "2": "B1.-"}, "werte": {"R": 400}},
+    {"id": "R5", "modell": "widerstand", "pins": {"1": "R1.2", "2": "R2.2"}, "werte": {"R": 500}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"potential": {"R1.2": 7.4117647, "R2.2": 6.8235294}, "R5.I": 0.0011764706, "B1.I": 0.041764706, "weg": ["Brückenschaltung"]}
+}

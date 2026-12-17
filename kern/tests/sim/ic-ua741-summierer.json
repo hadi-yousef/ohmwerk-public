@@ -1,0 +1,189 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "VP",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VM",
+        "modell": "spannungsquelle",
+        "pins": {
+          "+": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "V1",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 2,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "V2",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 3,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "V1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "V2.+",
+          "2": "R1.2"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RF",
+        "modell": "widerstand",
+        "pins": {
+          "1": "R1.2"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "ua741cp-dip8",
+        "modell": "ic",
+        "pins": {
+          "2": "R1.2",
+          "3": "VP.-",
+          "4": "VM.-",
+          "6": "RF.2",
+          "7": "VP.+"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.0017,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments µA741 General-Purpose Operational Amplifiers (SLOS094H), Electrical Characteristics: Supply current I_CC typisch 1,7 mA bei V_CC± = ±15 V ohne Last (max. 2,8 mA)"
+          },
+          "aufdruck": {
+            "wert": "UA741CP",
+            "quelle": "aufdruck"
+          },
+          "A_OL": {
+            "wert": 200000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.4 µA741C, S. 5, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (A_VD typ. 200 V/mV bei V_CC± = ±15 V, R_L >= 2 kΩ, V_O = ±10 V, 25 °C)"
+          },
+          "GBW": {
+            "wert": 1000000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.8 Figure 5-7, S. 8, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (Open-Loop Large-Signal Differential Voltage Amplification A_VD = 0 dB bei f = 1 MHz, V_CC± = ±15 V, 25 °C)"
+          },
+          "R_ein": {
+            "wert": 540000000000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.4 µA741C, S. 5, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (r_i Input resistance typ. 540 GΩ bei 25 °C)",
+            "hinweis": "in früheren Revisionen bis SLOS094G (Januar 2018, laut S. 13 Revision History): typisch 2 MΩ"
+          },
+          "R_aus": {
+            "wert": 575,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.4 µA741C, S. 5, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (r_o Output resistance typ. 575 Ω bei f = 1 MHz, I_O = 0 A, 25 °C)",
+            "hinweis": "in früheren Revisionen bis SLOS094G (Januar 2018, laut S. 13 Revision History): typisch 75 Ω"
+          },
+          "SR": {
+            "wert": 500000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.6 Switching Characteristics µA741C, S. 6, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (SR Slew rate at unity gain typ. 0,5 V/µs = 500 000 V/s bei V_CC± = ±15 V, V_I = 10 V, R_L = 2 kΩ, C_L = 100 pF, 25 °C)"
+          },
+          "U_aus_min": {
+            "wert": 0.05,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.4 µA741C, S. 5, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (V_OM Maximum peak output voltage swing typ. ±14,95 V bei V_CC± = ±15 V, R_L = 10 kΩ, 25 °C => Abstand 0,05 V)",
+            "hinweis": "in früheren Revisionen bis SLOS094G (laut S. 13): ±14 V, Abstand 1,0 V"
+          },
+          "U_aus_max": {
+            "wert": 0.05,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitt 5.4 µA741C, S. 5, Modell µA741C, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (V_OM Maximum peak output voltage swing typ. ±14,95 V bei V_CC± = ±15 V, R_L = 10 kΩ, 25 °C => Abstand 0,05 V)",
+            "hinweis": "in früheren Revisionen bis SLOS094G (laut S. 13): ±14 V, Abstand 1,0 V"
+          }
+        },
+        "versorgung": {
+          "plus": "7",
+          "minus": "4"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt µA741 (SLOS094H), Abschnitte 4, 5.4, 5.6 und 5.8, S. 3 und 5–8, https://www.ti.com/lit/ds/symlink/ua741.pdf, Stand Februar 2026 (Offset-Abgleich-Pins 1 und 5 sowie NC-Pin 8 bleiben offen)",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "opv",
+              "pins": {
+                "+": "@3",
+                "-": "@2",
+                "aus": "@6",
+                "V+": "@7",
+                "V-": "@4"
+              },
+              "werte": "ic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

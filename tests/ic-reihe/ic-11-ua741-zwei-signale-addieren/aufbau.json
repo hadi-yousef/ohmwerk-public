@@ -1,0 +1,440 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 11 · UA741 – Zwei Signale addieren",
+ "beschreibung": "U13 aus test4. Die beiden Taster speisen entgegengesetzte Spannungen in einen invertierenden Summierer.",
+ "erstellt": "2026-12-16T09:12:06.999Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-830",
+   "art": "steckbrett-830",
+   "name": "Steckbrett 830 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "ua741cp-dip8",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f31",
+    "2": "S1:f32",
+    "3": "S1:f33",
+    "4": "S1:f34",
+    "5": "S1:e34",
+    "6": "S1:e33",
+    "7": "S1:e32",
+    "8": "S1:e31"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "A · +9 V",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "T2",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "B · −9 V",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g16",
+    "2": "S1:d16",
+    "3": "S1:g18",
+    "4": "S1:d18"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h9",
+    "2": "S1:h13"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j18",
+    "2": "S1:j22"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h22",
+    "2": "S1:h26"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b33",
+    "2": "S1:b37"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b30",
+    "2": "S1:b32"
+   }
+  },
+  {
+   "id": "C2",
+   "typ": "elko-100u-35v",
+   "modell": "elko",
+   "name": "Minusversorgung puffern",
+   "werte": {
+    "C": {
+     "wert": 0.0001,
+     "quelle": "aufdruck"
+    },
+    "U_max": {
+     "wert": 35,
+     "quelle": "aufdruck"
+    },
+    "aufdruck": {
+     "wert": "100µF 35V",
+     "quelle": "aufdruck"
+    },
+    "durchmesser_mm": {
+     "wert": 6.3,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    },
+    "hoehe_mm": {
+     "wert": 11,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    }
+   },
+   "pins": {
+    "+": "S1:g40",
+    "-": "S1:g41"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Plusversorgung",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -105.8,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  },
+  {
+   "id": "B2",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Minusversorgung",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:-a2",
+    "-": "S1:-j1"
+   },
+   "lage": {
+    "x": -142.3,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b3",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 23.1
+  },
+  {
+   "id": "L2",
+   "von": "S1:j16",
+   "nach": "S1:-j13",
+   "farbe": "braun",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L3",
+   "von": "S1:i13",
+   "nach": "S1:h32",
+   "farbe": "blau",
+   "laenge_mm": 58.4
+  },
+  {
+   "id": "L4",
+   "von": "S1:j26",
+   "nach": "S1:i32",
+   "farbe": "gelb",
+   "laenge_mm": 25.6
+  },
+  {
+   "id": "L5",
+   "von": "S1:a37",
+   "nach": "S1:j32",
+   "farbe": "violett",
+   "laenge_mm": 50.8
+  },
+  {
+   "id": "L6",
+   "von": "S1:a33",
+   "nach": "S1:a43",
+   "farbe": "gruen",
+   "laenge_mm": 39.1
+  },
+  {
+   "id": "L7",
+   "von": "S1:h33",
+   "nach": "S1:-a27",
+   "farbe": "schwarz",
+   "laenge_mm": 47.6
+  },
+  {
+   "id": "L8",
+   "von": "S1:a30",
+   "nach": "S1:-a24",
+   "farbe": "schwarz",
+   "laenge_mm": 13.6
+  },
+  {
+   "id": "L9",
+   "von": "S1:j40",
+   "nach": "S1:-a33",
+   "farbe": "schwarz",
+   "laenge_mm": 55.4
+  },
+  {
+   "id": "L10",
+   "von": "S1:j41",
+   "nach": "S1:-j34",
+   "farbe": "braun",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L11",
+   "von": "S1:h34",
+   "nach": "S1:-j28",
+   "farbe": "braun",
+   "laenge_mm": 25.8
+  },
+  {
+   "id": "L12",
+   "von": "S1:a32",
+   "nach": "S1:+a26",
+   "farbe": "rot",
+   "laenge_mm": 18.3
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:12:24.228Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Ein Summierer mit zwei Tastern und entgegengesetzten Vorzeichen.",
+  "naechstes": "T1, T2 und beide zusammen betrachten. Bezug ist der Mittelpunkt der Batterien."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "Oberes Minus ist der 0-V-Bezug, unteres Minus ist −9 V. Pin 1, 5 und 8 bleiben bei dieser TI-Variante offen.",
+   "L3": "Blau führt +9 V über zweimal 10 kΩ zum Summenpunkt.",
+   "L4": "Gelb speist dort −9 V über ebenfalls zweimal 10 kΩ ein.",
+   "L5": "R5 mit 10 kΩ führt den Ausgang zurück an Pin 2.",
+   "L6": "Grün führt den Ausgang an Pin 6 nach a43."
+  },
+  "notiz": "Der ideale Verstärkungsfaktor ist pro Zweig −10 kΩ / 20 kΩ = −0,5. Nur T1 ergibt −4,5 V. Nur T2 ergibt +4,5 V. Beide zusammen ergeben −4,5 V + 4,5 V = 0 V. Auch ohne Tastendruck sind es ideal 0 V. TI µA741CP, Abb. 4-2 https://www.ti.com/lit/ds/symlink/ua741.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

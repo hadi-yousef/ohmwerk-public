@@ -1,0 +1,172 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VREF",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 4.5,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VA",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 3,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VB",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 6,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RA",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 2200,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RB",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 2200,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "lm393-dip8",
+        "modell": "ic",
+        "pins": {
+          "1": "RA.2",
+          "2": "VREF.+",
+          "3": "VA.+",
+          "4": "B1.-",
+          "5": "VB.+",
+          "6": "VREF.+",
+          "7": "RB.2",
+          "8": "B1.+"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.00045,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments LM393 (SLCS005AH), S. 8, Electrical Characteristics (LM293, LM393): Supply current I_CC typisch 0,45 mA bei V_CC = 5 V ohne Last (max. 1,0 mA)"
+          },
+          "aufdruck": {
+            "wert": "LM393",
+            "quelle": "aufdruck"
+          },
+          "A_OL": {
+            "wert": 200000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LM393x / LM2903x (SLCS005AH), Abschnitt 5.8 LM393 (without A suffix), S. 8, Modell LM393, https://www.ti.com/lit/ds/symlink/lm393.pdf, Stand April 2025 (A_VD typ. 200 V/mV bei V_CC = 15 V, V_O = 1,4–11,4 V, R_L >= 15 kΩ nach V_CC, 25 °C)"
+          },
+          "U_CE_sat": {
+            "wert": 0.13,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LM393x / LM2903x (SLCS005AH), Abschnitt 5.8 LM393 (without A suffix), S. 8, Modell LM393, https://www.ti.com/lit/ds/symlink/lm393.pdf, Stand April 2025 (V_OL Low-level output voltage typ. 130 mV = 0,13 V, max. 400 mV bei I_OL = 4 mA, V_ID = −1 V, 25 °C)"
+          },
+          "I_aus_max": {
+            "wert": 0.02,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LM393x / LM2903x (SLCS005AH), Abschnitt 5.1 Absolute Maximum Ratings, S. 4, Modell LM393, https://www.ti.com/lit/ds/symlink/lm393.pdf, Stand April 2025 (Output current I_O Max. 20 mA für Non-B Versions)",
+            "hinweis": "garantierter Sinkstrom I_OL mindestens 6 mA bei V_OL = 1,5 V (S. 8)"
+          }
+        },
+        "versorgung": {
+          "plus": "8",
+          "minus": "4"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt LM393x / LM2903x (SLCS005AH), Abschnitte 4, 5.1 und 5.8, S. 3, 4 und 8, https://www.ti.com/lit/ds/symlink/lm393.pdf, Stand April 2025",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "komparator",
+              "pins": {
+                "+": "@3",
+                "-": "@2",
+                "aus": "@1",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "B",
+              "modell": "komparator",
+              "pins": {
+                "+": "@5",
+                "-": "@6",
+                "aus": "@7",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

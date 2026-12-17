@@ -1,0 +1,56 @@
+{
+  "beschreibung": "M7a Infrastruktur: Erfundenes IC mit drei Widerständen und innerem Knoten #m (RECHENWERK.md 12.1, 12.2, 12.4)",
+  "formel": "R_par = R2 || (R3 + R_ext) = 4000/3 Ω, R_ges = R1 + R_par = 7000/3 Ω, I_1 = 9 / R_ges = 27/7 mA, U_m = 36/7 V, I_2 = -18/7 mA, I_3 = -9/7 mA, Σ I_pin = 0",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 9, "quelle": "annahme", "hinweis": "Prüfwert" } },
+        "signal": { "art": "ac", "betrag": 1, "phase_grad": 0 }
+      },
+      {
+        "id": "U1",
+        "typ": "pruef-teiler-ic",
+        "modell": "verbinder",
+        "pins": { "1": "B1.+", "2": "B1.-" },
+        "werte": {},
+        "ersatz": {
+          "fundstelle": "Prüffall M7a: erfundenes Widerstandsnetz mit innerem Knoten #m",
+          "elemente": [
+            {
+              "id": "R1",
+              "modell": "widerstand",
+              "pins": { "1": "@1", "2": "#m" },
+              "werte": { "R": { "wert": 1000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+            },
+            {
+              "id": "R2",
+              "modell": "widerstand",
+              "pins": { "1": "#m", "2": "@2" },
+              "werte": { "R": { "wert": 2000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+            },
+            {
+              "id": "R3",
+              "modell": "widerstand",
+              "pins": { "1": "#m", "2": "@3" },
+              "werte": { "R": { "wert": 2000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+            }
+          ]
+        }
+      },
+      {
+        "id": "RL",
+        "modell": "widerstand",
+        "pins": { "1": "U1.3", "2": "B1.-" },
+        "werte": { "R": { "wert": 2000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

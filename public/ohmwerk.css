@@ -1,0 +1,331 @@
+/* Ohmwerk: eigene Regeln der Werkbank, Vorsilbe ow-. Gewählter Entwurf A mit Kacheln aus B und Rechenweg-Karten aus C
+   (docs/entwuerfe/2026-12-12-werkbank). Farben, Schrift und Maße kommen aus design-apple.css (byte-gleich mit der Vorlage) und darüber aus design-glas.css
+   (Stil „Glassmorphism“). Hier steht der Aufbau, das Aussehen steht in design-glas.css. */
+body[data-bereich="werkbank"] { --bl: 286px; --br: 344px; }
+body[data-bereich="bauteile"] { --bl: 230px; --br: 344px; }
+
+/* ── Bühne ── */
+.ow-buehne { position: absolute; inset: 0; overflow: hidden; }
+.ow-buehne canvas.ow-flaeche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+body[data-bereich="werkbank"] #mmitte { position: relative; }
+.ow-schwebe { position: absolute; display: flex; gap: 8px; align-items: center; z-index: 3; }
+.ow-schwebe .seg { background: var(--f2); box-shadow: var(--schatten); }
+.ow-schwebe .seg b { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
+.ow-schwebe .seg b .i { width: 15px; height: 15px; }
+.ow-oben-mitte { top: 12px; left: 50%; transform: translateX(-50%); }
+.ow-oben-rechts { top: 12px; right: 12px; }
+.ow-oben-links { top: 12px; left: 12px; }
+/* Die Farbwahl der Leitung steht unter den Werkzeugen statt daneben: mit 10 Farben stieß sie an die Ansichten. Die Bühne ist ein
+   Container, damit der Stil die Leisten bei schmaler Bühne kürzen kann (Grenzen in design-glas.css) */
+.ow-buehne { container: buehne / inline-size; }
+.ow-oben-mitte { flex-direction: column; }
+.ow-hinweis { position: absolute; left: 14px; bottom: 12px; right: 14px; color: var(--ink3); font-size: 13px; z-index: 3; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ow-hinweis b { color: var(--ink2); font-weight: 600; }
+.ow-farben { display: flex; gap: 6px; padding: 5px 8px; background: var(--f2); border-radius: 8px; box-shadow: var(--schatten); }
+.ow-farben button { width: 16px; height: 16px; border-radius: 50%; border: 0; padding: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.ow-farben button.on { box-shadow: 0 0 0 2px var(--f2), 0 0 0 4px var(--akz); }
+.ow-marke { position: absolute; transform: translate(-50%, -100%); margin-top: -10px; z-index: 2; background: var(--f2); color: var(--ink); border-radius: 8px; padding: 3px 8px;
+  box-shadow: var(--schatten); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.ow-marke b { font-weight: 600; margin-right: 6px; }
+.ow-marke.on { background: var(--akz); color: #fff; }
+.ow-marke.rot { background: var(--red); color: #fff; }
+.ow-marke::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 1px; }
+.ow-zeiger { position: absolute; z-index: 4; pointer-events: none; background: var(--f2); border-radius: 8px; padding: 4px 9px; box-shadow: var(--schatten); font-size: 13px;
+  font-variant-numeric: tabular-nums; white-space: nowrap; transform: translate(14px, 14px); }
+.ow-zeiger b { font-weight: 600; }
+.ow-zeiger span { color: var(--ink2); }
+.ow-geraet { position: absolute; left: 12px; bottom: 40px; z-index: 3; width: 300px; background: var(--f2); border-radius: 12px; box-shadow: var(--schatten); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ow-geraet .ow-anzeige { font: 600 34px ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.ow-geraet .ow-anzeige span { font-size: 18px; color: var(--ink2); margin-left: 6px; }
+.ow-geraet .ow-spitzen { display: flex; flex-direction: column; gap: 2px; color: var(--ink2); }
+.ow-geraet .ow-kopfzeile { display: flex; justify-content: space-between; align-items: center; }
+.ow-geraet .ow-kopfzeile b { font-size: 15px; }
+.ow-leer { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; pointer-events: none; }
+.ow-leer > div { pointer-events: auto; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; color: var(--ink2); }
+.ow-leer b { color: var(--ink); font-size: 17px; font-weight: 600; }
+.ow-fehler { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); z-index: 3; }
+
+/* ── Listen links ── */
+.ow-feld { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.ow-liste { padding: 4px 0 8px; overflow: auto; flex: 1; min-height: 0; }
+.ow-gruppe { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 4px; color: var(--ink2); font-weight: 600; }
+.ow-gruppe span { font-weight: 400; color: var(--ink3); }
+.ow-gruppe a { color: var(--akz); font-weight: 400; cursor: default; }
+.ow-z { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; min-height: 28px; margin: 0 6px; padding: 0 8px; border-radius: 7px; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; width: calc(100% - 12px); }
+.ow-z:hover { background: var(--hover); }
+.ow-z .w { color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ow-z .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ow-z.on { background: var(--akz); color: #fff; } .ow-z.on .w { color: rgba(255,255,255,.85); }
+.ow-z .i { width: 15px; height: 15px; color: var(--ink2); justify-self: center; } .ow-z.on .i { color: #fff; }
+.ow-z.rot .w { color: var(--red); } .ow-z.on.rot .w { color: #fff; }
+.ow-farbe { width: 12px; height: 12px; border-radius: 4px; justify-self: center; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.ow-fuss { border-top: 1px solid var(--l); padding: 10px 14px; display: flex; align-items: center; gap: 8px; color: var(--ink2); min-height: 40px; }
+.ow-punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+.ow-punkt.orange { background: var(--orange); } .ow-punkt.rot { background: var(--red); } .ow-punkt.grau { background: var(--ink3); }
+.ow-suche { margin: 8px 10px 2px; height: 28px; border-radius: 7px; background: var(--f2); display: flex; align-items: center; gap: 6px; padding: 0 9px; color: var(--ink3); }
+.ow-suche input { flex: 1; border: 0; background: none; color: var(--ink); font: inherit; outline: none; min-width: 0; }
+.ow-segkopf { padding: 8px 10px 4px; }
+.ow-segkopf .seg { display: flex; } .ow-segkopf .seg b { flex: 1; text-align: center; }
+.ow-teil { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; align-items: center; margin: 0 6px; padding: 5px 8px; border-radius: 7px; border: 0; background: none; color: inherit;
+  font: inherit; text-align: left; width: calc(100% - 12px); }
+.ow-teil:hover { background: var(--hover); }
+.ow-teil.on { background: var(--akz); color: #fff; }
+.ow-teil .u { grid-column: 2; color: var(--ink2); font-size: 12px; } .ow-teil.on .u { color: rgba(255,255,255,.85); }
+.ow-teil .da { color: var(--green); } .ow-teil.on .da { color: #fff; }
+
+/* ── Inspektor rechts ── */
+.ow-kopf { display: flex; gap: 12px; align-items: center; padding: 12px 14px 4px; }
+.ow-bild { width: 52px; height: 52px; border-radius: 10px; background: var(--f2); display: grid; place-items: center; flex: none; overflow: hidden; }
+.ow-bild .i { width: 22px; height: 22px; color: var(--ink2); }
+.ow-kopf b { font-size: 15px; font-weight: 600; display: block; }
+.ow-kopf span { color: var(--ink2); }
+.ow-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ow-kachel { background: var(--f2); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.ow-kachel .n { color: var(--ink2); }
+.ow-kachel .v { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ow-kachel .q { color: var(--ink3); font-size: 12px; }
+.ow-kachel.rot .v { color: var(--red); }
+.ow-abschnitt { font-weight: 600; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+.ow-abschnitt span { color: var(--ink3); font-weight: 400; }
+.ow-q { color: var(--ink3); font-size: 12px; margin-left: 6px; }
+.ow-q.offen { color: var(--orange); }
+.ow-wert { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; border-radius: 7px; padding: 0 6px; margin: 0 -6px; border: 0; background: none; color: inherit; font: inherit; width: calc(100% + 12px); text-align: left; }
+.ow-wert:hover { background: var(--hover); }
+.ow-wert .l { color: var(--ink2); }
+.ow-wert .w { font-variant-numeric: tabular-nums; text-align: right; }
+.ow-balken { height: 6px; border-radius: 3px; background: var(--f3); overflow: hidden; margin-top: 4px; }
+.ow-balken i { display: block; height: 100%; border-radius: 3px; background: var(--green); max-width: 100%; }
+.ow-balken i.rot { background: var(--red); }
+.ow-ok { color: var(--green); font-weight: 600; }
+.ow-schlecht { color: var(--red); font-weight: 600; }
+.ow-karte { background: var(--f2); border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 3px; }
+.ow-karte .t { color: var(--ink2); }
+.ow-karte .f { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.ow-karte .e { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink2); overflow-wrap: anywhere; }
+.ow-karte .r { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ow-pruefung { display: grid; grid-template-columns: 18px 1fr; gap: 6px; align-items: start; }
+.ow-pruefung .i { width: 16px; height: 16px; margin-top: 1px; }
+.ow-pruefung.fehler .i { color: var(--red); } .ow-pruefung.warnung .i { color: var(--orange); } .ow-pruefung.hinweis .i { color: var(--ink3); }
+.ow-tabelle { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ow-tabelle th { text-align: left; color: var(--ink2); font-weight: 500; padding: 5px 4px; }
+.ow-tabelle td { padding: 6px 4px; border-top: 1px solid var(--l); vertical-align: top; }
+.ow-tabelle .r { text-align: right; }
+.ow-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+.ow-schalter { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+.ow-regler { width: 100%; }
+.ow-titel { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; border: 0; background: none; color: var(--ink); font-family: inherit; padding: 4px 8px; margin-left: -8px; border-radius: 7px; }
+.ow-titel:hover { background: var(--hover); }
+.ow-titel span { color: var(--ink2); font-weight: 400; font-size: 13px; }
+.ow-titel .i { width: 13px; height: 13px; color: var(--ink2); align-self: center; }
+.ow-pdf { width: 100%; height: 520px; border: 0; border-radius: 8px; background: var(--f2); }
+@media (prefers-color-scheme: dark) { html[data-design] .ow-farbe, html[data-design] .ow-farben button { box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); } }
+/* Das Lage-Fenster unten rechts liegt über dem Knopf „Agent“ (Vorlage: .pop z-index 60, .agk-knopf 160); sonst deckt der Knopf „Einstellungen …“ zu.
+   Fehler der Vorlage, dokumentiert in docs/BUGS.md */
+.st-r .pop { z-index: 165; }
+/* Bauteile › 3D-Modelle: Titel der Bühne unter dem Rückweg, Fassungen umbrechend, Beschreibung lesbar und markierbar */
+#b-mb .b-titel { top: 44px; }
+.ow-fassungen { display: flex; flex-wrap: wrap; align-self: stretch; }
+.ow-beschreibung { color: var(--ink); user-select: text; }
+
+/* Kollisionen auf der Bühne: unten rechts über dem Hinweis, Orange = offener Punkt */
+.ow-unten-rechts { right: 12px; bottom: 36px; }
+/* Blatt „Schaltplan“ (public/ohm/schaltplan.js): liegt über der ganzen Bühne, Plan scrollt, Kopf und Fuß bleiben stehen */
+.ow-sp { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; min-height: 0; }
+.ow-sp-kopf { display: flex; align-items: center; gap: 8px; padding: 10px 14px; flex: none; }
+.ow-sp-kopf > b { font-size: 15px; margin-right: 6px; }
+.ow-sp-kopf .kn { display: inline-flex; align-items: center; gap: 5px; }
+.ow-sp-kopf .kn .i, .ow-sp-zu .i { width: 15px; height: 15px; }
+.ow-sp-rest { flex: 1; }
+.ow-sp-zu { display: flex; padding: 5px; border: 0; background: none; color: inherit; border-radius: 8px; }
+.ow-sp-meldung { margin: 0 14px 8px; flex: none; }
+.ow-sp-flaeche { flex: 1; min-height: 0; overflow: auto; margin: 0 14px; border-radius: 14px; outline: none; touch-action: none; }
+.ow-sp-flaeche.steck { touch-action: auto; }
+.ow-sp-flaeche svg.sp-plan { display: block; margin: 12px auto; user-select: none; }
+.ow-sp-flaeche .sp-symbol { cursor: grab; }
+.ow-sp-flaeche .sp-symbol:active { cursor: grabbing; }
+.ow-sp-leer { display: grid; gap: 6px; place-content: center; text-align: center; height: 100%; padding: 24px; }
+.ow-sp-steck { padding: 12px 14px; }
+.ow-sp-steck tr[data-sprung] { cursor: default; }
+.ow-sp-steck h3 { font-size: 13px; margin: 16px 0 4px; }
+.ow-sp-ader { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; white-space: nowrap; }
+.ow-sp-fuss { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 16px 10px; flex: none; font-size: 12px; }
+.ow-sp-norm { margin-left: auto; }
+.ow-sp-pruefung { margin: 0 0 6px; padding: 6px 10px; border-radius: 10px; }
+/* Beine biegen und 3D-Körper im Inspektor */
+.ow-klein { font-size: 12px; color: var(--ink3); }
+.ow-beine .kn { display: inline-flex; align-items: center; gap: 5px; }
+.ow-beine .kn .i { width: 15px; height: 15px; }
+/* Aufbauten (Bereich lager): Zeile mit Vorschaubild, Titel und Projekt, Stufe, Umfang, Stand und Zeit */
+.lf.ow-af, .tk2.ow-af-kopf { grid-template-columns: 72px minmax(0, 1fr) 92px 168px 54px 84px; gap: 10px; }
+.lf.ow-af { min-height: 52px; padding-block: 5px; }
+.lf.ow-af .th { width: 72px; height: 45px; display: grid; place-items: center; }
+.ow-af-titel { display: flex; flex-direction: column; min-width: 0; }
+.ow-af-titel b, .ow-af-titel small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ow-af-titel small { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+.ow-af-stufe, .ow-af-zahl, .ow-af-wann { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ow-ohne-bild { display: grid; place-items: center; width: 100%; height: 100%; color: var(--ink3); }
+.ow-ohne-bild .i { width: 22px; height: 22px; }
+.vorschau-gross .ow-ohne-bild .i, .gk .bild .ow-ohne-bild .i { width: 44px; height: 44px; opacity: .55; }
+.ow-af-det .akt { flex-wrap: wrap; }
+.ow-af-det .akt .kn { display: inline-flex; align-items: center; gap: 6px; }
+.ow-af-det .akt .kn .i { width: 15px; height: 15px; }
+.ow-af-stufe-gross { display: flex; align-items: center; gap: 7px; margin: 8px 0 2px; font-size: 13px; color: var(--ink2); }
+.ow-af-stufe-gross .i { width: 15px; height: 15px; }
+.ow-einordnen { margin: 0 16px 8px; display: flex; }
+.ow-einordnen b { flex: 1; text-align: center; cursor: pointer; }
+.ow-sammlung .li .i { width: 15px; height: 15px; flex: none; margin-right: 7px; opacity: .8; }
+.ow-sammlung .li .nm { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+@media (max-width: 1280px) { .lf.ow-af, .tk2.ow-af-kopf { grid-template-columns: 64px minmax(0, 1fr) 84px 54px; } .lf.ow-af .ow-af-zahl, .lf.ow-af .ow-af-wann, .tk2.ow-af-kopf > :nth-child(4), .tk2.ow-af-kopf > :nth-child(6) { display: none; } .lf.ow-af .th { width: 64px; height: 40px; } }
+/* Doku je Aufbau (Entwurf B „Steckliste links“, docs/entwuerfe/1676-doku/LIESMICH.md): Aufbau der drei Spalten */
+body[data-bereich=doku] { --bl: 300px; --br: 400px; }
+.dk-rolle, .dk-rechts, .dk-abschnitt { height: 100%; overflow: auto; }
+.dk-rolle { padding-bottom: 12px; }
+.dk-bh { display: flex; justify-content: space-between; gap: 8px; }
+.dk-schritt { display: grid; grid-template-columns: 22px 22px minmax(0, 1fr); gap: 8px; align-items: start; padding: 7px 10px; margin: 1px 8px; border-radius: 10px; cursor: pointer; }
+.dk-haken { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; display: grid; place-items: center; cursor: pointer; }
+.dk-haken[disabled] { cursor: default; }
+.dk-haken .i { width: 13px; height: 13px; }
+.dk-nr { font: 600 12px/20px ui-monospace, Menlo, monospace; }
+.dk-text { min-width: 0; }
+.dk-text b, .dk-text span { display: block; overflow-wrap: anywhere; }
+.dk-text span { font-size: 12px; margin-top: 1px; }
+.dk-text code, .dk-weg { font: 600 12px ui-monospace, Menlo, monospace; }
+.dk-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; flex: none; }
+.dk-teile .li .i { width: 15px; height: 15px; margin-right: 7px; flex: none; }
+.dk-teile .li .nm { flex: 1; text-align: left; }
+.dk-mitte { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.dk-kopf { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 14px 16px 10px; }
+.dk-kopf h2 { font-size: 17px; margin: 0; }
+.dk-unter { font-size: 13px; }
+.dk-ok { display: inline-flex; gap: 4px; align-items: center; font-weight: 600; }
+.dk-ok .i { width: 14px; height: 14px; }
+.dk-buehne { position: relative; flex: 1; min-height: 0; margin: 0 12px; border-radius: 16px; overflow: hidden; }
+.dk-buehne canvas.ow-flaeche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+.dk-werkzeuge { position: absolute; left: 12px; top: 12px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+.dk-werkzeuge .kn, .dk-leiste .kn, .dk-wahl-o { display: inline-flex; gap: 6px; align-items: center; }
+.dk-werkzeuge .kn .i, .dk-leiste .kn .i { width: 15px; height: 15px; }
+.dk-marken { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.dk-marke { position: absolute; transform: translate(-50%, 14px); padding: 2px 9px; border-radius: 999px; font: 700 12px ui-monospace, Menlo, monospace; white-space: nowrap; }
+.dk-leiste { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+.dk-leiste input[type=range] { flex: 1; min-width: 60px; }
+.dk-blatt { display: block; width: calc(100% - 24px); margin: 0 12px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.dk-blatt svg { display: block; width: 100%; height: auto; }
+.dk-hinweis { display: block; width: calc(100% - 24px); margin: 0 12px; resize: vertical; min-height: 64px; }
+.dk-netz { margin: 0 12px; width: calc(100% - 24px); }
+.dk-abschnitt { padding: 18px 22px; }
+.dk-abschnitt h2 { font-size: 18px; margin: 0 0 12px; } .dk-abschnitt h3 { font-size: 14px; margin: 18px 0 6px; }
+.dk-abschnitt .fb-form { max-width: 560px; }
+.dk-bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.dk-bilder figure { margin: 0; } .dk-bilder img { display: block; width: 100%; border-radius: 10px; } .dk-bilder figcaption { font-size: 12px; margin-top: 4px; }
+.dk-notiz { display: block; width: 100%; min-height: 280px; resize: vertical; }
+.dk-wahl-o select { max-width: 220px; }
+.dk-titel-aufbau { font-weight: 500; margin-left: 6px; }
+@media (max-width: 1280px) { body[data-bereich=doku] { --bl: 260px; --br: 330px; } }
+
+/* Mein Inventar in der Bibliothek: Eingabezeile über der Liste, je Teil eine Zeile mit Menge und Entfernen */
+.inv-neu { display: grid; grid-template-columns: minmax(180px, 3fr) 88px minmax(100px, 1.2fr) minmax(150px, 1.6fr) auto; gap: 8px; align-items: center; }
+.inv-neu :is(input, select), .inv-dazu input { width: 100%; min-width: 0; }
+.inv-liste { display: flex; flex-direction: column; gap: 2px; }
+.inv-z { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(44px, auto) 32px; gap: 10px; align-items: center; padding: 7px 10px; }
+.inv-nm { display: flex; flex-direction: column; min-width: 0; }
+.inv-nm :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inv-dazu { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.inv-dazu input { width: 96px; }
+@media (max-width: 760px) { .inv-neu { grid-template-columns: 1fr 1fr; } .inv-neu :is([name=name], [name=typ], button) { grid-column: 1 / -1; } }
+
+/* ── Simulationsdarstellung: Leiste, Legenden, Oszilloskop, Bode und Inspektor ── */
+#mmitte:has(.ow-sim-leiste) .ow-buehne { bottom: var(--ow-sim-hoehe, 256px); }
+.ow-sim-legenden { position: absolute; left: 16px; bottom: 42px; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; max-width: calc(100% - 260px); }
+.ow-sim-legenden.mit-geraet { left: 326px; }
+.ow-legende-karte { padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; }
+.ow-legende-titel { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.ow-legende-titel .i { width: 13px; height: 13px; }
+.ow-burd-balken { height: 8px; min-width: 168px; }
+.ow-burd-skala { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.ow-burd-unbestimmt { display: flex; align-items: center; gap: 5px; }
+.ow-burd-unbestimmt i { width: 10px; height: 10px; display: inline-block; }
+.ow-tempo-skala { display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
+.ow-tempo-skala span { display: inline-flex; align-items: center; gap: 4px; }
+.ow-tempo-skala i { display: inline-block; width: 6px; height: 6px; }
+.ow-tempo-hinweis { font-size: 11px; }
+
+.ow-sim-leiste { position: absolute; inset: auto 0 0; height: var(--ow-sim-hoehe, 256px); z-index: 5; display: flex; flex-direction: column; min-height: 160px; }
+.ow-sim-teiler { height: 6px; cursor: row-resize; flex: none; touch-action: none; }
+.ow-sim-leiste-kopf { display: flex; align-items: center; gap: 6px; padding: 3px 12px 4px; flex: none; flex-wrap: wrap; }
+.ow-sim-reiter b { display: inline-flex; align-items: center; gap: 5px; }
+.ow-sim-reiter b .i, .ow-sim-badge .i, .ow-sim-warnband .i, .ow-sim-steuerzeile .kn .i, .ow-sim-schliessen .i { width: 14px; height: 14px; flex: none; }
+.ow-sim-statuszeile { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ow-sim-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.ow-sim-werkzeuge { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.ow-sim-delta { font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ow-sim-warnband { display: flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 12.5px; flex: none; }
+.ow-sim-inhalt { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 12px 8px; gap: 6px; overflow: hidden; }
+.ow-sim-spur-kopf { display: flex; align-items: center; gap: 8px; flex: none; }
+.ow-kanal-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ow-kanal-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; font-size: 12px; }
+.ow-kanal-chip button { border: 0; background: none; padding: 0 2px; font: inherit; color: inherit; cursor: pointer; }
+.ow-kanal-strich { width: 14px; height: 0; border-top: 2.5px solid var(--c); display: inline-block; }
+.ow-kanal-strich[data-muster="1"] { border-top-style: dashed; }
+.ow-kanal-strich[data-muster="2"] { border-top-style: dotted; }
+.ow-kanal-punkt { width: 8px; height: 8px; display: inline-block; margin-right: 5px; }
+.ow-kanal-wrap { position: relative; }
+.ow-kanal-pop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; width: 256px; max-height: 240px; display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.ow-kanal-pop-akt { display: flex; gap: 6px; }
+.ow-kanal-pop-liste { overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.ow-kanal-opt { display: flex; align-items: center; gap: 7px; padding: 4px 6px; font-size: 12.5px; cursor: pointer; }
+.ow-sim-grid-oszi { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(308px, 1fr); gap: 8px; }
+.ow-sim-plot-box { min-width: 0; min-height: 110px; height: 100%; overflow: hidden; outline: none; }
+.ow-sim-bode-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 10px; }
+.ow-sim-bode-plots { display: grid; grid-template-rows: 1.15fr 0.85fr; gap: 4px; min-height: 0; min-width: 0; }
+.ow-sim-bode-mag, .ow-sim-bode-phase { min-width: 0; min-height: 68px; overflow: hidden; }
+.ow-sim-tabelle-wrap { min-height: 0; overflow: auto; }
+.ow-sim-tabelle { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ow-sim-tabelle th, .ow-sim-tabelle td { padding: 3px 4px; text-align: left; white-space: nowrap; }
+.ow-zeitleiste { display: flex; align-items: center; gap: 8px; flex: none; padding-top: 2px; }
+.ow-zeitleiste .kn .i { width: 14px; height: 14px; }
+.ow-zeit-regler { flex: 1; min-width: 80px; }
+.ow-zeit-wert { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12.5px; min-width: 66px; text-align: right; }
+.ow-zeit-ende { font-variant-numeric: tabular-nums; font-size: 12px; }
+.ow-sim-feld { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.ow-sim-messungen { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.ow-sim-mess-block h4 { margin: 0 0 4px; font-size: 12.5px; }
+.ow-sim-zustand, .ow-sim-op-hinweis, .ow-sim-leere-kanaele { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.ow-sim-zustand-icon .i, .ow-sim-op-hinweis .i, .ow-sim-leere-kanaele .i { width: 22px; height: 22px; flex: none; }
+.ow-sim-zustand-text, .ow-sim-op-hinweis > div, .ow-sim-leere-kanaele > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ow-sim-zustand p { margin: 0; font-size: 13px; }
+.ow-sim-op-ansicht { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow: auto; }
+.ow-aufklapp summary { cursor: pointer; list-style: none; }
+
+/* ── Simulations-Inspektor rechts ── */
+.ow-sim-status { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; }
+.ow-sim-status .i { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+.ow-sim-status strong { display: block; font-size: 13px; }
+.ow-sim-status span { display: block; font-size: 12px; }
+.ow-sim-analyse { display: flex; }
+.ow-sim-analyse b { flex: 1; text-align: center; }
+.ow-sim-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ow-sim-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; min-width: 0; }
+.ow-sim-form label:first-child:has(select) { grid-column: 1 / -1; }
+.ow-sim-steuerzeile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ow-sim-auto { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; }
+.ow-sim-ereignisse { display: flex; flex-direction: column; gap: 8px; }
+.ow-sim-schalter-box { display: flex; flex-direction: column; gap: 5px; padding: 8px; }
+.ow-sim-schalter-kopf { display: flex; align-items: center; gap: 6px; }
+.ow-sim-schalter-kopf .kn { margin-left: auto; }
+.ow-sim-ereignis-zeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.ow-sim-modelle { display: flex; flex-direction: column; gap: 5px; }
+.ow-sim-modell-zeile { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.ow-sim-modell-kopf { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ow-modell-stufe { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; font-size: 11.5px; font-weight: 600; }
+.ow-modell-stufe .i { width: 13px; height: 13px; }
+.ow-sim-modell-quelle, .ow-sim-modell-grund { font-size: 12px; }
+.ow-sim-modell-elemente { font-size: 12px; font-weight: 600; }
+.ow-sim-grenzen { display: flex; flex-direction: column; gap: 6px; }
+.ow-sim-pruefungen { display: flex; flex-direction: column; gap: 5px; }
+.ow-pruef-zeit { display: inline-block; font-size: 11.5px; font-weight: 600; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.ow-leise { font-size: 12px; }
+@container buehne (max-width: 720px) { .ow-sim-grid-oszi, .ow-sim-bode-grid { grid-template-columns: 1fr; } }
+@keyframes ow-dreht { to { transform: rotate(360deg); } }
+.i.dreht { animation: ow-dreht 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .i.dreht { animation: none; } }

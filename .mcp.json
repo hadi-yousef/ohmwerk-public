@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "engine": { "command": "node", "args": ["werkzeuge/engine-mcp.mjs"] }
+  }
+}

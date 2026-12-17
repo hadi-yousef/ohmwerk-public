@@ -1,0 +1,329 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 12 · ULN2003A – Last gegen Masse schalten",
+ "beschreibung": "U14 aus test4. Eine 3-V-Steuerung schaltet eine 9-V-Widerstandslast. Die Masse ist gemeinsam.",
+ "erstellt": "2026-12-16T09:12:54.960Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "uln2003a-dip16",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f15",
+    "2": "S1:f16",
+    "3": "S1:f17",
+    "4": "S1:f18",
+    "5": "S1:f19",
+    "6": "S1:f20",
+    "7": "S1:f21",
+    "8": "S1:f22",
+    "9": "S1:e22",
+    "10": "S1:e21",
+    "11": "S1:e20",
+    "12": "S1:e19",
+    "13": "S1:e18",
+    "14": "S1:e17",
+    "15": "S1:e16",
+    "16": "S1:e15"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Kanal 1",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b11",
+    "2": "S1:b15"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b25",
+    "2": "S1:b27"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-2aa",
+   "modell": "spannungsquelle",
+   "name": "Steuerkreis",
+   "werte": {
+    "U": {
+     "wert": 3,
+     "quelle": "aufdruck",
+     "hinweis": "2 × 1,5 V Nennspannung"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+j1",
+    "-": "S1:-j1"
+   },
+   "lage": {
+    "x": -67.2,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  },
+  {
+   "id": "B2",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Lastkreis",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -106.4,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 46.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:j3",
+   "nach": "S1:+j3",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L3",
+   "von": "S1:i9",
+   "nach": "S1:-j7",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L4",
+   "von": "S1:i5",
+   "nach": "S1:h15",
+   "farbe": "blau",
+   "laenge_mm": 35.4
+  },
+  {
+   "id": "L5",
+   "von": "S1:a11",
+   "nach": "S1:+a9",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L6",
+   "von": "S1:a15",
+   "nach": "S1:a6",
+   "farbe": "gruen",
+   "laenge_mm": 34.1
+  },
+  {
+   "id": "L7",
+   "von": "S1:h16",
+   "nach": "S1:-j13",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L8",
+   "von": "S1:h17",
+   "nach": "S1:-j14",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L9",
+   "von": "S1:h18",
+   "nach": "S1:-j15",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L10",
+   "von": "S1:h19",
+   "nach": "S1:-j16",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L11",
+   "von": "S1:h20",
+   "nach": "S1:-j17",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L12",
+   "von": "S1:h21",
+   "nach": "S1:-j18",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L13",
+   "von": "S1:h22",
+   "nach": "S1:-j19",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L14",
+   "von": "S1:a25",
+   "nach": "S1:+a21",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L15",
+   "von": "S1:a27",
+   "nach": "S1:-a22",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:13:08.093Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Kanal 1 zieht die Unterseite der Last gegen Masse.",
+  "naechstes": "Pin 1 und Pin 16 beim Betätigen von T1 vergleichen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "R1 hält den Eingang auf LOW, R2 ist die Last. Pin 9 COM ist für die Schutzdioden und bleibt bei dieser Widerstandslast offen.",
+   "L1": "Die zwei Batterien haben eine gemeinsame Masse.",
+   "L4": "Blau führt 0 oder 3 V an Pin 1.",
+   "L6": "Grün führt von Pin 16 zum Prüfpunkt b6.",
+   "L13": "Pin 8 ist der gemeinsame Emitter."
+  },
+  "notiz": "T1 offen lässt R2 den Ausgang auf 9 V ziehen. T1 gedrückt steuert den Transistor an und zieht den Ausgang Richtung Masse. Der Stromweg führt von B2+ über R2, Pin 16 und Pin 8 nach B2−. Der Kern zeigt am Ausgang in beiden Fällen 9 V, weil der Transistor im Steckmodell fehlt. TI ULN2003A, S. 3 und 15 https://www.ti.com/lit/ds/symlink/uln2003a.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

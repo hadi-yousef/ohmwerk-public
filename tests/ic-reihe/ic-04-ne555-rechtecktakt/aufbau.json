@@ -1,0 +1,313 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 04 · NE555 – Rechtecktakt",
+ "beschreibung": "U6 aus test4. RA und RB bestimmen mit dem Elko die Dauer von HIGH und LOW.",
+ "erstellt": "2026-12-16T09:05:26.915Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "ne555",
+   "modell": "ic",
+   "werte": {
+    "I_ruhe": {
+     "wert": 0.003,
+     "quelle": "datenblatt",
+     "fundstelle": "TI NE555, S. 6: Versorgungsstrom typisch 3 mA (Ausgang low, ohne Last, 5 V)",
+     "hinweis": "bei 15 V typisch 10 mA"
+    },
+    "aufdruck": {
+     "wert": "NE555",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f15",
+    "2": "S1:f16",
+    "3": "S1:f17",
+    "4": "S1:f18",
+    "5": "S1:e18",
+    "6": "S1:e17",
+    "7": "S1:e16",
+    "8": "S1:e15"
+   },
+   "versorgung": {
+    "plus": "8",
+    "minus": "1"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "RA",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c6",
+    "2": "S1:c10"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "RB",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a10",
+    "2": "S1:a14"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "elko-100u-35v",
+   "modell": "elko",
+   "name": "Zeitkondensator",
+   "werte": {
+    "C": {
+     "wert": 0.0001,
+     "quelle": "aufdruck"
+    },
+    "U_max": {
+     "wert": 35,
+     "quelle": "aufdruck"
+    },
+    "aufdruck": {
+     "wert": "100µF 35V",
+     "quelle": "aufdruck"
+    },
+    "durchmesser_mm": {
+     "wert": 6.3,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    },
+    "hoehe_mm": {
+     "wert": 11,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    }
+   },
+   "pins": {
+    "+": "S1:h8",
+    "-": "S1:h9"
+   }
+  },
+  {
+   "id": "C2",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:a20",
+    "2": "S1:a22"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 46.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:b6",
+   "nach": "S1:+a5",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L3",
+   "von": "S1:b10",
+   "nach": "S1:c16",
+   "farbe": "orange",
+   "laenge_mm": 25.2
+  },
+  {
+   "id": "L4",
+   "von": "S1:b14",
+   "nach": "S1:b17",
+   "farbe": "blau",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L5",
+   "von": "S1:a17",
+   "nach": "S1:i16",
+   "farbe": "blau",
+   "laenge_mm": 45.3
+  },
+  {
+   "id": "L6",
+   "von": "S1:j8",
+   "nach": "S1:h16",
+   "farbe": "blau",
+   "laenge_mm": 32.6
+  },
+  {
+   "id": "L7",
+   "von": "S1:f9",
+   "nach": "S1:-j7",
+   "farbe": "schwarz",
+   "laenge_mm": 33.8
+  },
+  {
+   "id": "L8",
+   "von": "S1:h17",
+   "nach": "S1:h26",
+   "farbe": "gruen",
+   "laenge_mm": 38.3
+  },
+  {
+   "id": "L9",
+   "von": "S1:h18",
+   "nach": "S1:+j15",
+   "farbe": "rot",
+   "laenge_mm": 25.3
+  },
+  {
+   "id": "L10",
+   "von": "S1:a15",
+   "nach": "S1:+a12",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L11",
+   "von": "S1:+a24",
+   "nach": "S1:+j24",
+   "farbe": "rot",
+   "laenge_mm": 51.7
+  },
+  {
+   "id": "L12",
+   "von": "S1:j15",
+   "nach": "S1:-j12",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L13",
+   "von": "S1:b20",
+   "nach": "S1:+a17",
+   "farbe": "rot",
+   "laenge_mm": 21.5
+  },
+  {
+   "id": "L14",
+   "von": "S1:b22",
+   "nach": "S1:-a18",
+   "farbe": "schwarz",
+   "laenge_mm": 21.4
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:07:20.650Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Ein NE555 lädt und entlädt den Zeitkondensator C1.",
+  "naechstes": "Dem blauen Weg von C1 zu Pin 2 und 6 folgen. Der Ausgang liegt auf Grün."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "C1 ist der gepolte Elko, C2 entkoppelt die Versorgung. Pin 5 bleibt bei diesem Versuch frei.",
+   "L3": "Orange verbindet den Knoten zwischen RA und RB mit dem Entladetransistor an Pin 7.",
+   "L4": "Blau führt die Kondensatorspannung an die obere Schwelle.",
+   "L5": "Pin 2 und 6 beobachten denselben Punkt.",
+   "L6": "Plus des Elkos, j8. Beim Laden fließt der Strom über RA und RB, beim Entladen über RB zu Pin 7.",
+   "L7": "Minus des Elkos, f9, liegt auf Masse.",
+   "L8": "Grün führt den Ausgang an Pin 3 nach h26."
+  },
+  "notiz": "Bei 9 V pendelt C1 ideal zwischen 9/3 = 3 V und 2 × 9/3 = 6 V. Mit RA = RB = 10 kΩ und C1 = 100 µF ergibt sich im eingeschwungenen Zustand HIGH für 0,693 × 20 kΩ × 100 µF = 1,386 s und LOW für 0,693 × 10 kΩ × 100 µF = 0,693 s. Periodendauer 2,079 s. Idealrechnung, keine Zeitmessung. TI NE555, S. 12, Gl. 1 bis 3 https://www.ti.com/lit/ds/symlink/ne555.pdf\nIC laut Inventar ohne Bestand. Der Kern bildet nur den Ruhestrom des IC ab. Spannungsfestigkeit von C2 vor realem Aufbau prüfen.",
+  "version": 1
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "beschreibung": "LC-Schwingkreis ungedämpft mit vorgeladenem Kondensator (RECHENWERK.md Abschnitt 8)",
+  "formel": "u_C(t) = U_0 * cos(t / sqrt(L * C)), f_0 = 1 / (2 * pi * sqrt(L * C))",
+  "aufbau": {
+    "ohmwerk": 1,
+    "bezug": "C1.2",
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "C1",
+        "modell": "kondensator",
+        "pins": {},
+        "werte": {
+          "C": { "wert": 1e-6, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "U_0": { "wert": 1.0, "quelle": "annahme", "hinweis": "Prüfwert Anfangsspannung" }
+        }
+      },
+      {
+        "id": "L1",
+        "modell": "spule",
+        "pins": { "1": "C1.1", "2": "C1.2" },
+        "werte": {
+          "L": { "wert": 0.001, "quelle": "annahme", "hinweis": "Prüfwert" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": {
+    "art": "tran",
+    "t_stop": 0.002,
+    "t_schritt": 2e-6,
+    "verfahren": "trapez",
+    "start": "anfangswerte"
+  }
+}

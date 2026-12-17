@@ -1,0 +1,1586 @@
+{
+  "name": "Ohmwerk",
+  "version": "0.1.1",
+  "lizenz": "Apache-2.0",
+  "kurz": "Elektronik-Werkbank in 3D mit Doku je Aufbau, Schaltplan, Stückliste und eigener Bauteil-Bibliothek. Bauteile einsetzen, Gleichstrom berechnen, Schaltungen im Zeitbereich und mit Wechselstrom simulieren und Messwerte vergleichen.",
+  "port": 4500,
+  "ordner": {
+    "lager": "lager",
+    "assets": "assets",
+    "lernen": "lernen"
+  },
+  "lager": {
+    "zahl": "Umfang"
+  },
+  "pflicht": {
+    "probeUmgebung": {},
+    "probeNamen": [],
+    "testOrdner": [],
+    "nurGelesen": []
+  },
+  "aktionen": {
+    "vonAussen": "selbst",
+    "eigene": [
+      {
+        "name": "feldbuch_lesen",
+        "beschreibung": "Stand aller Aufbauten (Projekt, Nummer, Stufe, nächster Schritt, Fehlteile). Suche über Titel, Projekt, Bauteile, Pins und Leitungen.",
+        "weg": "GET /api/app/ohm/feldbuch",
+        "eingabe": {
+          "?suche": "Suchtext"
+        },
+        "stufe": "harmlos",
+        "satz": "liest den Stand der Aufbauten",
+        "zeigt": {
+          "bereich": "lager"
+        }
+      },
+      {
+        "name": "feldbuch_setzen",
+        "beschreibung": "Stand eines Aufbaus pflegen: Projekt, Nummer, Stufe, aktueller und nächster Schritt, offene Frage, Notizen, Inventar je Bauteil. Bei neuerer Fassung zuerst neu lesen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/feldbuch",
+        "eingabe": {
+          "id": "Aufbau",
+          "basis": "Prüfsumme aus aufbau_lesen oder doku_lesen",
+          "?projekt": "Projektname",
+          "?nr": "Sachnummer des Aufbaus",
+          "?stufe": "plan, steckbrett, lochraster, platine, gehaeuse oder fertig",
+          "?schritt": "Aktuelle Arbeit",
+          "?naechstes": "Als Nächstes",
+          "?wartet": "Offene Frage",
+          "?wartet_auf": "leer, mensch, agent oder teil",
+          "?notiz": "Notizen",
+          "?bestand": [
+            "Inventar-Kennung je Bauteil",
+            "object"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "aktualisiert den Stand von »{id}«",
+        "zeigt": {
+          "bereich": "doku",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "doku_lesen",
+        "beschreibung": "Doku eines Aufbaus: Steckfolge Schritt für Schritt (00 Bauteile ohne Drähte, dann je Leitung beide Enden mit Loch und den Pins dahinter, Farbe, Länge), Hinweise, Haken der Steckliste, Notiz und Stand.",
+        "weg": "GET /api/app/ohm/aufbau/:id/doku",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Doku von »{id}«",
+        "zeigt": {
+          "bereich": "doku",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "doku_setzen",
+        "beschreibung": "Doku eines Aufbaus ergänzen, ohne Verbindungen zu ändern: Hinweis je Schritt (00 oder Leitung wie L4, leerer Text löscht), Steckliste abhaken, Reihenfolge der Leitungen, Notiz. Mit basis aus doku_lesen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/doku",
+        "eingabe": {
+          "id": "Aufbau",
+          "basis": "Prüfsumme aus doku_lesen",
+          "?hinweis": [
+            "{ \"L4\": \"Text\" } oder { \"00\": \"Text\" }",
+            "object"
+          ],
+          "?gesteckt": [
+            "{ \"L4\": true }",
+            "object"
+          ],
+          "?reihenfolge": [
+            "Leitungen in der gewünschten Reihenfolge, etwa [\"L2\", \"L1\"]",
+            "array"
+          ],
+          "?notiz": "Notiz zum Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "ergänzt die Doku von »{id}«",
+        "zeigt": {
+          "bereich": "doku",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "bauteiltyp_anlegen",
+        "beschreibung": "Neuen Bauteiltyp in der eigenen Bibliothek anlegen (Datenordner, nie im Programm): Kennung, Name, Stifte im Raster 2,54 mm (erster Stift dx 0, dz 0) und Quelle mit Fundstelle. Danach sofort in Werkbank und Bibliothek einsetzbar, keine elektrische Rechnung (Modell verbinder). Mit ersetzen: true einen eigenen Typ überschreiben.",
+        "weg": "POST /api/app/ohm/bibliothek/typ",
+        "eingabe": {
+          "typ": "Kennung, etwa tft-st7789-1-3",
+          "name": "Anzeigename",
+          "pins": [
+            "Stifte als Liste von { name, dx, dz, titel? }",
+            "array",
+            "object"
+          ],
+          "quelle": [
+            "{ was, fundstelle }: Datenblatt mit Seite, Aufdruck oder eigene Messung",
+            "object"
+          ],
+          "?kategorie": "Gruppe in der Bibliothek, etwa Module",
+          "?kennung": "Kennbuchstabe im Aufbau, etwa U",
+          "?hinweis": "Grenzen des Typs",
+          "?ersetzen": [
+            "true: eigenen Typ gleicher Kennung überschreiben",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "legt den Bauteiltyp »{name}« an",
+        "zeigt": {
+          "bereich": "bauteile",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "bauteiltypen_lesen",
+        "beschreibung": "Eigene Bauteiltypen aus der Bibliothek im Datenordner (die eingebauten nennt bauteile_lesen).",
+        "weg": "GET /api/app/ohm/bibliothek/typen",
+        "stufe": "harmlos",
+        "satz": "liest die eigenen Bauteiltypen"
+      },
+      {
+        "name": "doku_bilder_lesen",
+        "beschreibung": "Bilder im Ordner eines Aufbaus (bilder/ und export/), neueste zuerst, mit Adresse zum Zeigen.",
+        "weg": "GET /api/app/ohm/aufbau/:id/bilder",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Bilder von »{id}«"
+      },
+      {
+        "name": "aufbauten_lesen",
+        "beschreibung": "Alle Aufbauten der Werkbank mit Titel, Zahl der Bauteile, Leitungen, Messungen und Fassungen.",
+        "weg": "GET /api/app/ohm/aufbauten",
+        "stufe": "harmlos",
+        "satz": "liest die Aufbauten",
+        "zeigt": {
+          "bereich": "lager"
+        }
+      },
+      {
+        "name": "aufbau_lesen",
+        "beschreibung": "Einen Aufbau lesen: Träger, Bauteile mit Werten und Quellen, Pins, Leitungen, Messungen, Maße und Fassungen. Mit seit (bekannte basis) nur die Schritte seitdem als Unterschiede, unveraendert wenn aktuell; mit voll: true immer ganz. Format: docs/AUFBAU.md.",
+        "weg": "GET /api/app/ohm/aufbau/:id",
+        "eingabe": {
+          "id": "Kennung des Aufbaus",
+          "?seit": "Bekannte Prüfsumme (basis). Liefert unveraendert oder nur die Änderungen seitdem.",
+          "?voll": [
+            "true: immer den ganzen Aufbau",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "liest »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_neu",
+        "beschreibung": "Neuen Aufbau anlegen, mit einem Träger (Vorgabe Steckbrett 830) oder als Kopie eines anderen (von).",
+        "weg": "POST /api/app/ohm/aufbau",
+        "eingabe": {
+          "titel": "Titel",
+          "?traeger": "Träger: steckbrett-830, steckbrett-400, steckbrett-170, lochraster, streifenraster, platine, gehaeuse",
+          "?beschreibung": "ein Satz",
+          "?von": "Kennung eines Aufbaus zum Kopieren"
+        },
+        "stufe": "harmlos",
+        "satz": "legt »{titel}« an",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "bauteil_einsetzen",
+        "beschreibung": "Bauteil aus dem Katalog einsetzen. anker = Loch für Pin 1 (etwa S1:b10), die übrigen Pins folgen dem Fußabdruck; drehung 0, 90, 180, 270. Werte aus dem Katalog mit Quelle, eigene Werte mit werte {R: \"330\"}. Teile neben dem Brett (Batterie, Netzteil) mit pins {\"+\": \"S1:+a1\", \"-\": \"S1:-j1\"}.",
+        "weg": "POST /api/app/ohm/aufbau/:id/bauteil",
+        "eingabe": {
+          "id": "Aufbau",
+          "typ": "Katalogtyp (bauteile_lesen)",
+          "?anker": "Loch für Pin 1",
+          "?drehung": [
+            "Grad",
+            "number"
+          ],
+          "?pins": [
+            "Pins als Objekt",
+            "object"
+          ],
+          "?werte": [
+            "eigene Werte",
+            "object"
+          ],
+          "?zustand": "an, aus, gedrueckt, los, a, b",
+          "?name": "Name",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "setzt {typ} in »{id}« ein",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "bauteil_aendern",
+        "beschreibung": "Werte, Zustand (Schalter, Taster), Name oder Lage eines Bauteils ändern; anker setzt es um. Ein Wert mit Quelle: werte {U_F: {wert: 2.05, quelle: \"gemessen\"}}. biegung {versatz_mm:[x,z], hoehe_mm} biegt die Beine (Löcher bleiben), null stellt sie gerade; Einzelheiten unter beine_biegen. signal (Quellen) und ereignisse (Schalter, Taster, Umschalter) steuern schaltung_simulieren.",
+        "weg": "POST /api/app/ohm/aufbau/:id/bauteil/:teil",
+        "eingabe": {
+          "id": "Aufbau",
+          "teil": "Kennung des Bauteils (R1)",
+          "?werte": [
+            "Werte",
+            "object"
+          ],
+          "?zustand": "Zustand",
+          "?name": "Name",
+          "?anker": "neues Loch für Pin 1",
+          "?drehung": [
+            "Grad",
+            "number"
+          ],
+          "?lage": [
+            "x, z, drehung für Teile neben dem Brett",
+            "object"
+          ],
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen",
+          "?biegung": [
+            "{versatz_mm: [x, z], hoehe_mm} oder null (gerade)",
+            "object"
+          ],
+          "?signal": [
+            "Verlauf einer Quelle: {art: \"puls\", u1, u2, td, tr, tf, pw, per} | {art: \"sinus\", u0, ua, f, td, theta, phase_grad} | {art: \"stueckweise\", punkte: [[t, wert], …]} | {art: \"ac\", betrag, phase_grad}; null entfernt",
+            "object"
+          ],
+          "?ereignisse": [
+            "Schaltzeitpunkte im Zeitbereich: [{t: Sekunden, zustand: \"gedrueckt\"|\"los\" (Taster), \"an\"|\"aus\" (Schalter), \"a\"|\"b\" (Umschalter)}]; [] entfernt",
+            "array"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "ändert {teil} in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "bauteil_entfernen",
+        "beschreibung": "Bauteil aus dem Aufbau nehmen (Leitungen an seinen freien Pins gehen mit). Der alte Stand bleibt in den Fassungen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/bauteil/:teil/entfernen",
+        "eingabe": {
+          "id": "Aufbau",
+          "teil": "Kennung des Bauteils",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "nimmt {teil} aus »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "leitung_ziehen",
+        "beschreibung": "Steckbrücke oder Drahtbrücke von einem Punkt zum anderen (Loch wie S1:a10 oder Pin wie R1.1). Auf Lochraster, Streifenraster und Platine mit seite: \"unten\" auf der Lötseite. Länge aus dem Verlauf, Widerstand rechnet der Kern (Kupfer).",
+        "weg": "POST /api/app/ohm/aufbau/:id/leitung",
+        "eingabe": {
+          "id": "Aufbau",
+          "von": "Punkt",
+          "nach": "Punkt",
+          "?farbe": "rot, schwarz, blau, gelb, gruen, orange, weiss, violett, grau, braun",
+          "?seite": "oben (Vorgabe) oder unten (Lötseite auf Lochraster, Streifenraster, Platine)",
+          "?querschnitt_mm2": [
+            "Querschnitt in mm²",
+            "number"
+          ],
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "zieht {von} → {nach}",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "leitung_umsetzen",
+        "beschreibung": "Ein Ende einer bestehenden Steckbrücke auf einen anderen Pin oder ein Loch setzen (optional mit seite: \"oben\" oder \"unten\"). Kennung, Eigenschaften und Messbezüge bleiben erhalten.",
+        "weg": "POST /api/app/ohm/aufbau/:id/leitung/:leitung/umsetzen",
+        "eingabe": {
+          "id": "Aufbau",
+          "leitung": "Kennung der Leitung",
+          "ende": "von oder nach",
+          "ziel": "Loch oder Pin",
+          "?seite": "oben oder unten (Lötseite auf Lochraster, Streifenraster, Platine)",
+          "basis": "Prüfsumme aus aufbau_lesen"
+        },
+        "stufe": "harmlos",
+        "satz": "versetzt {leitung} nach {ziel}",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "leitung_entfernen",
+        "beschreibung": "Leitung aus dem Aufbau nehmen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/leitung/:leitung/entfernen",
+        "eingabe": {
+          "id": "Aufbau",
+          "leitung": "Kennung (L1)",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "nimmt {leitung} aus »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "messung_eintragen",
+        "beschreibung": "Eigenen Messwert eintragen (U, I oder R) an einem Bauteil, einer Leitung oder zwischen zwei Punkten; der Kern legt ihn neben die Rechnung (Abweichung, Grenze aus der Genauigkeit des Messgeräts).",
+        "weg": "POST /api/app/ohm/aufbau/:id/messung",
+        "eingabe": {
+          "id": "Aufbau",
+          "groesse": "U, I oder R",
+          "wert": "Messwert (7,04 oder 21,1m)",
+          "?an": [
+            "{bauteil: \"R1\"} oder {leitung: \"L1\"}",
+            "object"
+          ],
+          "?zwischen": [
+            "zwei Punkte",
+            "array"
+          ],
+          "?geraet": "Messgerät",
+          "?genauigkeit": [
+            "{prozent, digits, aufloesung}",
+            "object"
+          ],
+          "?notiz": "Notiz",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "trägt {groesse} = {wert} ein",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "messung_entfernen",
+        "beschreibung": "Messung aus dem Aufbau nehmen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/messung/:messung/entfernen",
+        "eingabe": {
+          "id": "Aufbau",
+          "messung": "Kennung (M1)",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "nimmt {messung} aus »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "mass_eintragen",
+        "beschreibung": "Abstand im Raum messen und eintragen: zwei Punkte als [x, y, z] in mm oder Löcher (S1:a1).",
+        "weg": "POST /api/app/ohm/aufbau/:id/mass",
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "von",
+            "nach"
+          ],
+          "properties": {
+            "id": {
+              "description": "Aufbau",
+              "type": "string"
+            },
+            "von": {
+              "description": "Loch wie S1:a10 oder [x, y, z] in mm",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "nach": {
+              "description": "Loch wie S1:a10 oder [x, y, z] in mm",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              ]
+            },
+            "notiz": {
+              "description": "Notiz",
+              "type": "string"
+            },
+            "basis": {
+              "description": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen",
+              "type": "string"
+            }
+          }
+        },
+        "stufe": "harmlos",
+        "satz": "misst einen Abstand in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "traeger_einsetzen",
+        "beschreibung": "Weiteren Träger einsetzen (Steckbrett, Lochraster, Streifenraster, Platine, Gehäuse), neben die vorhandenen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/traeger",
+        "eingabe": {
+          "id": "Aufbau",
+          "typ": "Träger",
+          "?spalten": [
+            "Löcher je Reihe",
+            "number"
+          ],
+          "?reihen": [
+            "Reihen",
+            "number"
+          ],
+          "?breite": [
+            "mm",
+            "number"
+          ],
+          "?tiefe": [
+            "mm",
+            "number"
+          ],
+          "?hoehe": [
+            "mm",
+            "number"
+          ],
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "setzt {typ} ein",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "traeger_aendern",
+        "beschreibung": "Träger ändern: geteilte Schienen, Schnitte im Streifenraster, Lötbrücken, Pads und Leiterbahnen, Deckel des Gehäuses (ab, offen, zu), Lage.",
+        "weg": "POST /api/app/ohm/aufbau/:id/traeger/:traeger",
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "traeger"
+          ],
+          "properties": {
+            "id": {
+              "description": "Aufbau",
+              "type": "string"
+            },
+            "traeger": {
+              "description": "Kennung (S1)",
+              "type": "string"
+            },
+            "schienen_geteilt": {
+              "description": "ja oder nein",
+              "type": "boolean"
+            },
+            "schnitte": {
+              "description": "Löcher",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "bruecken": {
+              "description": "Paare",
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "pads": {
+              "description": "Pads",
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "leiterbahnen": {
+              "description": "Bahnen",
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "deckel": {
+              "description": "ab, offen, zu",
+              "type": "string"
+            },
+            "lage": {
+              "description": "Lage",
+              "type": "object"
+            },
+            "basis": {
+              "description": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen",
+              "type": "string"
+            }
+          }
+        },
+        "stufe": "harmlos",
+        "satz": "ändert {traeger}",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_schreiben",
+        "beschreibung": "Ganzen Aufbau schreiben (wie die Werkbank nach dem Ziehen). Nur mit basis aus aufbau_lesen, sonst Konflikt. Für einzelne oder mehrere Änderungen lieber aufbau_schritte. Der alte Stand wird vorher als Fassung gesichert, wenn die letzte älter als 10 Minuten ist.",
+        "weg": "POST /api/app/ohm/aufbau/:id/schreiben",
+        "eingabe": {
+          "id": "Aufbau",
+          "aufbau": [
+            "ganzer Aufbau",
+            "object"
+          ],
+          "basis": "Prüfsumme aus aufbau_lesen (Pflicht)"
+        },
+        "stufe": "harmlos",
+        "satz": "schreibt »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_schritte",
+        "beschreibung": "Mehrere Änderungen an einem Aufbau in einem Zug: alle oder keine, ein Eintrag im Verlauf, eine kurze Antwort. Jeder Schritt wie ein Werkzeug der Werkbank: {was: \"bauteil_einsetzen\", typ, anker, werte}, {was: \"bauteil_aendern\", teil, werte}, {was: \"bauteil_entfernen\", teil}, {was: \"leitung_ziehen\", von, nach, farbe, seite?}, {was: \"leitung_umsetzen\", leitung, ende, ziel, seite?}, {was: \"leitung_entfernen\", leitung}, {was: \"messung_eintragen\", …}, {was: \"messung_entfernen\", messung}, {was: \"traeger_einsetzen\", typ}. Höchstens 500.",
+        "weg": "POST /api/app/ohm/aufbau/:id/schritte",
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "schritte",
+            "basis"
+          ],
+          "properties": {
+            "id": {
+              "description": "Aufbau",
+              "type": "string"
+            },
+            "schritte": {
+              "description": "Objekte mit was und den Feldern des jeweiligen Werkzeugs",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "was"
+                ],
+                "properties": {
+                  "was": {
+                    "type": "string",
+                    "enum": [
+                      "bauteil_einsetzen",
+                      "bauteil_aendern",
+                      "bauteil_entfernen",
+                      "leitung_ziehen",
+                      "leitung_umsetzen",
+                      "leitung_entfernen",
+                      "messung_eintragen",
+                      "messung_entfernen",
+                      "traeger_einsetzen"
+                    ]
+                  }
+                },
+                "additionalProperties": true
+              },
+              "minItems": 1,
+              "maxItems": 500
+            },
+            "basis": {
+              "description": "Prüfsumme aus aufbau_lesen",
+              "type": "string"
+            },
+            "anlass": {
+              "description": "kurzer Satz für den Verlauf",
+              "type": "string"
+            }
+          }
+        },
+        "stufe": "harmlos",
+        "satz": "ändert »{id}« in mehreren Schritten",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_rueckgaengig",
+        "beschreibung": "Den eigenen letzten Schritt am Aufbau zurücknehmen (Schritte des Nutzers bleiben; er nimmt seine mit Cmd-Z zurück). Hat danach jemand dieselben Teile geändert, bleibt alles, wie es ist, und die Antwort nennt sie.",
+        "weg": "POST /api/app/ohm/aufbau/:id/rueckgaengig",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "nimmt den letzten eigenen Schritt in »{id}« zurück",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_wiederholen",
+        "beschreibung": "Den zuletzt zurückgenommenen eigenen Schritt wiederholen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/wiederholen",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "wiederholt den letzten eigenen Schritt in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "verlauf_lesen",
+        "beschreibung": "Verlauf eines Aufbaus: wer (fenster, agent, befehl) wann was geändert hat, als Kurzform je Schritt, dazu was Rückgängig und Wiederholen für Fenster und Agent gerade täten.",
+        "weg": "GET /api/app/ohm/aufbau/:id/verlauf",
+        "eingabe": {
+          "id": "Aufbau",
+          "?anzahl": [
+            "wie viele Schritte, Vorgabe 30",
+            "number"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "liest den Verlauf von »{id}«"
+      },
+      {
+        "name": "mechanik_pruefen",
+        "beschreibung": "Halt, Einstecktiefe und Biegeradien prüfen. Kurzbilanz, mit teil (D1, S1 oder L1) die einzelnen Befunde und Quellen. Ohne Beleg bleibt der Befund offen.",
+        "weg": "GET /api/app/ohm/aufbau/:id/mechanik",
+        "eingabe": {
+          "id": "Aufbau",
+          "?teil": "Kennung",
+          "?voll": [
+            "Alle Ergebnisse mit Belegen",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "prüft den mechanischen Halt in »{id}«"
+      },
+      {
+        "name": "mechanik_eintragen",
+        "beschreibung": "Maße pro Teil als werte mit {wert, quelle: datenblatt, fundstelle} je Feld. Träger: draht_min_mm, draht_max_mm, einstecktiefe_min_mm, haltekraft_min_n. Leitung: leiter_mm, aussen_mm, einstecktiefe_mm, laenge_mm, biegeradius_innen_min_mm. Messwerte trägt der Mensch ein. bogen_mm legt die Höhe der Brücke über dem Brett fest (sonst sucht Ohmwerk Weg und Höhe um alle Körper herum), nur ohne feste Länge. Feld leeren mit null.",
+        "weg": "POST /api/app/ohm/aufbau/:id/mechanik",
+        "eingabe": {
+          "id": "Aufbau",
+          "basis": "Prüfsumme aus aufbau_lesen",
+          "teil": "Kennung",
+          "?werte": [
+            "Mechanik je Feld mit Beleg",
+            "object"
+          ],
+          "?vorlage": "busboard-bb830 nur für dieses Fabrikat",
+          "?bogen_mm": [
+            "Höhe der Brücke über dem Brett in mm (fest), null gibt sie frei",
+            "number"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "ändert die Mechanik für {teil} in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "kollisionen_pruefen",
+        "beschreibung": "Für Kollisionen mit Steckbrücken weg = leitungen verwenden. Körper im Aufbau, die sich durchdringen (etwa LEDs nebeneinander), gebogene Beine, die durch fremde Körper, über belegte Löcher oder an fremde gebogene Beine laufen, und Löcher mit zwei Steckern; dazu ein Vorschlag: weg \"umstecken\" (Vorgabe, Pins in freie Löcher desselben Streifens, Netze gleich) oder weg \"biegen\" (Löcher bleiben, Körper auf gebogenen Beinen, begrenzt durch die belegten Beinlängen). Teile ohne belegte Maße stehen unter offen, für sie wird keine Kollision behauptet.",
+        "weg": "GET /api/app/ohm/aufbau/:id/kollisionen",
+        "eingabe": {
+          "id": "Aufbau",
+          "?weg": "umstecken (Vorgabe), biegen oder leitungen (freies Loch im selben Streifen oder gewählte Höhe freigeben)"
+        },
+        "stufe": "harmlos",
+        "satz": "prüft »{id}« auf Kollisionen",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "kollisionen_aufloesen",
+        "beschreibung": "Für Kollisionen mit Steckbrücken weg = leitungen verwenden. Den Vorschlag aus kollisionen_pruefen als einen Schritt anwenden (alle oder keiner, mit aufbau_rueckgaengig zurückzunehmen). weg \"biegen\": Löcher bleiben, betroffene LEDs bekommen gebogene Beine und einen versetzten Körper, nur soweit die belegte Beinlänge reicht; weg \"umstecken\" (Vorgabe): netzgleiche Umsteckungen in freie Löcher. Was sich so nicht lösen lässt, steht unter rest mit Grund.",
+        "weg": "POST /api/app/ohm/aufbau/:id/kollisionen/aufloesen",
+        "eingabe": {
+          "id": "Aufbau",
+          "?basis": "Prüfsumme aus aufbau_lesen",
+          "?teile": [
+            "nur diese Bauteile bzw. Leitungen ändern",
+            "array"
+          ],
+          "?weg": "biegen, umstecken (Vorgabe) oder leitungen (nur mit basis)"
+        },
+        "stufe": "harmlos",
+        "satz": "löst Kollisionen in »{id}« auf",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "beine_biegen",
+        "beschreibung": "LED oder Elko mit belegten Maßen bei festen Löchern biegen. versatz_mm [x, z] gilt im Trägerrahmen, hoehe_mm ab Brett bis Körper. Mit pruefen=true zuerst die benötigte Länge und bei ausreichender Länge die Kollisionen der Vorschau lesen. ok bestätigt die Länge und Höhe. Bei kollisionen.anzahl > 0 die Paare prüfen, besonders die beiden eigenen Beine. gerade=true setzt zurück. Ein Schritt im Verlauf. Biegeradius und Halt sind ungeprüft.",
+        "weg": "POST /api/app/ohm/aufbau/:id/bauteil/:teil/biegen",
+        "schema": {
+          "type": "object",
+          "required": [
+            "id",
+            "teil"
+          ],
+          "properties": {
+            "id": {
+              "description": "Aufbau",
+              "type": "string"
+            },
+            "teil": {
+              "description": "Kennung des Bauteils (D1)",
+              "type": "string"
+            },
+            "versatz_mm": {
+              "description": "[x, z] in mm",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "radius_innen_mm": {
+              "description": "Gewählter Innenradius der Biegung in mm",
+              "type": "number",
+              "minimum": 0
+            },
+            "hoehe_mm": {
+              "description": "Unterkante des Körpers über dem Träger in mm (Vorgabe mit Versatz ist der Abstand zur ersten Biegung plus Platz für den Draht)",
+              "type": "number"
+            },
+            "gerade": {
+              "description": "true: Beine gerade stellen",
+              "type": "boolean"
+            },
+            "pruefen": {
+              "description": "true: nur rechnen, nichts speichern",
+              "type": "boolean"
+            },
+            "basis": {
+              "description": "Prüfsumme aus aufbau_lesen",
+              "type": "string"
+            }
+          }
+        },
+        "stufe": "harmlos",
+        "satz": "biegt die Beine von {teil} in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "modellbelege_lesen",
+        "beschreibung": "Je Katalogtyp: steht ein geprüftes 3D-Modell oder ein Ersatzkörper, woher die Körpermaße kommen (Katalog mit Fundstelle, Modellbeleg oder offen), ob die Beinlänge belegt ist, und der Modellbeleg mit Prüfbefunden. Mit typ nur dieser.",
+        "weg": "GET /api/app/ohm/modellbelege",
+        "eingabe": {
+          "?typ": "Katalogtyp (led-5mm-rot)"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Modellbelege"
+      },
+      {
+        "name": "modellbeleg_eintragen",
+        "beschreibung": "Für einen Katalogtyp ohne geprüftes 3D-Modell Herkunft und reale Maße festhalten: herkunft {art: \"datenblatt\", hersteller, teilenummer, fundstelle mit Seite} (Messungen mit art \"gemessen\" trägt nur der Mensch im Fenster ein), koerper {form: zylinder|quader|axial, durchmesser, laenge, breite, hoehe} in mm, kontakte {raster_mm, beine {laenge_min, biegung_abstand_min, kathode_kuerzer?, kathode_toleranz?}}. Die Antwort prüft Vollständigkeit und Stimmigkeit (nicht am echten Teil); nur ein geprüfter Beleg zählt für Kollisionen und Biegen. zurueckziehen: true nimmt ihn aus der Wirkung. Nur Zahlen aus der genannten Quelle eintragen, nie schätzen.",
+        "weg": "POST /api/app/ohm/modellbelege/:typ",
+        "eingabe": {
+          "typ": "Katalogtyp",
+          "herkunft": [
+            "{art, hersteller, teilenummer, fundstelle}",
+            "object"
+          ],
+          "?koerper": [
+            "{form, durchmesser, laenge, breite, hoehe} in mm",
+            "object"
+          ],
+          "?kontakte": [
+            "{raster_mm, beine: {laenge_min, biegung_abstand_min}}",
+            "object"
+          ],
+          "?zurueckziehen": [
+            "true: Beleg zurückziehen",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "hält Maße für {typ} fest"
+      },
+      {
+        "name": "schaltplan_lesen",
+        "beschreibung": "Schaltplan und Steckplan eines Aufbaus: Symbole mit Kennzeichen (nach Lehrbuch-Tabelle, offen wo ohne Beleg), Lage, Pins, Netze, Leitungswege; Steckplan je Pin mit Loch, Netz und Steckbrücke. Darstellung angelehnt an EN 61082-1, ohne Konformitätsversprechen. Format: docs/SCHALTPLAN.md.",
+        "weg": "GET /api/app/ohm/aufbau/:id/schaltplan",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "liest den Schaltplan von »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "schaltplan_symbol_setzen",
+        "beschreibung": "Lage eines Symbols im Schaltplan setzen (Raster 10, Drehung 0/90/180/270) oder zurücksetzen. Ändert keine Verbindung; umstecken nur mit bauteil_ und leitung_.",
+        "weg": "POST /api/app/ohm/aufbau/:id/schaltplan/symbol",
+        "eingabe": {
+          "id": "Aufbau",
+          "teil": "Kennung des Bauteils",
+          "?x": [
+            "x im Plan",
+            "number"
+          ],
+          "?y": [
+            "y im Plan",
+            "number"
+          ],
+          "?drehung": [
+            "0, 90, 180 oder 270",
+            "number"
+          ],
+          "?kennzeichen": "eigenes Kennzeichen wie -R7",
+          "?zuruecksetzen": [
+            "true: Lage wieder selbst legen",
+            "boolean"
+          ],
+          "basis": "Prüfsumme aus aufbau_lesen oder schaltplan_lesen"
+        },
+        "stufe": "harmlos",
+        "satz": "setzt {teil} im Schaltplan von »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "schaltplan_weg_setzen",
+        "beschreibung": "Weg der Leitung eines Netzes im Schaltplan festlegen oder wieder selbst verlegen lassen. Ändert keine Verbindung.",
+        "weg": "POST /api/app/ohm/aufbau/:id/schaltplan/weg",
+        "eingabe": {
+          "id": "Aufbau",
+          "netz": "Netz (N1 … oder Schlüssel wie R2.2)",
+          "?weg": "Punkte als Text \"x,y x,y …\", mehrere Züge mit | getrennt; leer: selbst verlegen",
+          "basis": "Prüfsumme aus schaltplan_lesen"
+        },
+        "stufe": "harmlos",
+        "satz": "legt den Weg von {netz} in »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "schaltplan_pdf",
+        "beschreibung": "Schaltplan als PDF nur auf Anforderung (A4 oder A3 quer, mit Schriftfeld) nach export/schaltplan.pdf im Ordner des Aufbaus; Chrome ohne Fenster.",
+        "weg": "POST /api/app/ohm/aufbau/:id/schaltplan/pdf",
+        "eingabe": {
+          "id": "Aufbau",
+          "?format": "A4 oder A3",
+          "?blatt": [
+            "true: Blatt mit Rahmen, Zonen und Schriftfeld wie Codex Micro, Module nur mit benutzten Pins (Doku)",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "satz": "druckt den Schaltplan von »{id}« als PDF",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_rechnen",
+        "beschreibung": "Aufbau mit dem Rechenkern rechnen: Netze, Spannungen, Ströme, Leistungen, Prüfungen, Messvergleich und Rechenweg (Ohm, Kirchhoff, Knotenpotentiale).",
+        "weg": "GET /api/app/ohm/aufbau/:id/rechnen",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "rechnet »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "schaltung_rechnen",
+        "beschreibung": "Einen Aufbau rechnen, ohne ihn zu speichern (zum Ausprobieren von Werten).",
+        "weg": "POST /api/app/ohm/rechnen",
+        "eingabe": {
+          "aufbau": [
+            "Aufbau",
+            "object"
+          ]
+        },
+        "stufe": "harmlos",
+        "aendert": false,
+        "satz": "rechnet eine Schaltung"
+      },
+      {
+        "name": "schaltung_simulieren",
+        "beschreibung": "Schaltung mit dem SPICE-Rechenwerk simulieren: Arbeitspunkt (op), Gleichstrom-Durchlauf (dc), Zeitbereich (tran) oder Wechselstrom-Kleinsignal (ac). Für einen gespeicherten Aufbau (id) oder einen freien Aufbau (aufbau); Katalogwerte werden ergänzt.",
+        "weg": "POST /api/app/ohm/simulieren",
+        "eingabe": {
+          "?id": "Kennung eines gespeicherten Aufbaus",
+          "?aufbau": [
+            "Freier Aufbau (ohne Speichern)",
+            "object"
+          ],
+          "analyse": [
+            "{ art: \"op\"|\"dc\"|\"tran\"|\"ac\", ... } laut kern/RECHENWERK.md",
+            "object"
+          ],
+          "?optionen": [
+            "Toleranzen und Grenzen (reltol, vntol, abstol, gmin, temperatur_c ...)",
+            "object"
+          ]
+        },
+        "stufe": "harmlos",
+        "aendert": false,
+        "satz": "simuliert eine Schaltung"
+      },
+      {
+        "name": "stueckliste_lesen",
+        "beschreibung": "Stückliste eines Aufbaus mit Werten, Kennungen und, wenn angebunden, dem Bestand im Inventar.",
+        "weg": "GET /api/app/ohm/aufbau/:id/stueckliste",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Stückliste von »{id}«"
+      },
+      {
+        "name": "fassungen_lesen",
+        "beschreibung": "Gesicherte Fassungen eines Aufbaus.",
+        "weg": "GET /api/app/ohm/aufbau/:id/fassungen",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Fassungen von »{id}«"
+      },
+      {
+        "name": "fassung_lesen",
+        "beschreibung": "Eine gesicherte Fassung ganz lesen.",
+        "weg": "GET /api/app/ohm/aufbau/:id/fassung/:nr",
+        "eingabe": {
+          "id": "Aufbau",
+          "nr": "Nummer"
+        },
+        "stufe": "harmlos",
+        "satz": "liest Fassung {nr}"
+      },
+      {
+        "name": "fassung_speichern",
+        "beschreibung": "Den jetzigen Stand als Fassung mit Titel sichern.",
+        "weg": "POST /api/app/ohm/aufbau/:id/fassung",
+        "eingabe": {
+          "id": "Aufbau",
+          "?titel": "Titel",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "sichert eine Fassung von »{id}«",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "fassung_zurueckholen",
+        "beschreibung": "Eine Fassung wieder zum aktuellen Stand machen (der Stand davor wird vorher gesichert).",
+        "weg": "POST /api/app/ohm/aufbau/:id/fassung/:nr/zurueckholen",
+        "eingabe": {
+          "id": "Aufbau",
+          "nr": "Nummer",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "harmlos",
+        "satz": "holt Fassung {nr} zurück",
+        "zeigt": {
+          "bereich": "werkbank",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbau_exportieren",
+        "beschreibung": "Stückliste (CSV, Markdown) nach export/ im Ordner des Aufbaus; mit bild (PNG als data-URL) auch das Bild.",
+        "weg": "POST /api/app/ohm/aufbau/:id/export",
+        "eingabe": {
+          "id": "Aufbau",
+          "?bild": "PNG als data-URL"
+        },
+        "stufe": "harmlos",
+        "satz": "exportiert »{id}«"
+      },
+      {
+        "name": "aufbau_bild",
+        "beschreibung": "Bild der Werkbank als Vorschau im Lager und in export/ speichern (PNG als data-URL).",
+        "weg": "POST /api/app/ohm/aufbau/:id/bild",
+        "eingabe": {
+          "id": "Aufbau",
+          "bild": "PNG als data-URL"
+        },
+        "stufe": "harmlos",
+        "satz": "speichert ein Bild von »{id}«"
+      },
+      {
+        "name": "aufbau_gruppe_setzen",
+        "beschreibung": "Aufbau im Lager einordnen: In Arbeit (arbeit), Ruhend (ruhend) oder Fertig (fertig). Ändert die Änderungszeit nicht.",
+        "weg": "POST /api/app/ohm/aufbau/:id/gruppe",
+        "eingabe": {
+          "id": "Aufbau",
+          "gruppe": "arbeit, ruhend oder fertig"
+        },
+        "stufe": "harmlos",
+        "satz": "ordnet »{id}« ein",
+        "zeigt": {
+          "bereich": "lager",
+          "markiere": "zeige"
+        }
+      },
+      {
+        "name": "aufbauordner_zeigen",
+        "beschreibung": "Ordner des Aufbaus im Finder zeigen.",
+        "weg": "POST /api/app/ohm/aufbau/:id/finder",
+        "eingabe": {
+          "id": "Aufbau"
+        },
+        "stufe": "harmlos",
+        "satz": "zeigt »{id}« im Finder"
+      },
+      {
+        "name": "aufbau_loeschen",
+        "beschreibung": "Aufbau in den Papierkorb legen (nie endgültig).",
+        "weg": "POST /api/app/ohm/aufbau/:id/loeschen",
+        "eingabe": {
+          "id": "Aufbau",
+          "?basis": "Prüfsumme aus aufbau_lesen als Schutz bei gleichzeitigen Änderungen"
+        },
+        "stufe": "fragt",
+        "satz": "legt »{id}« in den Papierkorb"
+      },
+      {
+        "name": "bauteile_lesen",
+        "beschreibung": "Katalog der Bauteile und Träger mit Pins, Werten und Quellen, dazu passende Teile aus dem Inventar (wenn angebunden).",
+        "weg": "GET /api/app/ohm/bauteile",
+        "stufe": "harmlos",
+        "satz": "liest den Katalog",
+        "zeigt": {
+          "bereich": "bauteile"
+        },
+        "eingabe": {
+          "?nur": "Mit „katalog“ ohne Abfrage des Bestands."
+        }
+      },
+      {
+        "name": "inventar_lesen",
+        "beschreibung": "Inventar lesen: eigenes Inventar im Datenordner (Einstellung inventar.art = \"eigen\", Vorgabe; Liste in eigene) oder externes Inventar (\"extern\", nur lesen). Zuordnung zu den Katalogtypen in zuordnung.",
+        "weg": "GET /api/app/ohm/inventar",
+        "stufe": "harmlos",
+        "satz": "liest das Inventar"
+      },
+      {
+        "name": "inventar_eintragen",
+        "beschreibung": "Teil ins eigene Inventar eintragen oder ändern (mit id): Name, Menge (leer = nicht gezählt), Einheit, Ort, Katalogtyp. Nur das eigene Inventar im Datenordner, nie ein externes System. Fragt den Nutzer.",
+        "weg": "POST /api/app/ohm/inventar/teil",
+        "eingabe": {
+          "?id": "Kennung eines vorhandenen Teils (ändern)",
+          "?name": "Name, etwa Widerstand 220 Ω, 0,25 W",
+          "?menge": [
+            "Anzahl, leer = nicht gezählt",
+            "number"
+          ],
+          "?einheit": "Einheit, Vorgabe Stück",
+          "?ort": "Lagerort, etwa Kiste A",
+          "?typ": "Katalogtyp, etwa widerstand-0207",
+          "?teilenummer": "Teilenummer des Herstellers",
+          "?notiz": "kurze Notiz"
+        },
+        "stufe": "fragt",
+        "satz": "trägt »{name}« ins eigene Inventar ein",
+        "zeigt": {
+          "bereich": "bauteile"
+        }
+      },
+      {
+        "name": "inventar_entfernen",
+        "beschreibung": "Teil aus dem eigenen Inventar entfernen (Kennung aus inventar_lesen, Liste eigene). Nie ein externes System. Fragt den Nutzer.",
+        "weg": "POST /api/app/ohm/inventar/entfernen",
+        "eingabe": {
+          "id": "Kennung des Teils"
+        },
+        "stufe": "fragt",
+        "satz": "entfernt ein Teil aus dem eigenen Inventar"
+      },
+      {
+        "name": "datenblatt_oeffnen",
+        "beschreibung": "Datenblatt aus der Bibliothek im Programm des Rechners öffnen (sha aus bauteile_lesen).",
+        "weg": "POST /api/app/ohm/datenblatt/:sha/oeffnen",
+        "eingabe": {
+          "sha": "Kennung des Dokuments"
+        },
+        "stufe": "harmlos",
+        "satz": "öffnet ein Datenblatt"
+      },
+      {
+        "name": "kern_bauen",
+        "beschreibung": "Rechenkern (Rust) neu bauen, offline mit cargo; nötig nach Änderungen in kern/.",
+        "befehl": [
+          "node",
+          "werkzeuge/kern.mjs",
+          "bauen"
+        ],
+        "stufe": "harmlos",
+        "satz": "baut den Rechenkern",
+        "warten": 60,
+        "frist": 900
+      },
+      {
+        "name": "kern_pruefen",
+        "beschreibung": "Prüffälle des Rechenkerns laufen lassen (cargo test).",
+        "befehl": [
+          "node",
+          "werkzeuge/kern.mjs",
+          "pruefen"
+        ],
+        "stufe": "harmlos",
+        "aendert": false,
+        "satz": "prüft den Rechenkern",
+        "warten": 60,
+        "frist": 900
+      },
+      {
+        "name": "netzliste_pruefen",
+        "beschreibung": "Prüft eine SPICE-Netzliste im Ohmwerk-Dialekt: Syntax, die 44 Bauteile der Teileliste (ERLAUBTE_TYPEN), Simulation im Rechenwerk (op, dc, tran, ac), offene IC-Eingänge, Zielvergleich und Punktebewertung. Hauptweg ist die Texteingabe netzliste; datei liest nur Dateien innerhalb des Projektordners (.cir oder .jsonl, Symlinks werden aufgelöst). Ausgabe als JSON.",
+        "befehl": [
+          "node",
+          "werkzeuge/pruefskript.mjs",
+          "--nur-projekt",
+          "{--netzliste:netzliste}",
+          "{--datei:datei}",
+          "{--ziel:ziel}",
+          "{--streng:streng}"
+        ],
+        "eingabe": {
+          "?netzliste": "SPICE-Netzliste als Text (Hauptweg)",
+          "?datei": "Pfad zu einer SPICE-Netzliste (.cir) oder Aufgabenliste (.jsonl) innerhalb des Projektordners",
+          "?ziel": "Optionales Messziel als JSON-Text",
+          "?streng": [
+            "true: nur exakte Katalogtypen zulassen (keine Datenblatt-Kurznamen)",
+            "boolean"
+          ]
+        },
+        "stufe": "harmlos",
+        "aendert": false,
+        "satz": "prüft eine SPICE-Netzliste im Rechenwerk",
+        "warten": 60,
+        "frist": 600
+      },
+      {
+        "name": "modelle_uebernehmen",
+        "beschreibung": "3D-Modelle (Bauteile) einer Modellsammlung als eigene Kopie in die Assets von Ohmwerk holen, ohne Verweis zurück: je Bauteil assets/<Art>/<Kennung>/ mit Fassungen (.glb), .blend, Vorschaubildern, Beiwerk und Eintrag <modell>.asset.json. Bauteile zeigt sie unter „3D-Modelle“. Ein Modell, das schon da ist, bleibt unberührt; auffrischen legt das alte in den Papierkorb. probe zeigt nur den Plan.",
+        "befehl": [
+          "node",
+          "werkzeuge/modelle.mjs",
+          "uebernehmen",
+          "{--von:von}",
+          "{--art:art}",
+          "{--nur:nur}",
+          "{--auffrischen:auffrischen}",
+          "{--probe:probe}"
+        ],
+        "eingabe": {
+          "von": "Ordner der Modellsammlung (mit 3d/blender/bauteile und ausgabe/3d/assets)",
+          "?art": "Arten mit Komma, Vorgabe Elektronik,Anlagen",
+          "?nur": "nur diese Kennungen, mit Komma (led-5mm,diode)",
+          "?auffrischen": [
+            "true: vorhandene Modelle neu holen, die alten kommen in den Papierkorb",
+            "boolean"
+          ],
+          "?probe": [
+            "true: nur zeigen, was kopiert würde",
+            "boolean"
+          ]
+        },
+        "stufe": "fragt",
+        "satz": "holt 3D-Modelle aus »{von}« in die Assets"
+      },
+      {
+        "name": "modelle_exportieren",
+        "beschreibung": "Eigene Bauteil-Modelle von Ohmwerk als Asset für die Modellsammlung vorbereiten: je Asset in ausgabe/modellsammlung/<id>/ Modell-, Bau- und Prüfskript mit eingebettetem Baukasten, Eintrag <id>.asset.js und die mit Blender gebauten Dateien (.blend, .glb je Fassung, Katalogbild, Probebilder, pruefung.json). Die Modellsammlung wird nur gelesen (Ort: MODELLSAMMLUNG oder Einstellung modellsammlung.ordner); eingespielt wird nichts. nur_skripte: ohne Blender.",
+        "befehl": [
+          "node",
+          "werkzeuge/modellsammlung.mjs",
+          "{ids...}",
+          "{--nur-skripte:nur_skripte}"
+        ],
+        "eingabe": {
+          "?ids": [
+            "Kennungen der Assets (esp32-s3-devkitc1, elko-jccon …), leer: alle zehn",
+            "array"
+          ],
+          "?nur_skripte": [
+            "true: nur Skripte und Einträge schreiben, Blender nicht starten",
+            "boolean"
+          ]
+        },
+        "stufe": "fragt",
+        "satz": "bereitet eigene Modelle für die Modellsammlung vor",
+        "warten": 60,
+        "frist": 3600
+      },
+      {
+        "name": "arbeit_neu",
+        "beschreibung": "Größeren Auftrag ins lokale Arbeitsprotokoll von Ohmwerk eintragen (Datei im Projekt, nichts geht nach außen). Kleine Schritte brauchen keinen Eintrag. Ergebnis: nr für arbeit_stand und arbeit_fertig.",
+        "weg": "POST /api/app/ohm/arbeit",
+        "eingabe": {
+          "titel": "kurzer Titel",
+          "text": "Auftrag im Wortlaut des Nutzers",
+          "?prio": "hoch, mittel oder niedrig",
+          "?naechstes": "erster Schritt",
+          "?aufbau": "Kennung des Aufbaus"
+        },
+        "stufe": "harmlos",
+        "satz": "nimmt »{titel}« ins Arbeitsprotokoll"
+      },
+      {
+        "name": "arbeit_stand",
+        "beschreibung": "Zwischenstand im lokalen Arbeitsprotokoll festhalten und live in der Werkstatt zeigen.",
+        "weg": "POST /api/app/ohm/arbeit/:nr/stand",
+        "eingabe": {
+          "nr": "Nummer aus arbeit_neu",
+          "stand": "was erledigt ist, mit Beleg",
+          "naechstes": "der nächste Schritt",
+          "?wartet": "Agent (Vorgabe), Nutzer mit konkreter Frage oder – (ruht)"
+        },
+        "stufe": "harmlos",
+        "satz": "hält den Stand von Arbeit {nr} fest"
+      },
+      {
+        "name": "arbeit_fertig",
+        "beschreibung": "Eintrag im lokalen Arbeitsprotokoll mit Ergebnis abschließen.",
+        "weg": "POST /api/app/ohm/arbeit/:nr/fertig",
+        "eingabe": {
+          "nr": "Nummer aus arbeit_neu",
+          "ergebnis": "ein Satz zum Ergebnis mit Beleg",
+          "?naechstes": "was danach ansteht"
+        },
+        "stufe": "harmlos",
+        "satz": "schließt Arbeit {nr} ab"
+      },
+      {
+        "name": "arbeit_lesen",
+        "beschreibung": "Lokales Arbeitsprotokoll lesen: offene und zuletzt abgeschlossene Einträge; mit nr ein Eintrag samt Notizen.",
+        "weg": "GET /api/app/ohm/arbeit",
+        "eingabe": {
+          "?nr": "Nummer eines Eintrags"
+        },
+        "stufe": "harmlos",
+        "satz": "liest das Arbeitsprotokoll"
+      },
+      {
+        "name": "erfahrung_eintragen",
+        "beschreibung": "Eine Erfahrung aus der Werkbank mit Beleg festhalten, getrennt nach art: praxis (gemessen, Beleg {art:\"messung\", aufbau, id}), simulation (gerechnet, Beleg {art:\"rechnung\", aufbau, basis}) oder fehler (Beleg Messung, Rechnung, {art:\"datenblatt\", fundstelle} oder {art:\"quelle\", url}). Bleibt lokal und offen, bis der Mensch sie unter Berichte › Erfahrungen freigibt; übertragen wird nichts.",
+        "weg": "POST /api/app/ohm/erfahrungen",
+        "schema": {
+          "type": "object",
+          "required": [
+            "art",
+            "aussage",
+            "belege"
+          ],
+          "properties": {
+            "art": {
+              "description": "praxis, simulation oder fehler",
+              "type": "string"
+            },
+            "aussage": {
+              "description": "ein Satz, was gilt",
+              "type": "string"
+            },
+            "belege": {
+              "description": "Liste der Belege",
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 1,
+              "maxItems": 10
+            },
+            "aufbau": {
+              "description": "Kennung des Aufbaus",
+              "type": "string"
+            }
+          }
+        },
+        "stufe": "harmlos",
+        "satz": "hält eine Erfahrung ({art}) fest"
+      },
+      {
+        "name": "erfahrungen_lesen",
+        "beschreibung": "Erfahrungen aus der Werkbank lesen, mit Belegen und Stand der Freigabe (offen, freigegeben, verworfen). Nur freigegebene als gesichert behandeln.",
+        "weg": "GET /api/app/ohm/erfahrungen",
+        "eingabe": {
+          "?status": "offen, freigegeben oder verworfen",
+          "?art": "praxis, simulation oder fehler"
+        },
+        "stufe": "harmlos",
+        "satz": "liest die Erfahrungen"
+      }
+    ],
+    "ohne": [
+      "aufbau_eintragen",
+      "aufbau_im_finder",
+      "kurse_lesen",
+      "kurs_notiz_lesen",
+      "kurs_notiz_schreiben",
+      "kurs_importieren",
+      "kurs_entfernen",
+      "kurs_skript_merken",
+      "notizbuecher_lesen",
+      "notiz_lesen",
+      "notizen_suchen",
+      "notizbuch_neu",
+      "notiz_schreiben",
+      "notizbuch_umbenennen",
+      "notiz_leer_entfernen",
+      "notiz_in_papierkorb",
+      "notiz_im_finder"
+    ],
+    "keinWerkzeug": [
+      {
+        "weg": "POST /api/app/ohm/feldbuch/import",
+        "grund": "Übernahme von TOML-Aufbaudateien eines Vorgängers: in Ohmwerk ohne Oberfläche und ohne Werkzeug; vorhandene Aufbauten bleiben"
+      },
+      {
+        "weg": "GET /api/app/education",
+        "grund": "Kurse der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug"
+      },
+      {
+        "weg": "GET /api/app/notizbuecher",
+        "grund": "Notizbücher der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug"
+      },
+      {
+        "weg": "GET /api/app/education/*",
+        "grund": "Kurse der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug; die Doku je Aufbau ersetzt sie"
+      },
+      {
+        "weg": "POST /api/app/education/*",
+        "grund": "Kurse der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug"
+      },
+      {
+        "weg": "GET /api/app/notizbuecher/*",
+        "grund": "Notizbücher der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug; Notizen gehören in die Doku je Aufbau"
+      },
+      {
+        "weg": "POST /api/app/notizbuecher/*",
+        "grund": "Notizbücher der Vorlage: in Ohmwerk ohne Oberfläche und ohne Werkzeug"
+      },
+      {
+        "weg": "POST /api/app/ohm/aufbau/:id/vorschau",
+        "grund": "Vorschaubild im Lager, das die Werkbank selbst nach einer Änderung malt; Agenten speichern Bilder mit aufbau_bild"
+      },
+      {
+        "weg": "POST /api/app/finder",
+        "grund": "gehört zum Modul „Lernen › Aufbauten“ der Vorlage, das in Ohmwerk ausgeblendet ist; den Ordner eines Aufbaus der Werkbank zeigt aufbauordner_zeigen"
+      },
+      {
+        "weg": "GET /api/app/ohm/datenblatt/*",
+        "grund": "liefert die PDF-Datei für die Ansicht in der Werkbank; Agenten öffnen sie mit datenblatt_oeffnen"
+      },
+      {
+        "befehl": "werkzeuge/ohmwerk.mjs",
+        "grund": "Befehlszeile für Menschen; Agenten nehmen dieselben Wege als Werkzeuge aufbau_…, bauteil_…, leitung_…, messung_…"
+      },
+      {
+        "befehl": "werkzeuge/bild.mjs",
+        "grund": "Bilder der Oberfläche für Entwürfe und Selbstprüfung mit eigenem Probe-Server, nichts an Aufbauten"
+      },
+      {
+        "befehl": "werkzeuge/arbeit.mjs",
+        "grund": "Befehlszeile für Menschen und Agenten ohne die Engine; Agenten nehmen dieselben Aufträge als Werkzeuge arbeit_neu, arbeit_stand, arbeit_fertig, arbeit_lesen"
+      },
+      {
+        "weg": "GET /api/app/ohm",
+        "grund": "nur der Anfang der Wege von Ohmwerk (werkzeuge/ohm/web.mjs); jeder Weg darunter ist ein eigenes Werkzeug in aktionen.eigene"
+      },
+      {
+        "weg": "POST /api/app/ohm/erfahrungen/*",
+        "grund": "Freigeben, Verwerfen und Exportieren entscheidet nur der Mensch im Fenster (Berichte › Erfahrungen); der Server lehnt Aufrufe der Werkzeuge ab"
+      },
+      {
+        "befehl": "werkzeuge/einrichten.mjs",
+        "grund": "Einrichten auf einem neuen Rechner (npm run einrichten): einmal am Terminal, lädt Pakete für den Rechenkern; Agenten brauchen es nicht"
+      },
+      {
+        "befehl": "werkzeuge/oeffentlich.mjs",
+        "grund": "Ausfuhr der öffentlichen Fassung für den, der am Code arbeitet; veröffentlicht nichts, nie für den App-Chat"
+      },
+      {
+        "befehl": "werkzeuge/mac-paket.mjs",
+        "grund": "Paket für andere Rechner bauen und signieren: nur auf Wunsch des Menschen am Terminal, braucht Zertifikat und Node-Archiv"
+      }
+    ]
+  },
+  "bereiche": [
+    {
+      "id": "werkbank",
+      "name": "Werkbank",
+      "symbol": "circuit-board",
+      "taste": 1
+    },
+    {
+      "id": "lager",
+      "name": "Aufbauten",
+      "symbol": "layers",
+      "taste": 2
+    },
+    {
+      "id": "doku",
+      "name": "Doku",
+      "symbol": "book-open",
+      "taste": 3
+    },
+    {
+      "id": "bauteile",
+      "name": "Bibliothek",
+      "symbol": "cpu",
+      "taste": 4
+    },
+    {
+      "id": "berichte",
+      "name": "Berichte",
+      "symbol": "file-text",
+      "taste": 5
+    },
+    {
+      "id": "assets",
+      "name": "Assets",
+      "symbol": "box",
+      "taste": 7
+    },
+    {
+      "id": "agenten",
+      "name": "Agenten",
+      "symbol": "bot",
+      "taste": 9
+    }
+  ],
+  "agent": {
+    "modell": "opus",
+    "denken": "xhigh",
+    "vorschlaege": [
+      {
+        "text": "Was ist auf der Werkbank aufgebaut?",
+        "symbol": "circuit-board"
+      },
+      {
+        "text": "Rechne den Aufbau durch und erklär mir den Rechenweg",
+        "symbol": "zap"
+      },
+      {
+        "text": "Welche Bauteile habe ich im Inventar?",
+        "symbol": "cpu"
+      },
+      {
+        "text": "Bau mir eine LED mit Vorwiderstand an 9 V",
+        "symbol": "lightbulb"
+      }
+    ],
+    "leer": "Frag nach dem Aufbau auf der Werkbank, lass ihn durchrechnen oder gib eine Aufgabe. Unten stellst du ein, ob der Agent vor Änderungen fragt oder selbst arbeitet.",
+    "zusatz": "Du bist der Agent im Chat von „Ohmwerk“ (Knopf „Agent“), einer Elektronik-Werkbank in 3D. Antworte Deutsch, kurz und klar, im Stil der Regeln des Nutzers. Der Nutzer sieht jede Rückfrage zu einem Werkzeug als Karte zum Erlauben oder Ablehnen. Ändere nur, was zur Frage gehört. „Der Nutzer sieht gerade“ beschreibt seine aktuelle Ansicht in der App. Arbeitsprotokoll: Ohmwerk arbeitet eigenständig. Für einen größeren Auftrag legst du mit arbeit_neu einen Eintrag im lokalen Arbeitsprotokoll des Projekts an, hältst Zwischenstände mit arbeit_stand fest und schließt mit arbeit_fertig ab; kleine Schritte (ein Bauteil, ein Wert) brauchen keinen Eintrag. Das Protokoll bleibt auf diesem Rechner. Lege keine Wünsche, Aufgaben oder Post in anderen Systemen an, und nutze keine Pfade außerhalb dieses Projekts. Wo es einen vernünftigen Standard gibt, entscheidest du selbst und arbeitest weiter; frag nur bei echten Weichenstellungen. Ein Aufbau ist ein Ordner im Lager mit aufbau.json (lager/<id>/aufbau.json, Format in docs/AUFBAU.md): Träger (Steckbrett, Lochraster, Streifenraster, Platine, Gehäuse), Bauteile mit Werten und Pins, Leitungen, Messungen und Maße. Bedienen nur über die Werkzeuge der Engine (aufbau_…, bauteil_…, leitung_…, messung_…), nie an der Datei vorbei. Was der Nutzer in der offenen Werkbank sieht, stellst du mit zustand_setzen ein (bereich „werkbank“, werte: aufbau, auswahl wie R1 oder S1:a10, werkzeug, ansicht, rechts); zustand_lesen nennt Aufbau, Teile und was geht. Für Arbeiten am sichtbaren Aufbau zuerst zustand_lesen und aufbau_lesen, dann die aktuelle basis mitsenden. Antworten der Werkzeuge sind kurz: neue basis, version, was sich geändert hat und die Rechenwerte der berührten Teile; den ganzen Aufbau liest du nur bei Bedarf mit aufbau_lesen, und mit seit nur die Änderungen seit einer basis. Mehrere Änderungen gibst du in einem Aufruf aufbau_schritte (alle oder keine). Deine eigenen Schritte nimmst du mit aufbau_rueckgaengig zurück; Schritte des Nutzers nicht. Nach einem Konflikt neu lesen. Zum Umstecken leitung_umsetzen verwenden. Stand des Aufbaus (Projekt, Stufe, nächster Schritt) pflegst du mit feldbuch_setzen, die Doku je Aufbau (Steckfolge Schritt für Schritt, Hinweise, Haken der Steckliste, Notiz) mit doku_lesen und doku_setzen; sie ändern keine Verbindung. Neue Bauteiltypen legst du mit bauteiltyp_anlegen in der eigenen Bibliothek im Datenordner an, mit Quelle und Fundstelle für Stifte und Maße. Für Aufbauten nimmst du Teile, die der Nutzer im Bestand hat (bauteile_lesen zeigt den Bestand, wenn das Inventar angebunden ist); ein Teil ohne Bestand, etwa ein Labornetzteil, nur, wenn der Nutzer es will, und dann sagst du es dazu. Teile neben dem Träger (Batterie, Halter, Netzteil) stellt Ohmwerk beim Einsetzen selbst auf einen freien Platz; eine eigene Lage nur außerhalb der Träger, sonst meldet die Prüfung eine Kollision. Ändere nie Dateien des Programms (bauteile/, public/, werkzeuge/, docs/, engine.json) und arbeite nicht mit Git: Das gehört nicht in den App-Chat, und in der installierten App bricht es die Signatur. Bei nur_netze keine elektrische Simulation behaupten. Nach jedem Werkzeug der Werkbank öffnet sie den geänderten Aufbau und wählt das Teil. Gerechnet wird mit dem Rechenkern in Rust (kern/, Vertrag kern/VERTRAG.md): Gleichstrom, Knotenpotentialverfahren, Ohm und Kirchhoff mit Rechenweg. Nichts erfinden: Jeder Bauteilwert hat eine Quelle (datenblatt, aufdruck, gemessen, katalog, annahme, offen). Fehlt ein Wert, bleibt er offen und wird nicht geraten. Das externe Inventar wird nur gelesen; das eigene Inventar des Nutzers (Bibliothek › Mein Inventar) änderst du nur mit inventar_eintragen oder inventar_entfernen, beide fragen ihn. Lager: ein Ordner je Eintrag mit eintrag.json im Ordner lager/ (Format in werkzeuge/bestand.mjs). Assets: Dateien im Ordner assets/ (eigene 3D-Modelle für Bauteile).",
+    "lernen": {
+      "automatisch": false,
+      "ab": 15
+    },
+    "heikleBefehle": []
+  },
+  "vorlage": "0.6.3",
+  "paket": {
+    "ohne": [
+      "modelle"
+    ],
+    "vorher": {
+      "befehl": [
+        "node",
+        "werkzeuge/kern.mjs",
+        "bauen"
+      ],
+      "quellen": [
+        "kern",
+        "feldbuch"
+      ]
+    },
+    "dazu": [
+      {
+        "von": "kern/target/release/ohmwerk-kern",
+        "programm": true
+      },
+      {
+        "von": "feldbuch/target/release/ohmwerk-feldbuch",
+        "programm": true
+      },
+      {
+        "modelle": true
+      }
+    ]
+  }
+}

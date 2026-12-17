@@ -1,0 +1,442 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 08 · LM393 – Über oder unter der Schwelle",
+ "beschreibung": "U10 aus test4. Die beiden Komparatoren vergleichen Signal und Referenz mit vertauschten Eingängen.",
+ "erstellt": "2026-12-16T09:10:03.955Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "lm393-dip8",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f21",
+    "2": "S1:f22",
+    "3": "S1:f23",
+    "4": "S1:f24",
+    "5": "S1:e24",
+    "6": "S1:e23",
+    "7": "S1:e22",
+    "8": "S1:e21"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Signal",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a6",
+    "2": "S1:a10"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c10",
+    "2": "S1:c14"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a14",
+    "2": "S1:a18"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h9",
+    "2": "S1:h13"
+   }
+  },
+  {
+   "id": "R6",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j21",
+    "2": "S1:j25"
+   }
+  },
+  {
+   "id": "R7",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b22",
+    "2": "S1:b26"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b19",
+    "2": "S1:b21"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b6",
+   "nach": "S1:+a5",
+   "farbe": "rot",
+   "laenge_mm": 22.4
+  },
+  {
+   "id": "L2",
+   "von": "S1:b18",
+   "nach": "S1:-a14",
+   "farbe": "schwarz",
+   "laenge_mm": 21.2
+  },
+  {
+   "id": "L3",
+   "von": "S1:b3",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L4",
+   "von": "S1:j13",
+   "nach": "S1:-j11",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L5",
+   "von": "S1:b14",
+   "nach": "S1:h22",
+   "farbe": "gelb",
+   "laenge_mm": 47.4
+  },
+  {
+   "id": "L6",
+   "von": "S1:d14",
+   "nach": "S1:c24",
+   "farbe": "gelb",
+   "laenge_mm": 38.7
+  },
+  {
+   "id": "L7",
+   "von": "S1:i9",
+   "nach": "S1:h23",
+   "farbe": "blau",
+   "laenge_mm": 46.2
+  },
+  {
+   "id": "L8",
+   "von": "S1:g9",
+   "nach": "S1:a23",
+   "farbe": "blau",
+   "laenge_mm": 68.4
+  },
+  {
+   "id": "L9",
+   "von": "S1:i25",
+   "nach": "S1:+j21",
+   "farbe": "rot",
+   "laenge_mm": 22.4
+  },
+  {
+   "id": "L10",
+   "von": "S1:a26",
+   "nach": "S1:+a22",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L11",
+   "von": "S1:h21",
+   "nach": "S1:h28",
+   "farbe": "gruen",
+   "laenge_mm": 32.2
+  },
+  {
+   "id": "L12",
+   "von": "S1:a22",
+   "nach": "S1:a29",
+   "farbe": "orange",
+   "laenge_mm": 33.3
+  },
+  {
+   "id": "L13",
+   "von": "S1:a19",
+   "nach": "S1:-a15",
+   "farbe": "schwarz",
+   "laenge_mm": 16.7
+  },
+  {
+   "id": "L14",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 49.4
+  },
+  {
+   "id": "L15",
+   "von": "S1:+a24",
+   "nach": "S1:+j24",
+   "farbe": "rot",
+   "laenge_mm": 56
+  },
+  {
+   "id": "L16",
+   "von": "S1:h24",
+   "nach": "S1:-j20",
+   "farbe": "schwarz",
+   "laenge_mm": 23.2
+  },
+  {
+   "id": "L17",
+   "von": "S1:a21",
+   "nach": "S1:+a17",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:10:27.385Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Ein Taster, zwei entgegengesetzte Vergleiche.",
+  "naechstes": "T1 betätigen und die beiden Eingangspaare vergleichen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "R1 bis R3 legen die Referenz fest. R4 und R5 teilen das Signal. R6 und R7 ziehen freie Ausgänge auf Plus.",
+   "L5": "Gelb liegt am Minus-Eingang des ersten Komparators.",
+   "L6": "Gelb kommt beim zweiten Vergleich auf den Plus-Eingang.",
+   "L7": "Blau wechselt von 0 auf 4,5 V.",
+   "L11": "Grün ist der erste Ausgang an Pin 1.",
+   "L12": "Orange ist der zweite Ausgang an Pin 7."
+  },
+  "notiz": "Gelb bleibt auf 9 V / 3 = 3 V. T1 ändert Blau von 0 auf 9 V / 2 = 4,5 V. Laut Datenblatt wechselt Grün von LOW auf HIGH und Orange von HIGH auf LOW. Für HIGH sperrt der Ausgangstransistor. Der Widerstand zieht den Ausgang hoch. Der Kern sieht nur die Widerstände. TI LM393, S. 3 und 17 https://www.ti.com/lit/ds/symlink/lm393.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

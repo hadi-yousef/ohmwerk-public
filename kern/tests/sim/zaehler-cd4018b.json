@@ -1,0 +1,77 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "titel": "CD4018B Johnson-Zähler – Teiler durch N, Schmitt-Trigger-Takt, Reset, Preset und Anti-Lock",
+    "bauteile": [
+      {
+        "id": "VDD",
+        "modell": "spannungsquelle",
+        "werte": { "U": { "wert": 5.0, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): V_DD = 5 V" } }
+      },
+      {
+        "id": "VCLK",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 0.0, "quelle": "annahme" } },
+        "signal": {
+          "art": "puls",
+          "u1": 0.0,
+          "u2": 5.0,
+          "td": 1e-6,
+          "tr": 1e-8,
+          "tf": 1e-8,
+          "pw": 1e-6,
+          "per": 2e-6
+        }
+      },
+      {
+        "id": "VRST",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 0.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "VPE",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 0.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "U1",
+        "modell": "zaehler",
+        "pins": {
+          "DATA": "U1.Q1n",
+          "CLK": "VCLK.+",
+          "RST": "VRST.+",
+          "PE": "VPE.+",
+          "JAM1": "VDD.-",
+          "JAM2": "VDD.-",
+          "JAM3": "VDD.-",
+          "JAM4": "VDD.-",
+          "JAM5": "VDD.-",
+          "VDD": "VDD.+",
+          "VSS": "VDD.-"
+        },
+        "werte": {
+          "U_DD_ref": { "wert": 5.0, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59)" },
+          "U_T_minus_rel": { "wert": 0.3, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): V_IL max 1,5 V bei 5 V" },
+          "U_T_plus_rel": { "wert": 0.7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): V_IH min 3,5 V bei 5 V" },
+          "U_OH": { "wert": 4.6, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_OH typ. -1 mA bei V_O = 4,6 V, 5 V" },
+          "I_OH": { "wert": -0.001, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59)" },
+          "U_OL": { "wert": 0.4, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_OL typ. 1 mA bei V_O = 0,4 V, 5 V" },
+          "I_OL": { "wert": 0.001, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59)" },
+          "I_IN": { "wert": 1e-11, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_IN typ. ±10^-5 µA bei 18 V" },
+          "U_IN_ref": { "wert": 18.0, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59)" },
+          "I_ruhe": { "wert": 4e-8, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_DD typ. 0,04 µA bei 5 V" },
+          "C_ein": { "wert": 5e-12, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): C_I typ. 5 pF" },
+          "t_pLH": { "wert": 2e-7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): Clock->Q typ. 200 ns bei 5 V" },
+          "t_pHL": { "wert": 2e-7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): Clock->Q typ. 200 ns bei 5 V" },
+          "t_p_rst": { "wert": 2.75e-7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): Reset/Preset->Q typ. 275 ns bei 5 V" },
+          "t_r": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): t_TLH typ. 100 ns bei 5 V" },
+          "t_f": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI CD4018B (SCHS028C), S. 4 (3-60): t_THL typ. 100 ns bei 5 V" }
+        }
+      }
+    ]
+  },
+  "analyse": { "art": "tran", "t_stop": 10e-6, "t_schritt": 2e-8 }
+}

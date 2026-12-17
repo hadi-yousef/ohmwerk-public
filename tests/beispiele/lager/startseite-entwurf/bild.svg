@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f5f5f7"/>
+<rect x="0" y="0" width="640" height="44" fill="#fff"/><g fill="#1d1d1f"><rect x="32" y="16" width="70" height="12" rx="6"/></g>
+<g fill="#c7c7cc"><rect x="420" y="18" width="40" height="8" rx="4"/><rect x="474" y="18" width="40" height="8" rx="4"/><rect x="528" y="18" width="40" height="8" rx="4"/></g>
+<g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"><text x="32" y="112" font-size="34" font-weight="700" fill="#1d1d1f">Strom verstehen.</text><text x="32" y="140" font-size="16" fill="#6e6e73">Kurz erklärt, mit Rechnung und Bild.</text></g>
+<rect x="32" y="158" width="126" height="34" rx="17" fill="#0071e3"/><text x="95" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#fff">Loslegen</text>
+<g fill="#fff"><rect x="32" y="222" width="182" height="110" rx="14"/><rect x="229" y="222" width="182" height="110" rx="14"/><rect x="426" y="222" width="182" height="110" rx="14"/></g>
+<g fill="#0071e3" opacity=".9"><rect x="50" y="242" width="34" height="34" rx="9"/><rect x="247" y="242" width="34" height="34" rx="9" fill="#34c759"/><rect x="444" y="242" width="34" height="34" rx="9" fill="#ff9f0a"/></g>
+<g fill="#d1d1d6"><rect x="50" y="292" width="120" height="9" rx="4"/><rect x="247" y="292" width="110" height="9" rx="4"/><rect x="444" y="292" width="126" height="9" rx="4"/><rect x="50" y="308" width="80" height="9" rx="4"/><rect x="247" y="308" width="96" height="9" rx="4"/><rect x="444" y="308" width="70" height="9" rx="4"/></g>
+<rect x="380" y="60" width="228" height="140" rx="16" fill="#e8e8ed"/><path d="M420 170 l40 -46 l30 30 l22 -20 l56 36 Z" fill="#c7c7cc"/><circle cx="560" cy="94" r="14" fill="#c7c7cc"/></svg>

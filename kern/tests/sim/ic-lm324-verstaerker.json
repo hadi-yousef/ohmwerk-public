@@ -1,0 +1,182 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 12,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VIN",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 2,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B1.-"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "R1.2"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "lm324-dip14",
+        "modell": "ic",
+        "pins": {
+          "1": "R2.2",
+          "2": "R1.2",
+          "3": "VIN.+",
+          "4": "B1.+",
+          "11": "B1.-"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.0007,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments LMx24 / LM2902 (SLOS066), Electrical Characteristics: Supply current I_CC typisch 0,7 mA (alle vier Verstärker ohne Last bei V_CC = 5 V, max. 1,2 mA)",
+            "hinweis": "bei V_CC = 30 V typisch 1,5 mA, höchstens 3 mA"
+          },
+          "aufdruck": {
+            "wert": "LM324",
+            "quelle": "aufdruck"
+          },
+          "A_OL": {
+            "wert": 100000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitt 6.7 LM324, S. 11, Modell LM324, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025 (A_VD typ. 100 V/mV bei V_CC+ = 15 V, V_O = 1–11 V, R_L >= 2 kΩ, 25 °C)"
+          },
+          "GBW": {
+            "wert": 1200000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitt 6.10 Operating Conditions, S. 13, Modell LM324, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025 (B_1 Unity-gain bandwidth typ. 1,2 MHz bei V_CC = ±15 V, R_L = 1 MΩ, C_L = 20 pF, 25 °C)"
+          },
+          "SR": {
+            "wert": 500000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitt 6.10 Operating Conditions, S. 13, Modell LM324, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025 (SR Slew rate at unity gain typ. 0,5 V/µs = 500 000 V/s bei V_CC = ±15 V, R_L = 1 MΩ, C_L = 30 pF, V_I = ±10 V, 25 °C)"
+          },
+          "U_aus_min": {
+            "wert": 0.005,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitt 6.7 LM324, S. 11, Modell LM324, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025 (V_OL Low-level output voltage typ. 5 mV bei V_CC = 5 V, R_L <= 10 kΩ)"
+          },
+          "U_aus_max": {
+            "wert": 1.5,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitt 6.7 LM324, S. 11, Modell LM324, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025 (V_OH High-level output voltage min. V_CC − 1,5 V bei V_CC = 5 V, R_L = 2 kΩ, 25 °C)",
+            "hinweis": "bei V_CC = 30 V und R_L >= 10 kΩ typisch 2 V Abstand"
+          }
+        },
+        "versorgung": {
+          "plus": "4",
+          "minus": "11"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt LMx24 / LM2902 (SLOS066AE), Abschnitte 5, 6.7 und 6.10, S. 3, 11 und 13, https://www.ti.com/lit/ds/symlink/lm324.pdf, Stand September 2025",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "opv",
+              "pins": {
+                "+": "@3",
+                "-": "@2",
+                "aus": "@1",
+                "V+": "@4",
+                "V-": "@11"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "B",
+              "modell": "opv",
+              "pins": {
+                "+": "@5",
+                "-": "@6",
+                "aus": "@7",
+                "V+": "@4",
+                "V-": "@11"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "C",
+              "modell": "opv",
+              "pins": {
+                "+": "@10",
+                "-": "@9",
+                "aus": "@8",
+                "V+": "@4",
+                "V-": "@11"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "D",
+              "modell": "opv",
+              "pins": {
+                "+": "@12",
+                "-": "@13",
+                "aus": "@14",
+                "V+": "@4",
+                "V-": "@11"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

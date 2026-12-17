@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Doku</title>
+<!-- Doku als Übersicht: Seiten mit Kästen und Pfeilen aus inhalt.js. Inhalt steht in inhalt.js, Titel und Stand in
+     einblick.json. karte.js und karte.css erzeugen das Seitenlayout für die Ansicht und den PDF-Druck.
+     Parameter: ?thema=hell|dunkel -->
+<link rel="stylesheet" href="karte.css">
+<script>if (new URLSearchParams(location.search).get('thema') === 'dunkel') document.documentElement.classList.add('dunkel');</script>
+</head>
+<body>
+<script src="karte.js"></script>
+<script src="inhalt.js"></script>
+<script>
+  (async () => {
+    await document.fonts.ready;
+    window.seitenBauen(window.SEITEN, { dok: window.DOK });
+    document.title = (window.DOK && window.DOK.titel) || 'Doku';
+    document.documentElement.dataset.fertig = '1';
+  })().catch((e) => { (window.__probleme = window.__probleme || []).push('Fehler beim Bauen: ' + e.message); document.documentElement.dataset.fertig = '1'; });
+</script>
+</body>
+</html>

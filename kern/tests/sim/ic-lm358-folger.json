@@ -1,0 +1,152 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "R1.2",
+          "2": "B1.-"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL",
+        "modell": "widerstand",
+        "pins": {
+          "2": "B1.-"
+        },
+        "werte": {
+          "R": {
+            "wert": 1000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "lm358",
+        "modell": "ic",
+        "pins": {
+          "1": "RL.1",
+          "2": "RL.1",
+          "3": "R1.2",
+          "4": "B1.-",
+          "8": "B1.+"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.0006,
+            "quelle": "datenblatt",
+            "fundstelle": "TI LM358, S. 7: 300 µA je Verstärker typisch bei 5 V, zwei Verstärker"
+          },
+          "aufdruck": {
+            "wert": "LM358",
+            "quelle": "aufdruck"
+          },
+          "A_OL": {
+            "wert": 100000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitt 5.7 LM358, S. 10, Modell LM358, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024 (A_OL typ. 100 V/mV bei V_S = 15 V, V_O = 1–11 V, R_L >= 2 kΩ)"
+          },
+          "GBW": {
+            "wert": 700000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitt 5.7 LM358, S. 10, Modell LM358, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024 (GBW typ. 0,7 MHz)"
+          },
+          "SR": {
+            "wert": 300000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitt 5.7 LM358, S. 10, Modell LM358, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024 (SR typ. 0,3 V/µs = 300 000 V/s bei G = +1)"
+          },
+          "U_aus_min": {
+            "wert": 0.005,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitt 5.7 LM358, S. 10, Modell LM358, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024 (Voltage output swing from Negative rail typ. 5 mV bei V_S = 5 V, R_L <= 10 kΩ)"
+          },
+          "U_aus_max": {
+            "wert": 1.5,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitt 5.7 LM358, S. 10, Modell LM358, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024 (Voltage output swing from Positive rail max. 1,5 V bei V_S = 5 V, R_L >= 2 kΩ)",
+            "hinweis": "bei V_S = 30 V und R_L >= 10 kΩ typisch 2 V"
+          }
+        },
+        "versorgung": {
+          "plus": "8",
+          "minus": "4"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt LMx58 / LM2904 (SLOS068AB), Abschnitte 4, 5.7 und 6.2, S. 3, 10 und 15, https://www.ti.com/lit/ds/symlink/lm358.pdf, Stand Oktober 2024",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "opv",
+              "pins": {
+                "+": "@3",
+                "-": "@2",
+                "aus": "@1",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "B",
+              "modell": "opv",
+              "pins": {
+                "+": "@5",
+                "-": "@6",
+                "aus": "@7",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

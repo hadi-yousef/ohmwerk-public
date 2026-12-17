@@ -1,0 +1,355 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 01 · CD4011UB – Zwei Taster, ein NAND",
+ "beschreibung": "Wie wirken A und B auf den Ausgang J? Eingangsspannungen berechnen und mit der NAND-Tabelle vergleichen. Vorlage ist U1 aus test4.",
+ "erstellt": "2026-12-16T09:01:32.903Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "cd4011ub",
+   "modell": "ic",
+   "werte": {
+    "I_ruhe": {
+     "wert": 1e-8,
+     "quelle": "datenblatt",
+     "fundstelle": "TI CD4011UB (SCHS022D), S. 2 (3-31): I_DD typisch 0,01 µA bei 5 V, 25 °C",
+     "hinweis": "höchstens 0,25 µA; beim Schalten mehr"
+    },
+    "aufdruck": {
+     "wert": "CD4011UBE",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f20",
+    "2": "S1:f21",
+    "3": "S1:f22",
+    "4": "S1:f23",
+    "5": "S1:f24",
+    "6": "S1:f25",
+    "7": "S1:f26",
+    "8": "S1:e26",
+    "9": "S1:e25",
+    "10": "S1:e24",
+    "11": "S1:e23",
+    "12": "S1:e22",
+    "13": "S1:e21",
+    "14": "S1:e20"
+   },
+   "versorgung": {
+    "plus": "14",
+    "minus": "7"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "A · links",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "gedrueckt"
+  },
+  {
+   "id": "T2",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "B · rechts",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g11",
+    "2": "S1:d11",
+    "3": "S1:g13",
+    "4": "S1:d13"
+   },
+   "zustand": "gedrueckt"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "A auf 0 ziehen",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "B auf 0 ziehen",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j13",
+    "2": "S1:j17"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b18",
+    "2": "S1:b20"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 49.4
+  },
+  {
+   "id": "L2",
+   "von": "S1:b3",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L3",
+   "von": "S1:b11",
+   "nach": "S1:+a9",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L4",
+   "von": "S1:i9",
+   "nach": "S1:-j7",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L5",
+   "von": "S1:i17",
+   "nach": "S1:-j14",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L6",
+   "von": "S1:i5",
+   "nach": "S1:h20",
+   "farbe": "blau",
+   "laenge_mm": 58.2
+  },
+  {
+   "id": "L7",
+   "von": "S1:i13",
+   "nach": "S1:h21",
+   "farbe": "gelb",
+   "laenge_mm": 35.5
+  },
+  {
+   "id": "L8",
+   "von": "S1:h22",
+   "nach": "S1:h29",
+   "farbe": "gruen",
+   "laenge_mm": 30.6
+  },
+  {
+   "id": "L9",
+   "von": "S1:h24",
+   "nach": "S1:-j20",
+   "farbe": "schwarz",
+   "laenge_mm": 22.8
+  },
+  {
+   "id": "L10",
+   "von": "S1:h25",
+   "nach": "S1:-j21",
+   "farbe": "schwarz",
+   "laenge_mm": 22.8
+  },
+  {
+   "id": "L11",
+   "von": "S1:b21",
+   "nach": "S1:-a17",
+   "farbe": "schwarz",
+   "laenge_mm": 17.3
+  },
+  {
+   "id": "L12",
+   "von": "S1:b22",
+   "nach": "S1:-a18",
+   "farbe": "schwarz",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L13",
+   "von": "S1:b25",
+   "nach": "S1:-a21",
+   "farbe": "schwarz",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L14",
+   "von": "S1:b26",
+   "nach": "S1:-a22",
+   "farbe": "schwarz",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L15",
+   "von": "S1:a18",
+   "nach": "S1:-a15",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L16",
+   "von": "S1:h26",
+   "nach": "S1:-j22",
+   "farbe": "schwarz",
+   "laenge_mm": 22.8
+  },
+  {
+   "id": "L17",
+   "von": "S1:a20",
+   "nach": "S1:+a16",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:02:50.096Z",
+ "zuletzt": "A und B gedrückt. Nur jetzt ist J laut NAND-Tabelle LOW.",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "NAND mit zwei Eingängen. T1 links ist A, T2 rechts ist B.",
+  "naechstes": "Erst A drücken, dann B dazunehmen. Zum Schluss A loslassen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "T1 und T2 schalten Plus. R1 und R2 ziehen die offenen Eingänge auf Masse. Vor echtem Aufbau die Spannungsfestigkeit von C1 prüfen.",
+   "L6": "Blau führt A an Pin 1.",
+   "L7": "Gelb führt B an Pin 2.",
+   "L8": "Grün führt Ausgang J von Pin 3 nach h29. An j29 gegen Minus prüfen.",
+   "L9": "L9 bis L14 legen alle unbenutzten Eingänge auf Masse. Die Ausgänge 4, 10 und 11 bleiben frei.",
+   "L17": "Pin 14 ist Plus, Pin 7 ist Masse. C1 liegt parallel zur Versorgung."
+  },
+  "notiz": "NAND heißt NICHT (A UND B). Die Werkbank berechnet für R1 und R2 gerundet 0 V bei offenem und 9 V bei gedrücktem Taster. Ausgang J nach Datenblatt bei A/B in der Reihenfolge 00, 10, 11, 01 ergibt HIGH, HIGH, LOW, HIGH. Bei 11 fließen je 9 V / 10 kΩ = 0,9 mA durch R1 und R2. Der Kern bildet die Logik nicht ab. Der Ruhestrom im Katalog gilt für 5 V. Quelle TI CD4011UB, S. 1–2 https://www.ti.com/lit/ds/symlink/cd4011ub.pdf",
+  "version": 1
+ }
+}

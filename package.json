@@ -1,0 +1,19 @@
+{
+  "name": "ohmwerk",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Ohmwerk: Elektronik-Werkbank in 3D (Engine nach der Referenz-Vorlage, Rechenkern in Rust)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "einrichten": "node werkzeuge/einrichten.mjs",
+    "check": "node werkzeuge/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "stand": "node werkzeuge/stand.mjs",
+    "app": "sh app/bauen.sh",
+    "kern": "node werkzeuge/kern.mjs"
+  }
+}

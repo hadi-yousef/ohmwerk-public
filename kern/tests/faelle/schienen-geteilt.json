@@ -1,0 +1,15 @@
+{
+  "ohmwerk": 1,
+  "traeger": [
+    {"id": "S1", "art": "steckbrett-830", "schienen_geteilt": true}
+  ],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {"+": "S1:+a50", "-": "S1:-a1"}, "werte": {"U": 9}},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "S1:e10", "2": "S1:-a20"}, "werte": {"R": 1000}}
+  ],
+  "leitungen": [
+    {"id": "L1", "von": "S1:+a1", "nach": "S1:a10"}
+  ],
+  "messungen": [],
+  "erwartet": {"kein_strom": "R1"}
+}

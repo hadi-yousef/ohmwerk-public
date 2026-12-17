@@ -1,0 +1,59 @@
+{
+  "beschreibung": "M7b Versorgungsstrom: Einzelversorgung 9 V, OPV als Spannungsfolger an 4,5 V treibt 1-kΩ-Last gegen Masse (RECHENWERK.md 12.6)",
+  "formel": "U_aus = 4,5 V / (1 + 1/A_OL), I_last = U_aus / 1000 Ω ≈ 4,5 mA, I_teiler = 9 V / 20 kΩ = 0,45 mA, I_B1 = I_teiler + I_ruhe + I_last (bis auf ε/2), Σ I_pin(U1) = 0",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 9, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 10000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": { "1": "R1.2", "2": "B1.-" },
+        "werte": { "R": { "wert": 10000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "RL",
+        "modell": "widerstand",
+        "pins": { "2": "B1.-" },
+        "werte": { "R": { "wert": 1000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "U1",
+        "typ": "pruef-opv-ic",
+        "modell": "ic",
+        "pins": { "1": "RL.1", "2": "RL.1", "3": "R1.2", "4": "B1.-", "8": "B1.+" },
+        "werte": {
+          "A_OL": { "wert": 100000, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "GBW": { "wert": 700000, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "I_ruhe": { "wert": 0.0003, "quelle": "annahme", "hinweis": "Prüfwert" }
+        },
+        "ersatz": {
+          "fundstelle": "Prüffall M7b: Einzel-OPV an 9-V-Einzelversorgung",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "opv",
+              "pins": { "+": "@3", "-": "@2", "aus": "@1", "V+": "@8", "V-": "@4" },
+              "werte": "ic"
+            }
+          ]
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

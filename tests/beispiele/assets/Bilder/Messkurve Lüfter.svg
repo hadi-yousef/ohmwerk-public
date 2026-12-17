@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#1c1c1e"/>
+<g stroke="#2c2c2e" stroke-width="1"><line x1="56" x2="612" y1="70" y2="70"/><line x1="56" x2="612" y1="130" y2="130"/><line x1="56" x2="612" y1="190" y2="190"/><line x1="56" x2="612" y1="250" y2="250"/><line x1="56" x2="612" y1="310" y2="310"/></g>
+<g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" fill="#8e8e93"><text x="46" y="74" text-anchor="end">48</text><text x="46" y="194" text-anchor="end">40</text><text x="46" y="314" text-anchor="end">32</text><text x="612" y="340" text-anchor="end">Drehzahl</text><text x="56" y="44">dB(A)</text></g>
+<polyline fill="none" stroke="#636366" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round" points="56,282 140,250 224,214 308,180 392,146 476,118 560,92 612,80"/>
+<polyline fill="none" stroke="#0a84ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="56,292 140,268 224,240 308,214 392,190 476,166 560,146 612,136"/>
+<circle cx="612" cy="136" r="6" fill="#0a84ff"/><g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600"><text x="470" y="200" fill="#0a84ff">Variante B</text><text x="470" y="64" fill="#8e8e93">Basis</text></g></svg>

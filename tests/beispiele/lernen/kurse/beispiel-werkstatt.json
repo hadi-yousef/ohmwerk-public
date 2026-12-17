@@ -1,0 +1,21 @@
+{
+ "id": "beispiel-werkstatt",
+ "titel": "Beispiel: Elektronik-Werkstatt",
+ "ort": "Beispielkurs, erfunden",
+ "quelle": "Erfundenes Beispiel der Vorlage",
+ "faecher": [
+  { "id": "messen", "titel": "Messen", "lernpfad": "beispiel-werkstatt-messen" },
+  { "id": "loeten", "titel": "Löten und Aufbau", "lernpfad": "beispiel-werkstatt-loeten" },
+  { "id": "sensoren", "titel": "Sensoren", "lernpfad": "beispiel-werkstatt-sensoren" }
+ ],
+ "termine": [
+  { "datum": "2026-11-03", "von": "17:00", "bis": "20:15", "gegenstand": "Messen", "fach": "messen", "teil": null },
+  { "datum": "2026-11-05", "von": "17:00", "bis": "20:15", "gegenstand": "Löten und Aufbau", "fach": "loeten", "teil": null },
+  { "datum": "2026-11-10", "von": "17:00", "bis": "18:30", "gegenstand": "Messen", "fach": "messen", "teil": null },
+  { "datum": "2026-11-10", "von": "18:45", "bis": "20:15", "gegenstand": "Messen", "fach": "messen", "teil": null },
+  { "datum": "2026-11-12", "von": "17:00", "bis": "20:15", "gegenstand": "Sensoren", "fach": "sensoren", "teil": null },
+  { "datum": "2026-11-17", "von": "17:00", "bis": "20:15", "gegenstand": "Löten und Aufbau", "fach": "loeten", "teil": null },
+  { "datum": "2026-11-24", "von": "17:00", "bis": "20:15", "gegenstand": "Messen", "fach": "messen", "teil": null },
+  { "datum": "2026-12-01", "von": "17:00", "bis": "20:15", "gegenstand": "Sensoren", "fach": "sensoren", "teil": null }
+ ]
+}

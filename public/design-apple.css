@@ -1,0 +1,176 @@
+/*   Felder als weiche Flächen mit Abstand, Blau als Akzent, Arbeitsbereiche als Umschalter in Pillenform. Die Regeln liegen über engine.css. */
+@media (prefers-color-scheme: dark) { html[data-design] {
+  --fenster: #161618; --f0: #1c1c1e; --f1: #242426; --f2: #2c2c2e; --f3: #3a3a3c; --f4: #48484a;
+  --l: rgba(255,255,255,.08); --l2: rgba(255,255,255,.16);
+  --ink: #f5f5f7; --ink2: #aeaeb2; --ink3: #8e8e93;
+  --akz: #0a84ff; --akz-ink: #fff; --akz-tief: rgba(10,132,255,.28); --akz-hell: #64b5ff; --akz-zeile: rgba(10,132,255,.16); --kopf: #fff;
+  --red: #ff453a; --orange: #ff9f0a; --yellow: #ffd60a; --green: #30d158;
+  --hover: rgba(255,255,255,.06); --scroll: rgba(255,255,255,.18); --fehler: #ffb3ad; --z-basis: 30; --z-staerke: 1.9; --z-welle-musik: rgba(235,215,255,.85); --z-welle-stimme: rgba(157,232,198,.92); --z-schrift: #fff; --z-gitter: rgba(255,255,255,.05);
+  --z-grund: #1c1c1e; --z-lineal: #242426; --z-fuge: rgba(255,255,255,.07); --z-strich: #5a5a5e; --z-text: #aeaeb2; --z-sel: #ffd60a; --z-kopf: #ffffff; --z-r: 5;
+  --z-bild: #2f5f9e; --z-bild-k: rgba(255,255,255,.14); --z-ton: #1f6f4f; --z-ton-k: rgba(255,255,255,.12); --z-welle: #7fe7b4;
+  --schatten: 0 1px 2px rgba(0,0,0,.35);
+  color-scheme: dark;
+} }
+@media (prefers-color-scheme: light) { html[data-design] {
+  --fenster: #ececee; --f0: #f5f5f7; --f1: #ffffff; --f2: #f5f5f7; --f3: #e8e8ed; --f4: #d9d9de;
+  --l: rgba(0,0,0,.08); --l2: rgba(0,0,0,.16);
+  --ink: #1d1d1f; --ink2: #6e6e73; --ink3: #8e8e93;
+  --akz: #007aff; --akz-ink: #fff; --akz-tief: rgba(0,122,255,.14); --akz-hell: #0062cc; --akz-zeile: rgba(0,122,255,.1); --kopf: #1d1d1f;
+  --red: #ff3b30; --orange: #ff9500; --yellow: #ffcc00; --green: #34c759;
+  --hover: rgba(0,0,0,.05); --scroll: rgba(0,0,0,.22); --fehler: #c5281c; --z-basis: 245; --z-staerke: 1.5; --z-welle-musik: rgba(82,42,140,.8); --z-welle-stimme: rgba(16,96,64,.85); --z-schrift: #1d1d1f; --z-gitter: rgba(0,0,0,.06);
+  --z-grund: #f5f5f7; --z-lineal: #ffffff; --z-fuge: rgba(0,0,0,.08); --z-strich: #c7c7cc; --z-text: #6e6e73; --z-sel: #ff9500; --z-kopf: #1d1d1f; --z-r: 5;
+  --z-bild: #4a86d8; --z-bild-k: rgba(0,0,0,.14); --z-ton: #3aa876; --z-ton-k: rgba(0,0,0,.12); --z-welle: #e6fff2;
+  --schatten: 0 1px 3px rgba(0,0,0,.1);
+  color-scheme: light;
+} }
+html[data-design] { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace; --r: 7px; }
+
+/* Fläche und Abstände */
+html[data-design] .app { padding: 0; background: var(--fenster); }
+html[data-design] .top { height: 46px; background: var(--fenster); border-bottom: 0; padding: 0 14px; }
+html[data-design] .mitte { gap: 8px; padding: 0 8px; background: var(--fenster); }
+html[data-design] .feld { border-radius: 10px; box-shadow: var(--schatten); }
+html[data-design] .zeit, html[data-design] .unten { margin: 8px 8px 0; border: 0; border-radius: 10px; overflow: hidden; box-shadow: var(--schatten); }
+html[data-design] .seiten { height: 52px; background: var(--fenster); border-top: 0; }
+
+/* Bedienelemente: weich, Pillen, leise */
+html[data-design] .kn, html[data-design] .suche, html[data-design] .filmw, html[data-design] .seg b, html[data-design] .sz-chip, html[data-design] .ico, html[data-design] .sz-leiste .ico, html[data-design] .sz-sk .kn3 button, html[data-design] .sz-trans .play, html[data-design] .play { border-radius: 7px; }
+html[data-design] .kn.haupt { background: var(--akz); color: #fff; border-radius: 7px; font-weight: 500; }
+html[data-design] .kn.haupt:hover { background: var(--akz); filter: brightness(1.08); }
+html[data-design] .filmw { background: transparent; }
+html[data-design] .filmw:hover { background: var(--f3); }
+html[data-design] .suche { box-shadow: none; background: var(--f3); }
+html[data-design] .ico { background: transparent; color: var(--ink2); }
+html[data-design] .ico.on { background: transparent; color: var(--akz); }
+html[data-design] .seg b { background: transparent; color: var(--ink2); }
+html[data-design] .seg { background: var(--f3); padding: 2px; border-radius: 8px; gap: 0; }
+html[data-design] .seg b.on { background: var(--f1); color: var(--ink); box-shadow: var(--schatten); }
+html[data-design] .ph { background: transparent; }
+html[data-design] .tab { border-bottom: 0; height: 24px; padding: 0 10px; border-radius: 6px; color: var(--ink2); }
+html[data-design] .tab.on { background: var(--f3); color: var(--ink); }
+html[data-design] .ph { height: 36px; padding: 0 8px; gap: 2px; }
+html[data-design] .kopfzeile-l, html[data-design] .bh, html[data-design] .dh { background: transparent; }
+html[data-design] .bh { border-bottom: 0; color: var(--ink2); font-size: 13px; height: 30px; padding-top: 8px; }
+html[data-design] .li { width: calc(100% - 12px); margin: 0 6px; border-radius: 7px; min-height: 28px; }
+html[data-design] .li.on { background: var(--akz); color: #fff; box-shadow: none; }
+html[data-design] .li.on .n, html[data-design] .li.on .i { color: #fff; }
+html[data-design] .tk2 { background: transparent; border-bottom: 1px solid var(--l); }
+html[data-design] #f-rolle, html[data-design] .liste-film { background: var(--f1); }
+html[data-design] .lf { border-bottom: 1px solid var(--l); }
+html[data-design] .lf .th { border-radius: 5px; }
+html[data-design] .lf.on, html[data-design] .ziel.on { background: var(--akz); box-shadow: none; }
+html[data-design] .lf.on b, html[data-design] .lf.on span { color: #fff; }
+html[data-design] .st7 i { border-radius: 50%; width: 9px; height: 9px; background: var(--f4); }
+html[data-design] .st7 i.j { background: var(--green); }
+html[data-design] .lf.on .st7 i { background: rgba(255,255,255,.3); } html[data-design] .lf.on .st7 i.j { background: #fff; }
+html[data-design] .stufe .m { border-radius: 50%; width: 16px; height: 16px; background: var(--f3); }
+html[data-design] .stufe.ok .m { background: var(--green); color: #fff; }
+html[data-design] .det .stufe { border-bottom: 1px solid var(--l); }
+html[data-design] .det .kasten { background: var(--f0); border-radius: 8px; color: var(--ink2); }
+html[data-design] .det .vorschau-gross { margin: 10px 10px 0; border-radius: 8px; overflow: hidden; }
+html[data-design] .kasten { border-radius: 8px; }
+html[data-design] .dh { border-top: 0; }
+
+/* Arbeitsbereiche: Umschalter in Pillenform */
+html[data-design] .pages { background: var(--f3); padding: 3px; border-radius: 10px; gap: 0; }
+html[data-design] .pg { width: 96px; height: 32px; border: 0; border-radius: 8px; color: var(--ink2); }
+html[data-design] .pg:last-child { border: 0; }
+html[data-design] .pg:hover { background: transparent; color: var(--ink); }
+html[data-design] .pg.on { background: var(--f1); color: var(--ink); box-shadow: var(--schatten); }
+html[data-design] .pg.on .i { color: var(--akz); }
+/* Acht Arbeitsbereiche (seit 6.11.2026 mit Websites): Unter 1600 px stehen sie gleich hinter den Statuspunkten (engine.css). Mit Symbol und Namen
+   passen sie bis 1410 px, darunter stießen sie an „Mac frei, PC bereit“: dann nur die Namen, unter 1170 px nur die Symbole (Name im Hinweis).
+   Gemessen mit tools/tests/websites-chrome.mjs */
+@media (max-width: 1409px) { html[data-design] .pg { width: auto; padding: 0 12px; } html[data-design] .pg .i { display: none; } }
+@media (max-width: 1169px) { html[data-design] .pg { width: 42px; padding: 0; gap: 0; font-size: 0; } html[data-design] .pg .i { display: block; } }
+html[data-design] .st-l button i, html[data-design] .lampe { border-radius: 50%; }
+
+/* Schnitt */
+html[data-design] .sz-trans { background: transparent; border-top: 1px solid var(--l); }
+html[data-design] .sz-trans .tc, html[data-design] .trans .tc, html[data-design] .tc { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+html[data-design] .sz-trans .ico .i { fill: currentColor; }
+html[data-design] .sz-trans .ico { color: var(--ink); }
+html[data-design] .sz-trans .play { background: var(--akz); color: #fff; border-radius: 50%; width: 32px; height: 32px; }
+html[data-design] .sz-trans .play:hover { background: var(--akz); filter: brightness(1.08); }
+html[data-design] .sz-buehne { background: #000; }
+html[data-design] .sz-leiste { background: transparent; }
+html[data-design] .sz-leiste .ico { background: transparent; }
+html[data-design] .sz-leiste .ico.on { background: var(--akz-tief); color: var(--akz); }
+html[data-design] .sz-leiste .ico[data-w].on { background: var(--akz); color: #fff; }
+html[data-design] .sz-koepfe { background: transparent; border-right: 1px solid var(--l); }
+html[data-design] .sz-flaeche { background: var(--z-grund); }
+html[data-design] #sz-pegel { background: var(--f1); border-left: 1px solid var(--l); }
+html[data-design] .sz-sk .kn3 button { background: var(--f3); }
+html[data-design] .sz-text { background: var(--f1); }
+html[data-design] .sz-ph { background: transparent; border-bottom: 1px solid var(--l); }
+html[data-design] .sz-abs { border-bottom: 0; margin: 0 6px; padding: 4px 8px; border-radius: 7px; }
+html[data-design] .sz-abs.jetzt { background: var(--akz-zeile); box-shadow: none; }
+html[data-design] .sz-abs.jetzt .tz { color: var(--akz); }
+html[data-design] .sz-abs .tz { font: 13px/18px var(--font); font-variant-numeric: tabular-nums; color: var(--ink3); }
+html[data-design] .sz-w.an { background: var(--akz); color: #fff; border-radius: 3px; }
+html[data-design] .sz-w.piep { background: var(--yellow); color: #1d1d1f; border-radius: 3px; }
+html[data-design] .sz-pause { border: 0; background: var(--f3); border-radius: 4px; }
+html[data-design] .sz-unten { background: transparent; }
+html[data-design] .sz-gr { border-bottom: 1px solid var(--l); padding: 10px 12px 12px; }
+html[data-design] .sz-gr .zl b, html[data-design] .sz-regler b { background: transparent; font: 13px var(--font); font-variant-numeric: tabular-nums; padding: 0; }
+html[data-design] .sz-taste kbd { background: var(--f3); border-radius: 5px; }
+html[data-design] .sz-pop { border-radius: 12px; }
+html[data-design] .sz-liste button { font: 13px var(--font); font-variant-numeric: tabular-nums; border-radius: 6px; }
+html[data-design] .sz-warn { background: var(--akz-tief); color: var(--ink); border-radius: 8px; }
+html[data-design] .menue, html[data-design] .vmenue, html[data-design] .pop { border-radius: 12px; }
+html[data-design] .menue .eintrag { border-radius: 7px; }
+
+/* Regler wie macOS */
+html[data-design] input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--f4); box-shadow: none; }
+html[data-design] input[type=range]::-webkit-slider-thumb { width: 15px; height: 15px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4), 0 0 0 .5px rgba(0,0,0,.12); }
+html[data-design] .sz-regler { grid-template-columns: 78px minmax(0, 1fr) 62px; }
+
+/* Feinschliff nach dem Ansehen */
+html[data-design] .sz-kopf { gap: 10px; }
+html[data-design] .liste-film { padding: 4px 6px; }
+html[data-design] .lf { border-radius: 7px; border-bottom: 0; }
+html[data-design] .tk2 { padding-left: 18px; padding-right: 28px; }
+
+/* Alle Bereiche: was in engine.css noch fest für Dunkel steht */
+html[data-design] .li:hover, html[data-design] .lf:hover, html[data-design] .abs:hover, html[data-design] .ziel:hover, html[data-design] .konto > button:hover { background: var(--hover); }
+html[data-design] .lf.on:hover, html[data-design] .li.on:hover, html[data-design] .ziel.on:hover { background: var(--akz); }
+html[data-design] ::-webkit-scrollbar-thumb { background-color: var(--scroll); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+html[data-design] .rollez::-webkit-scrollbar-thumb { background-color: var(--scroll); border-radius: 10px; }
+html[data-design] .fehlerbox { color: var(--ink); } html[data-design] .fehlerbox b { color: var(--ink); } html[data-design] .fehlertext { color: var(--fehler); }
+html[data-design] .pegel u i { background: var(--f3); } html[data-design] .pegel { background: transparent; border-left: 1px solid var(--l); }
+html[data-design] .zwerk, html[data-design] .trans, html[data-design] .koepfe, html[data-design] .kk.lin { background: transparent; }
+html[data-design] .zwerk .tc { color: var(--ink); font: 500 14px var(--mono); font-variant-numeric: tabular-nums; }
+html[data-design] .koepfe { border-right: 1px solid var(--l); }
+html[data-design] .bahnen { background: var(--z-grund); }
+html[data-design] .kk .ms { border-radius: 5px; }
+html[data-design] .play { background: var(--akz); color: #fff; border-radius: 50%; width: 32px; height: 32px; }
+html[data-design] .play:hover { background: var(--akz); filter: brightness(1.08); }
+html[data-design] .trans .ico { color: var(--ink); }
+html[data-design] .ziel.on b, html[data-design] .ziel.on small { color: #fff; }
+html[data-design] .menue .eintrag:hover .u, html[data-design] .menue .eintrag.fokus .u { color: rgba(255,255,255,.8); }
+html[data-design] .szk, html[data-design] .gk, html[data-design] .pk, html[data-design] .bkachel, html[data-design] .bk { border-radius: 10px; box-shadow: none; background: var(--f2); }
+html[data-design] .szk:hover, html[data-design] .gk:hover, html[data-design] .pk:hover, html[data-design] .bkachel:hover, html[data-design] .bk:hover { background: var(--f3); box-shadow: none; }
+html[data-design] .szk.on, html[data-design] .gk.on, html[data-design] .pk.on, html[data-design] .bkachel.on, html[data-design] .bk.spielt { box-shadow: 0 0 0 2px var(--akz); }
+html[data-design] .gk .tx, html[data-design] .pk .tx { background: transparent; }
+html[data-design] .szk .nm { background: rgba(0,0,0,.6); color: #fff; }
+html[data-design] .sw { border-radius: 9px; } html[data-design] .sw::after { border-radius: 50%; }
+html[data-design] .sw.on { background: var(--green); }
+html[data-design] .chip, html[data-design] .ca, html[data-design] .pchip { border-radius: 6px; }
+html[data-design] .monitor { border-radius: 10px; background: var(--f0); }
+html[data-design] .kopfzeile-l { height: 36px; }
+html[data-design] .unten .ph { height: 36px; }
+html[data-design] .medienbuehne { background: #000; }
+html[data-design] .vchip.on { background: var(--akz); color: #fff; }
+html[data-design] .log li.frisch { background: var(--akz-zeile); }
+html[data-design] .lzeile.erledigt .h { color: #fff; }
+html[data-design] .li.on small, html[data-design] .li.on b, html[data-design] .li.on span { color: #fff; }
+@media (prefers-color-scheme: dark) { html[data-design] { --cyan: #64d2ff; } }
+@media (prefers-color-scheme: light) {
+  html[data-design] { --cyan: #0071a4; }
+  html[data-design] .ca.g { color: #248a3d; } html[data-design] .ca.o { color: #c93400; } html[data-design] .ca.r { color: #d70015; } html[data-design] .ca.b { color: #0071a4; } html[data-design] .ca.v { color: #8944ab; }
+}
+/* Größere Schrift braucht Platz: Karten schnitten die letzte Zeile mitten durch */
+html[data-design] .szk .tx span { height: auto; max-height: 52px; line-height: 17px; }
+html[data-design] .gk b { height: 34px; line-height: 17px; }
+/* Schmales Fenster: Gesamtdauer steht auch in der Zeitleiste, hier hätte sie die Knöpfe überdeckt */
+@media (max-width: 1240px) { html[data-design] .sz-trans .sz-gesamt { display: none; } }

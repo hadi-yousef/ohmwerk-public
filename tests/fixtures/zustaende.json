@@ -1,0 +1,318 @@
+{
+  "pruefdaten": true,
+  "hinweis": "Prüfdaten für alle Pflichtzustände der Simulationsdarstellung.",
+  "op": {
+    "ok": true,
+    "kern": "0.2.0",
+    "analyse": {
+      "art": "op"
+    },
+    "zustand": "geloest",
+    "bezug": {
+      "netz": "N0",
+      "grund": "Minuspol von B1"
+    },
+    "netze": [
+      {
+        "id": "N1",
+        "name": "Plus B1 · R2",
+        "punkte": [
+          "B1.+",
+          "S1:+a1",
+          "R2.1"
+        ],
+        "spannung": 9,
+        "text": "9 V",
+        "bestimmt": true,
+        "kreis": 1
+      },
+      {
+        "id": "N4",
+        "name": "R2 · D1 A",
+        "punkte": [
+          "R2.2",
+          "D1.A"
+        ],
+        "spannung": 2,
+        "text": "2 V",
+        "bestimmt": true,
+        "kreis": 1
+      },
+      {
+        "id": "N0",
+        "name": "Minus B1 · Bezug",
+        "punkte": [
+          "B1.-",
+          "D1.K"
+        ],
+        "spannung": 0,
+        "text": "0 V",
+        "bestimmt": true,
+        "kreis": 1
+      }
+    ],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "modellstufe": "spice",
+        "zustand": "leitet",
+        "groessen": [
+          {
+            "name": "U",
+            "wert": 9,
+            "einheit": "V",
+            "text": "9 V"
+          },
+          {
+            "name": "I",
+            "wert": 0.007,
+            "einheit": "A",
+            "text": "7 mA"
+          },
+          {
+            "name": "P",
+            "wert": 0.063,
+            "einheit": "W",
+            "text": "63 mW"
+          }
+        ]
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "modellstufe": "spice",
+        "zustand": "leitet",
+        "groessen": [
+          {
+            "name": "U",
+            "wert": 7,
+            "einheit": "V",
+            "text": "7 V"
+          },
+          {
+            "name": "I",
+            "wert": 0.007,
+            "einheit": "A",
+            "text": "7 mA"
+          },
+          {
+            "name": "P",
+            "wert": 0.049,
+            "einheit": "W",
+            "text": "49 mW"
+          }
+        ],
+        "auslastung": [
+          {
+            "groesse": "P",
+            "wert": 0.049,
+            "grenze": 0.25,
+            "anteil": 0.196,
+            "text": "19,6 % von 250 mW"
+          }
+        ]
+      },
+      {
+        "id": "D1",
+        "modell": "led",
+        "modellstufe": "lehrbuch",
+        "grund_modellstufe": "Kennlinie (IS, N) fehlt",
+        "zustand": "leitet",
+        "groessen": [
+          {
+            "name": "U",
+            "wert": 2,
+            "einheit": "V",
+            "text": "2 V"
+          },
+          {
+            "name": "I",
+            "wert": 0.007,
+            "einheit": "A",
+            "text": "7 mA"
+          },
+          {
+            "name": "P",
+            "wert": 0.014,
+            "einheit": "W",
+            "text": "14 mW"
+          }
+        ],
+        "auslastung": [
+          {
+            "groesse": "I",
+            "wert": 0.007,
+            "grenze": 0.02,
+            "anteil": 0.35,
+            "text": "35 % von 20 mA"
+          }
+        ]
+      }
+    ],
+    "leitungen": [
+      {
+        "id": "L3",
+        "strom": 0.007
+      },
+      {
+        "id": "L4",
+        "strom": 0.007
+      }
+    ],
+    "pruefungen": [],
+    "grundlage": [],
+    "konvergenz": {
+      "newton_schritte": 1,
+      "gmin_stepping": false,
+      "source_stepping": false
+    },
+    "dauer_ms": 0.4
+  },
+  "nicht_konvergiert": {
+    "ok": true,
+    "kern": "0.2.0",
+    "analyse": {
+      "art": "tran",
+      "t_stop": 0.02,
+      "t_schritt": 0.00005,
+      "verfahren": "trapez"
+    },
+    "zustand": "nicht_konvergiert",
+    "zeitpunkt": 0.00412,
+    "grund": "Zeitschritt unter 1e-18 · t_stop gefallen: Zustände der Halbleiter finden keinen Ruhepunkt bei t = 4,12 ms.",
+    "netze": [],
+    "bauteile": [
+      {
+        "id": "D1",
+        "modell": "led",
+        "modellstufe": "lehrbuch",
+        "zustand": "nicht_gerechnet",
+        "grund_modellstufe": "Nicht konvergiert"
+      }
+    ],
+    "pruefungen": [
+      {
+        "stufe": "fehler",
+        "text": "Nicht konvergiert bei t = 4,12 ms: Zustände der Halbleiter finden keinen Ruhepunkt."
+      }
+    ],
+    "konvergenz": {
+      "newton_schritte": 10,
+      "gmin_stepping": true,
+      "source_stepping": true
+    },
+    "dauer_ms": 19.4
+  },
+  "bauteil_nicht_gerechnet": {
+    "ok": true,
+    "kern": "0.2.0",
+    "analyse": {
+      "art": "tran",
+      "t_stop": 0.02,
+      "t_schritt": 0.00005,
+      "verfahren": "trapez"
+    },
+    "zustand": "fehler",
+    "netze": [
+      {
+        "id": "N0",
+        "name": "Bezug",
+        "punkte": [
+          "B1.-"
+        ],
+        "spannung": 0,
+        "bestimmt": true
+      }
+    ],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "modellstufe": "spice",
+        "zustand": "leitet"
+      },
+      {
+        "id": "C1",
+        "modell": "kondensator",
+        "modellstufe": "spice",
+        "zustand": "nicht_gerechnet",
+        "grund_modellstufe": "Kapazität C fehlt (offen)"
+      }
+    ],
+    "pruefungen": [
+      {
+        "stufe": "fehler",
+        "bauteil": "C1",
+        "text": "C1 nicht gerechnet: Kapazität C fehlt (offen)."
+      }
+    ],
+    "grundlage": [
+      {
+        "bauteil": "C1",
+        "wert": "C",
+        "quelle": "offen",
+        "text": "C1: Pflichtwert C fehlt (offen)"
+      }
+    ],
+    "dauer_ms": 0.3
+  },
+  "keine_quelle": {
+    "ok": true,
+    "kern": "0.2.0",
+    "analyse": {
+      "art": "tran",
+      "t_stop": 0.02,
+      "t_schritt": 0.00005,
+      "verfahren": "trapez"
+    },
+    "zustand": "keine_quelle",
+    "netze": [
+      {
+        "id": "N0",
+        "name": "Steckbrett · Spalte 8",
+        "punkte": [
+          "R1.1"
+        ],
+        "spannung": 0,
+        "bestimmt": true
+      }
+    ],
+    "bauteile": [
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "modellstufe": "spice",
+        "zustand": "leitet"
+      }
+    ],
+    "pruefungen": [
+      {
+        "stufe": "hinweis",
+        "text": "Keine Quelle im Aufbau: nichts treibt Strom, alle Spannungen und Ströme sind 0."
+      }
+    ],
+    "dauer_ms": 0.2
+  },
+  "ac_ohne_erregung": {
+    "ok": true,
+    "kern": "0.2.0",
+    "analyse": {
+      "art": "ac",
+      "f_start": 10,
+      "f_stop": 1000000,
+      "punkte_je_dekade": 20
+    },
+    "zustand": "keine_quelle",
+    "grund": "Wechselstrom ohne Erregung: Keine Quelle mit AC-Signal (signal.art = \"ac\") gewählt.",
+    "netze": [],
+    "bauteile": [],
+    "pruefungen": [
+      {
+        "stufe": "warnung",
+        "text": "Wechselstrom ohne Erregung: Quelle mit AC-Signal wählen."
+      }
+    ],
+    "dauer_ms": 0.1
+  }
+}

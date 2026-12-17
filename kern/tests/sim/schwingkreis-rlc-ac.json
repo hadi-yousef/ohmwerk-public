@@ -1,0 +1,45 @@
+{
+  "beschreibung": "RLC-Reihenschwingkreis als AC-Analyse (RECHENWERK.md Abschnitt 8)",
+  "formel": "f_0 = 1/(2*pi*sqrt(L*C)) = 1591.5494 Hz, Q = (1/R)*sqrt(L/C) = 10; Strom I(f) hat Maximum bei f_0 und 3-dB-Bandbreite f_0/Q",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 0, "quelle": "annahme", "hinweis": "Prüfwert" } },
+        "signal": { "art": "ac", "betrag": 1, "phase_grad": 0 }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 10, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "L1",
+        "modell": "spule",
+        "pins": { "1": "R1.2" },
+        "werte": { "L": { "wert": 0.01, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "C1",
+        "modell": "kondensator",
+        "pins": { "1": "L1.2", "2": "B1.-" },
+        "werte": { "C": { "wert": 1e-6, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": {
+    "art": "ac",
+    "quelle": "B1",
+    "f_start": 1000,
+    "f_stop": 2200,
+    "verlauf": "linear",
+    "punkte": 2401
+  }
+}

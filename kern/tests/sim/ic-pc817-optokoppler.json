@@ -1,0 +1,145 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 5,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 770,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "B2",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 1000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "pc817-dip4",
+        "modell": "verbinder",
+        "pins": {
+          "1": "R1.2",
+          "2": "B1.-",
+          "3": "B2.-",
+          "4": "R2.2"
+        },
+        "werte": {
+          "U_F_typ": {
+            "wert": 1.2,
+            "quelle": "datenblatt",
+            "fundstelle": "Sharp PC817X Series Datasheet, S. 4 (Electro-optical Characteristics): Forward voltage V_F typisch 1,2 V bei I_F = 20 mA (max. 1,4 V)"
+          },
+          "I_F_max": {
+            "wert": 0.05,
+            "quelle": "datenblatt",
+            "fundstelle": "Sharp PC817X Series Datasheet, S. 3 (Absolute Maximum Ratings): Forward current I_F 50 mA"
+          },
+          "U_CEO_max": {
+            "wert": 80,
+            "quelle": "datenblatt",
+            "fundstelle": "Sharp PC817X Series Datasheet, S. 3 (Absolute Maximum Ratings): Collector-emitter voltage V_CEO 80 V"
+          },
+          "I_C_max": {
+            "wert": 0.05,
+            "quelle": "datenblatt",
+            "fundstelle": "Sharp PC817X Series Datasheet, S. 3 (Absolute Maximum Ratings): Collector current I_C 50 mA"
+          },
+          "aufdruck": {
+            "wert": "PC817",
+            "quelle": "aufdruck"
+          }
+        },
+        "ersatz": {
+          "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003",
+          "elemente": [
+            {
+              "id": "OK",
+              "modell": "optokoppler",
+              "pins": {
+                "A": "@1",
+                "K": "@2",
+                "C": "@4",
+                "E": "@3"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 8.36689e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Anpassung docs/rechenwerk/ic-kennlinien-anpassen.mjs an 8 Punkte aus Fig. 7, T_a = 25 °C: 1 mA/1,073 V; 2 mA/1,089 V; 3 mA/1,102 V; 5 mA/1,135 V; 10 mA/1,195 V; 20 mA/1,273 V; 30 mA/1,318 V; 50 mA/1,395 V)"
+                },
+                "N": {
+                  "wert": 1.75828,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Anpassung docs/rechenwerk/ic-kennlinien-anpassen.mjs an 8 Punkte aus Fig. 7, T_a = 25 °C: 1 mA/1,073 V; 2 mA/1,089 V; 3 mA/1,102 V; 5 mA/1,135 V; 10 mA/1,195 V; 20 mA/1,273 V; 30 mA/1,318 V; 50 mA/1,395 V)"
+                },
+                "RS": {
+                  "wert": 3.39409,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Anpassung docs/rechenwerk/ic-kennlinien-anpassen.mjs an 8 Punkte aus Fig. 7, T_a = 25 °C: 1 mA/1,073 V; 2 mA/1,089 V; 3 mA/1,102 V; 5 mA/1,135 V; 10 mA/1,195 V; 20 mA/1,273 V; 30 mA/1,318 V; 50 mA/1,395 V)"
+                },
+                "CJO": {
+                  "wert": 3e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Terminal capacitance C_t typ. 30 pF bei V = 0, f = 1 kHz, S. 4)"
+                },
+                "CTR": {
+                  "wert": 1.1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Fig. 8 S. 7 bei I_F = 5 mA, V_CE = 5 V: I_C ≈ 5,5 mA => CTR = 110 %; Gesamtbereich unselektierter PC817X laut S. 4: 50–600 %)",
+                  "hinweis": "exemplarabhängige Streuung 50–600 % (Ränge A–D)"
+                },
+                "U_CE_sat": {
+                  "wert": 0.1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Sharp Corporation, Datenblatt PC817X Series (Sheet No.: D2-A03101EN), Electro-optical Characteristics S. 4 sowie Fig. 7 und Fig. 8 S. 7, https://components101.com/sites/default/files/component_datasheet/PC817%20Datasheet.pdf, Stand 30.09.2003 (Collector-emitter saturation voltage V_CE(sat) typ. 0,1 V, max. 0,2 V bei I_F = 20 mA, I_C = 1 mA, S. 4)"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

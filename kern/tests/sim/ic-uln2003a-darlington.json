@@ -1,0 +1,1147 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 5,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VIN",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 3.85,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "B2",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 81,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 1000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "uln2003a-dip16",
+        "modell": "verbinder",
+        "pins": {
+          "1": "VIN.+",
+          "2": "B1.-",
+          "3": "VIN.+",
+          "8": "B1.-",
+          "9": "B2.+",
+          "15": "RL2.2",
+          "16": "RL1.2"
+        },
+        "werte": {
+          "I_C_max": {
+            "wert": 0.5,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments ULN2003A (SLRS027Q), S. 1 und S. 4: Collector Current 500 mA je Kanal"
+          },
+          "U_CE_max": {
+            "wert": 50,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments ULN2003A (SLRS027Q), S. 1 und S. 4: Output Sustaining Voltage 50 V"
+          },
+          "R_B_intern": {
+            "wert": 2700,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments ULN2003A (SLRS027Q), S. 1 und S. 8, Abb. 7-1: 2,7-kΩ-Basisvorwiderstand je Kanal für 5-V-TTL und CMOS"
+          },
+          "aufdruck": {
+            "wert": "ULN2003AN",
+            "quelle": "aufdruck",
+            "fundstelle": "Texas Instruments ULN2003A (SLRS027Q), Packaging Information: Bestellkennung ULN2003AN für PDIP-16 (N)"
+          }
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025",
+          "elemente": [
+            {
+              "id": "Rb1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@1",
+                "2": "#b1_1"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_1",
+                "2": "#b2_1"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_1",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_1",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_1",
+                "C": "@16",
+                "E": "#b2_1"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_1",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_1",
+                "C": "@16",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D1",
+              "modell": "diode",
+              "pins": {
+                "A": "@16",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@2",
+                "2": "#b1_2"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_2",
+                "2": "#b2_2"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_2",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_2",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_2",
+                "C": "@15",
+                "E": "#b2_2"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_2",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_2",
+                "C": "@15",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D2",
+              "modell": "diode",
+              "pins": {
+                "A": "@15",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@3",
+                "2": "#b1_3"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_3",
+                "2": "#b2_3"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_3",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_3",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_3",
+                "C": "@14",
+                "E": "#b2_3"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_3",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_3",
+                "C": "@14",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D3",
+              "modell": "diode",
+              "pins": {
+                "A": "@14",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@4",
+                "2": "#b1_4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_4",
+                "2": "#b2_4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_4",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_4",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_4",
+                "C": "@13",
+                "E": "#b2_4"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_4",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_4",
+                "C": "@13",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D4",
+              "modell": "diode",
+              "pins": {
+                "A": "@13",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@5",
+                "2": "#b1_5"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_5",
+                "2": "#b2_5"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_5",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_5",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_5",
+                "C": "@12",
+                "E": "#b2_5"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_5",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_5",
+                "C": "@12",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D5",
+              "modell": "diode",
+              "pins": {
+                "A": "@12",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@6",
+                "2": "#b1_6"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_6",
+                "2": "#b2_6"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_6",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_6",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_6",
+                "C": "@11",
+                "E": "#b2_6"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_6",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_6",
+                "C": "@11",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D6",
+              "modell": "diode",
+              "pins": {
+                "A": "@11",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@7",
+                "2": "#b1_7"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_7",
+                "2": "#b2_7"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_7",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_7",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_7",
+                "C": "@10",
+                "E": "#b2_7"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Eingangskapazität C_I = 15 pF typ. bei V_I = 0, f = 1 MHz)"
+                }
+              }
+            },
+            {
+              "id": "Q2_7",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_7",
+                "C": "@10",
+                "E": "@8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 0.95,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Anpassung an I_I = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,0 / 1,2 V bei 100 / 200 / 350 mA, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D7",
+              "modell": "diode",
+              "pins": {
+                "A": "@10",
+                "K": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt ULN2002A/ULN2003A/ULN2004A (SLRS027T), Abschnitt 5.6 S. 5–6, Fig. 5-1/5-3/5-6 S. 10 und Fig. 7-2 S. 14, https://www.ti.com/lit/ds/symlink/uln2003a.pdf, Stand März 2025 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

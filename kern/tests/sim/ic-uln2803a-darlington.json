@@ -1,0 +1,1279 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "VIN",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B2.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 3.85,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "B2",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 81,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL8",
+        "modell": "widerstand",
+        "pins": {
+          "1": "B2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 1000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "uln2803a-dip18",
+        "modell": "verbinder",
+        "pins": {
+          "1": "VIN.+",
+          "8": "B2.-",
+          "9": "B2.-",
+          "10": "B2.+",
+          "11": "RL8.2",
+          "18": "RL1.2"
+        },
+        "werte": {
+          "I_C_max": {
+            "wert": 0.5,
+            "quelle": "datenblatt",
+            "fundstelle": "STMicroelectronics ULN2803A (DocID1536 Rev 4), S. 1 und S. 5, Tab. 2: Output current 500 mA je Kanal"
+          },
+          "U_CE_max": {
+            "wert": 50,
+            "quelle": "datenblatt",
+            "fundstelle": "STMicroelectronics ULN2803A (DocID1536 Rev 4), S. 1 und S. 5, Tab. 2: Output voltage 50 V"
+          },
+          "R_B_intern": {
+            "wert": 2700,
+            "quelle": "datenblatt",
+            "fundstelle": "STMicroelectronics ULN2803A (DocID1536 Rev 4), S. 1 und S. 4, Abb. 3: 2,7-kΩ-Basisvorwiderstand je Kanal für 5-V-TTL und CMOS"
+          },
+          "aufdruck": {
+            "wert": "ULN2803A",
+            "quelle": "aufdruck",
+            "fundstelle": "STMicroelectronics ULN2803A (DocID1536 Rev 4), S. 13, Tab. 8: Bestellkennung ULN2803A im Gehäuse DIP-18"
+          }
+        },
+        "ersatz": {
+          "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018",
+          "elemente": [
+            {
+              "id": "Rb1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@1",
+                "2": "#b1_1"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_1",
+                "2": "#b2_1"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_1",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_1",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_1",
+                "C": "@18",
+                "E": "#b2_1"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_1",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_1",
+                "C": "@18",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D1",
+              "modell": "diode",
+              "pins": {
+                "A": "@18",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@2",
+                "2": "#b1_2"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_2",
+                "2": "#b2_2"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_2",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_2",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_2",
+                "C": "@17",
+                "E": "#b2_2"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_2",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_2",
+                "C": "@17",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D2",
+              "modell": "diode",
+              "pins": {
+                "A": "@17",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@3",
+                "2": "#b1_3"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_3",
+                "2": "#b2_3"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_3",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_3",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_3",
+                "C": "@16",
+                "E": "#b2_3"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_3",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_3",
+                "C": "@16",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D3",
+              "modell": "diode",
+              "pins": {
+                "A": "@16",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@4",
+                "2": "#b1_4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_4",
+                "2": "#b2_4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_4",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_4",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_4",
+                "C": "@15",
+                "E": "#b2_4"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_4",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_4",
+                "C": "@15",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D4",
+              "modell": "diode",
+              "pins": {
+                "A": "@15",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@5",
+                "2": "#b1_5"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_5",
+                "2": "#b2_5"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_5",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_5",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_5",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_5",
+                "C": "@14",
+                "E": "#b2_5"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_5",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_5",
+                "C": "@14",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D5",
+              "modell": "diode",
+              "pins": {
+                "A": "@14",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@6",
+                "2": "#b1_6"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_6",
+                "2": "#b2_6"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_6",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_6",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_6",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_6",
+                "C": "@13",
+                "E": "#b2_6"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_6",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_6",
+                "C": "@13",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D6",
+              "modell": "diode",
+              "pins": {
+                "A": "@13",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@7",
+                "2": "#b1_7"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_7",
+                "2": "#b2_7"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_7",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_7",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_7",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_7",
+                "C": "@12",
+                "E": "#b2_7"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_7",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_7",
+                "C": "@12",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D7",
+              "modell": "diode",
+              "pins": {
+                "A": "@12",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            },
+            {
+              "id": "Rb8",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@8",
+                "2": "#b1_8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 2700,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Serien-Basiswiderstand 2,7 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe1_8",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b1_8",
+                "2": "#b2_8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 7200,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q1 7,2 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Rbe2_8",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#b2_8",
+                "2": "@9"
+              },
+              "werte": {
+                "R": {
+                  "wert": 3000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Basis-Emitter-Widerstand Q2 3,0 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "Q1_8",
+              "modell": "npn",
+              "pins": {
+                "B": "#b1_8",
+                "C": "@11",
+                "E": "#b2_8"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-15,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "CJE": {
+                  "wert": 1.5e-11,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Eingangskapazität C_I = 15 pF typ.)"
+                }
+              }
+            },
+            {
+              "id": "Q2_8",
+              "modell": "npn",
+              "pins": {
+                "B": "#b2_8",
+                "C": "@11",
+                "E": "@9"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 2e-14,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BF": {
+                  "wert": 100,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "BR": {
+                  "wert": 2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RC": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "RE": {
+                  "wert": 1.25,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                },
+                "IKF": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Anpassung an I_I(ON) = 0,93 mA bei 3,85 V, V_CE(sat) = 0,9 / 1,1 / 1,3 V bei 100 / 200 / 350 mA, h_FE >= 1000, C_I = 15 pF)"
+                }
+              }
+            },
+            {
+              "id": "D8",
+              "modell": "diode",
+              "pins": {
+                "A": "@11",
+                "K": "@10"
+              },
+              "werte": {
+                "IS": {
+                  "wert": 1e-12,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "N": {
+                  "wert": 1.2,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                },
+                "RS": {
+                  "wert": 2.5,
+                  "quelle": "datenblatt",
+                  "fundstelle": "STMicroelectronics, Datenblatt ULN2801A–ULN2804A (DocID1536 Rev 4), Fig. 1 S. 3, Tabelle 4 S. 6 und Fig. 11–12 S. 9, https://www.st.com/resource/en/datasheet/uln2803a.pdf, Stand Juni 2018 (Klemmdiode nach COM: V_F = 1,7 V typ. bei I_F = 350 mA, docs/rechenwerk/ic-kennlinien-anpassen.mjs)"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

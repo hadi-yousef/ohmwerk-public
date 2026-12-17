@@ -1,0 +1,254 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 05 · LM358 – Spannungsfolger",
+ "beschreibung": "U7 aus test4. Die Mitte eines Spannungsteilers puffern.",
+ "erstellt": "2026-12-16T09:07:46.611Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "lm358",
+   "modell": "ic",
+   "werte": {
+    "I_ruhe": {
+     "wert": 0.0006,
+     "quelle": "datenblatt",
+     "fundstelle": "TI LM358, S. 7: 300 µA je Verstärker typisch bei 5 V, zwei Verstärker"
+    },
+    "aufdruck": {
+     "wert": "LM358",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f17",
+    "2": "S1:f18",
+    "3": "S1:f19",
+    "4": "S1:f20",
+    "5": "S1:e20",
+    "6": "S1:e19",
+    "7": "S1:e18",
+    "8": "S1:e17"
+   },
+   "versorgung": {
+    "plus": "8",
+    "minus": "4"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Oberer Widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c4",
+    "2": "S1:c8"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Unterer Widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a8",
+    "2": "S1:a12"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b15",
+    "2": "S1:b17"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b4",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L2",
+   "von": "S1:b12",
+   "nach": "S1:-a10",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L3",
+   "von": "S1:b8",
+   "nach": "S1:h19",
+   "farbe": "blau",
+   "laenge_mm": 55
+  },
+  {
+   "id": "L4",
+   "von": "S1:h17",
+   "nach": "S1:h18",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L5",
+   "von": "S1:j17",
+   "nach": "S1:j27",
+   "farbe": "gruen",
+   "laenge_mm": 33.9
+  },
+  {
+   "id": "L6",
+   "von": "S1:d8",
+   "nach": "S1:c20",
+   "farbe": "blau",
+   "laenge_mm": 43.8
+  },
+  {
+   "id": "L7",
+   "von": "S1:b18",
+   "nach": "S1:b19",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L8",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 46.6
+  },
+  {
+   "id": "L9",
+   "von": "S1:a15",
+   "nach": "S1:-a12",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L10",
+   "von": "S1:a17",
+   "nach": "S1:+a14",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L11",
+   "von": "S1:h20",
+   "nach": "S1:-j17",
+   "farbe": "schwarz",
+   "laenge_mm": 22.8
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:08:14.546Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Der LM358 puffert die halbe Batteriespannung.",
+  "naechstes": "Den blauen Eingang an Pin 3 mit dem grünen Ausgang an Pin 1 vergleichen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "R1 und R2 sind gleich groß. Der Mittelpunkt liegt bei halber Spannung.",
+   "L3": "Blau verbindet den Mittelpunkt mit dem nichtinvertierenden Eingang.",
+   "L4": "Violett führt Pin 1 direkt auf Pin 2 zurück. Diese Gegenkopplung ergibt Verstärkung eins.",
+   "L5": "Grün führt zum Ausgang i27. Der zweite Verstärker ist ebenfalls als Folger beschaltet."
+  },
+  "notiz": "Die Werkbank berechnet am Eingang 9 V × 10 kΩ / (10 kΩ + 10 kΩ) = 4,5 V. Der Ausgang folgt ideal mit 4,5 V und entlastet den Spannungsteiler. Die Ausgangsspannung wird hier nicht simuliert. TI LM358 https://www.ti.com/lit/ds/symlink/lm358.pdf\nIC laut Inventar ohne Bestand. Der Kern bildet nur den Ruhestrom des IC ab. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

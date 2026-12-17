@@ -1,0 +1,41 @@
+{
+  "beschreibung": "Bipolartransistor NPN (Gummel-Poon, Stufe spice) im aktiven Arbeitspunkt mit Early-Effekt",
+  "formel": "(VCC - U_BE)/R_B = (IS/BF)*(exp(U_BE/U_T) - 1); I_C = IS*(exp(U_BE/U_T) - 1)*(1 - (U_BE - (VCC - R_C*I_C))/VAF)",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 12, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "RB",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 100000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "RC",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 1000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "Q1",
+        "modell": "npn",
+        "pins": { "B": "RB.2", "C": "RC.2", "E": "B1.-" },
+        "werte": {
+          "IS": { "wert": 1e-14, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "BF": { "wert": 100, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "VAF": { "wert": 100, "quelle": "annahme", "hinweis": "Prüfwert" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

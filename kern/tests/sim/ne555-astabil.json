@@ -1,0 +1,84 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "titel": "NE555 astabil (Innenschaltbild: 3 × 5 kΩ Teiler + SR-Kippstufe mit Komparatoren, DISCH und Ausgangsstufe)",
+    "bauteile": [
+      {
+        "id": "VCC",
+        "modell": "spannungsquelle",
+        "werte": { "U": { "wert": 9.0, "quelle": "aufdruck", "fundstelle": "Aufbau ic-04: 9-V-Block" } }
+      },
+      {
+        "id": "RA",
+        "modell": "widerstand",
+        "pins": { "1": "VCC.+", "2": "FF.DISCH" },
+        "werte": { "R": { "wert": 10000.0, "quelle": "katalog", "fundstelle": "Aufbau ic-04: RA = 10 kΩ" } }
+      },
+      {
+        "id": "RB",
+        "modell": "widerstand",
+        "pins": { "1": "FF.DISCH", "2": "C1.+" },
+        "werte": { "R": { "wert": 10000.0, "quelle": "katalog", "fundstelle": "Aufbau ic-04: RB = 10 kΩ" } }
+      },
+      {
+        "id": "C1",
+        "modell": "elko",
+        "pins": { "-": "VCC.-" },
+        "werte": { "C": { "wert": 1e-4, "quelle": "aufdruck", "fundstelle": "Aufbau ic-04: 100 µF" } }
+      },
+      {
+        "id": "RT1",
+        "modell": "widerstand",
+        "pins": { "1": "VCC.+", "2": "FF.R-" },
+        "werte": { "R": { "wert": 5000.0, "quelle": "datenblatt", "fundstelle": "TI LM555 (SNAS548D), S. 1, Schematic Diagram: R3 = 5 kΩ" } }
+      },
+      {
+        "id": "RT2",
+        "modell": "widerstand",
+        "pins": { "1": "FF.R-", "2": "FF.S+" },
+        "werte": { "R": { "wert": 5000.0, "quelle": "datenblatt", "fundstelle": "TI LM555 (SNAS548D), S. 1, Schematic Diagram: R4 = 5 kΩ" } }
+      },
+      {
+        "id": "RT3",
+        "modell": "widerstand",
+        "pins": { "1": "FF.S+", "2": "VCC.-" },
+        "werte": { "R": { "wert": 5000.0, "quelle": "datenblatt", "fundstelle": "TI LM555 (SNAS548D), S. 1, Schematic Diagram: R5 = 5 kΩ" } }
+      },
+      {
+        "id": "FF",
+        "modell": "kippstufe",
+        "pins": {
+          "S-": "C1.+",
+          "R+": "C1.+",
+          "RST": "VCC.+",
+          "VDD": "VCC.+",
+          "VSS": "VCC.-"
+        },
+        "werte": {
+          "U_DD_ref": { "wert": 5.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5–6" },
+          "U_OH": { "wert": 3.3, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: V_OH typ. 3,3 V bei 5 V, -100 mA" },
+          "I_OH": { "wert": -0.1, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6" },
+          "R_OH": { "wert": 8.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: (13,3 V − 12,5 V) / 100 mA = 8 Ω" },
+          "U_OL": { "wert": 0.15, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: V_OL typ. 0,15 V bei 5 V, 8 mA" },
+          "I_OL": { "wert": 0.008, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6" },
+          "U_RST": { "wert": 0.7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: V_IT(RESET) typ. 0,7 V" },
+          "U_DISCH_on": { "wert": 0.15, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: DISCH on-state 0,15 V bei 8 mA, 5 V" },
+          "I_DISCH_on": { "wert": 0.008, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5" },
+          "I_DISCH_off": { "wert": 2e-8, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: DISCH off-state typ. 20 nA bei 15 V" },
+          "U_DISCH_off_ref": { "wert": 15.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5" },
+          "I_THRES": { "wert": 3e-8, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: I_THRES typ. 30 nA" },
+          "I_TRIG": { "wert": -5e-7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: I_TRIG typ. -0,5 µA" },
+          "I_RST_low": { "wert": -4e-4, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: I_RESET typ. -0,4 mA bei 0 V" },
+          "I_RST_high": { "wert": 1e-4, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: I_RESET typ. 0,1 mA bei V_CC" },
+          "I_ruhe": { "wert": 0.003, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: I_CC typ. 3 mA (Output low, 5 V)" },
+          "I_ruhe_high": { "wert": 0.002, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: I_CC typ. 2 mA (Output high, 5 V)" },
+          "t_r": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: t_r typ. 100 ns (20%–80%)" },
+          "t_f": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: t_f typ. 100 ns (80%–20%)" },
+          "flanke_bezug": { "wert": "20_80", "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: 20% to 80%" },
+          "anfangszustand": { "wert": "low", "quelle": "annahme" }
+        }
+      }
+    ]
+  },
+  "analyse": { "art": "tran", "t_stop": 7.5, "t_schritt": 0.002 }
+}

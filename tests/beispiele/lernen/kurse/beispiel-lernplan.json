@@ -1,0 +1,11 @@
+{
+ "id": "beispiel-lernplan",
+ "titel": "Beispiel: Lernplan Programmieren",
+ "ort": "",
+ "quelle": "Erfundenes Beispiel der Vorlage",
+ "faecher": [
+  { "id": "grundlagen", "titel": "Grundlagen", "lernpfad": "beispiel-lernplan-grundlagen" },
+  { "id": "mikrocontroller", "titel": "Mikrocontroller", "lernpfad": "beispiel-lernplan-mikrocontroller" }
+ ],
+ "termine": []
+}

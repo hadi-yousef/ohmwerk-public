@@ -1,0 +1,38 @@
+{
+  "beschreibung": "L1 Prüffall: TTL-3-Eingangs-NAND (SN7410, TI SDLS035A S. 2–3) mit Eingangsströmen I_IL/I_IH, Totem-Pole-Ausgang und asymmetrischer Laufzeit.",
+  "formel": "U_IL = 0,8 V, U_IH = 2,0 V; U_OH_leer = U_DD_ref − (U_DD_ref − U_OH − R_OH·|I_OH|) = 3,452 V, R_OH = 130 Ω, R_OL = U_OL/I_OL = 12,5 Ω; Pull-down R_pd < 500 Ω: U_ein = R_pd·|I_IL|; Pull-up R_pu: U_ein = VCC − R_pu·I_IH; t_pLH = 11 ns, t_pHL = 7 ns.",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      { "id": "VCC", "modell": "spannungsquelle", "pins": {}, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      { "id": "VA", "modell": "spannungsquelle", "pins": { "-": "VCC.-" }, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      { "id": "VB", "modell": "spannungsquelle", "pins": { "-": "VCC.-" }, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      { "id": "VC", "modell": "spannungsquelle", "pins": { "-": "VCC.-" }, "werte": { "U": { "wert": 5.0, "quelle": "annahme" } } },
+      {
+        "id": "G1",
+        "modell": "logik",
+        "pins": { "A1": "VA.+", "A2": "VB.+", "A3": "VC.+", "VDD": "VCC.+", "VSS": "VCC.-" },
+        "werte": {
+          "funktion": { "wert": "nand", "quelle": "datenblatt" },
+          "U_DD_ref": { "wert": 5.0, "quelle": "datenblatt" },
+          "U_IL": { "wert": 0.8, "quelle": "datenblatt" },
+          "U_IH": { "wert": 2.0, "quelle": "datenblatt" },
+          "U_OH": { "wert": 3.4, "quelle": "datenblatt" },
+          "I_OH": { "wert": -0.0004, "quelle": "datenblatt" },
+          "R_OH": { "wert": 130.0, "quelle": "datenblatt" },
+          "U_OL": { "wert": 0.2, "quelle": "datenblatt" },
+          "I_OL": { "wert": 0.016, "quelle": "datenblatt" },
+          "I_IL": { "wert": -0.0016, "quelle": "datenblatt" },
+          "I_IH": { "wert": 40e-6, "quelle": "datenblatt" },
+          "I_ruhe": { "wert": 0.001, "quelle": "datenblatt" },
+          "t_pLH": { "wert": 11e-9, "quelle": "datenblatt" },
+          "t_pHL": { "wert": 7e-9, "quelle": "datenblatt" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

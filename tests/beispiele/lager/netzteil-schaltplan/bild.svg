@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#fbfbfd"/>
+<g fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 130 H110 M60 230 H110"/><circle cx="128" cy="160" r="20"/><circle cx="128" cy="200" r="20"/><path d="M160 130 V230 M166 130 V230"/>
+<circle cx="198" cy="160" r="20"/><circle cx="198" cy="200" r="20"/><path d="M216 130 H262 M216 230 H262"/>
+<rect x="262" y="120" width="70" height="120" rx="4"/><path d="M282 160 l15 20 l15 -20 Z M282 200 h30"/>
+<path d="M332 140 H400 M332 220 H400 M400 140 V166 M386 166 H414 M386 176 H414 M400 176 V220"/>
+<rect x="430" y="150" width="70" height="56" rx="4"/><path d="M400 140 H430 M500 178 H560 M465 206 V220 H400"/>
+<circle cx="572" cy="178" r="8"/><circle cx="572" cy="220" r="8"/><path d="M400 220 H564"/></g>
+<g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="#1d1d1f"><text x="465" y="184" text-anchor="middle" font-size="15" font-weight="600">7824</text><text x="590" y="184" font-size="15">24 V</text><text x="410" y="174" font-size="13">C1</text></g>
+<g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="#6e6e73" font-size="12"><rect x="430" y="286" width="170" height="44" fill="none" stroke="#c7c7cc"/><text x="440" y="304">Netzteil 24 V</text><text x="440" y="321">Blatt 1 von 2 · Beispiel</text></g></svg>

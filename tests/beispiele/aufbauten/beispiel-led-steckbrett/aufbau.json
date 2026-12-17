@@ -1,0 +1,29 @@
+{
+ "id": "beispiel-led-steckbrett",
+ "titel": "Beispiel: LED am Steckbrett",
+ "art": "Steckplan",
+ "datum": "2026-11-10",
+ "kurz": "Rote LED mit Vorwiderstand an 9 V, erfundenes Beispiel",
+ "karte": "Steckplan",
+ "bilder": [
+  { "name": "Steckplan", "datei": "1-steckplan.svg" },
+  { "name": "Vorwiderstand 470 Ω", "datei": "2-widerstand.svg" },
+  { "name": "Schaltplan", "datei": "3-schaltplan.svg", "gruppe": "schaltunterlagen" }
+ ],
+ "dokumente": [],
+ "tabelle": { "titel": "Verbindungen", "zeilen": [
+  { "farbe": "Rot", "hex": "#e0443a", "verbindung": "Plus-Schiene → Widerstand", "loecher": "+ oben → a8" },
+  { "farbe": "Orange", "hex": "#f29d38", "verbindung": "Widerstand → LED Anode (langes Bein)", "loecher": "c12 → e14" },
+  { "farbe": "Blau", "hex": "#2f6fdb", "verbindung": "LED Kathode → Brücke", "loecher": "e15 → f15" },
+  { "farbe": "Schwarz", "hex": "#1d1f24", "verbindung": "Brücke → Minus-Schiene", "loecher": "g15 → − unten" }
+ ] },
+ "teile": "1 Steckbrett (halb), 1 LED rot 5 mm, 1 Widerstand 470 Ω (gelb, violett, braun), 4 Steckkabel, 1 Batterie 9 V mit Clip",
+ "hinweise": [
+  "Langes Bein der LED ist die Anode (Plus).",
+  "Vorwiderstand: (9 V − 2 V) / 15 mA ≈ 470 Ω.",
+  "Erfundenes Beispiel der Vorlage: zeigt, wie ein Aufbau hier aussieht."
+ ],
+ "belegung": "// Beispiel: keine Software nötig\n// LED an 9 V über 470 Ω, Strom etwa 15 mA",
+ "quelle": "einem erfundenen Beispiel der Vorlage",
+ "eingetragen": "2026-11-10T09:00:00.000Z"
+}

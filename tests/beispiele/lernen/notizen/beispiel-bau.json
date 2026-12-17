@@ -1,0 +1,14 @@
+{
+ "2026-11-08|s0-plan-und-teile": {
+  "text": "## Plan\n\nEine **Lichtschranke**: Leuchtdiode sendet, Fototransistor empfängt, ein Transistor schaltet den Summer.\n\n- [x] Schaltplan gezeichnet\n- [x] Teile aus der Kiste gelegt\n\n> Beispielnotiz der Vorlage, erfunden.",
+  "geaendert": "2026-11-08T18:45:00.000Z"
+ },
+ "2026-11-09|s1-schaltung-aufbauen": {
+  "text": "## Aufbau auf dem Steckbrett\n\nErst die Sendediode mit Vorwiderstand, dann den Empfänger. Der Summer hängt am Transistor.\n\n![Steckbrett mit Lichtschranke](anhaenge/beispiel-bau/steckbrett.svg)\n\n- [x] Strahl unterbrochen: Summer an\n- [x] Strahl frei: Summer aus",
+  "geaendert": "2026-11-09T19:35:00.000Z"
+ },
+ "2026-11-11|s2-gehaeuse-drucken": {
+  "text": "Der Boden ist fertig gedruckt, der Deckel läuft noch. Öffnungen für Leuchtdiode und Fototransistor nach dem Druck mit dem Messschieber nachmessen.",
+  "geaendert": "2026-11-11T19:25:00.000Z"
+ }
+}

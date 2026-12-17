@@ -1,0 +1,9 @@
+{
+ "name": "Taster-Platine",
+ "art": "Bauteil",
+ "unter": "Beispiel · Bauteil als glTF",
+ "beschreibung": "Erfundenes Beispiel der Vorlage: kleine Platine mit Taster, roter LED und zweipoliger Klemme. Die Anker im Modell tragen die Beschriftungen auf der Bühne.",
+ "masse": [["Platine", "34 × 22 × 1,6 mm"], ["Taster", "6 × 6 mm"], ["LED", "3 mm, rot"]],
+ "verwendet": ["Beispiel: LED am Steckbrett (Aufbauten)"],
+ "marken": [{ "anker": "taster", "text": "Taster" }, { "anker": "led", "text": "LED rot", "seite": "oben" }, { "anker": "klemme", "text": "Klemme 2-polig" }, { "anker": "platine", "text": "Platine" }]
+}

@@ -1,0 +1,406 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 09 · NE5532 – Das Vorzeichen umkehren",
+ "beschreibung": "U11 aus test4. Eine Hälfte puffert die Signalspannung, die zweite invertiert sie. Der gemeinsame Batterieanschluss ist die Bezugsspannung.",
+ "erstellt": "2026-12-16T09:10:47.681Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "ne5532-dip8",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f15",
+    "2": "S1:f16",
+    "3": "S1:f17",
+    "4": "S1:f18",
+    "5": "S1:e18",
+    "6": "S1:e17",
+    "7": "S1:e16",
+    "8": "S1:e15"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a2",
+    "2": "S1:a6"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c6",
+    "2": "S1:c10"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a10",
+    "2": "S1:a14"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j11",
+    "2": "S1:j15"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a16",
+    "2": "S1:a20"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b13",
+    "2": "S1:b15"
+   }
+  },
+  {
+   "id": "C2",
+   "typ": "elko-100u-35v",
+   "modell": "elko",
+   "name": "Minusversorgung puffern",
+   "werte": {
+    "C": {
+     "wert": 0.0001,
+     "quelle": "aufdruck"
+    },
+    "U_max": {
+     "wert": 35,
+     "quelle": "aufdruck"
+    },
+    "aufdruck": {
+     "wert": "100µF 35V",
+     "quelle": "aufdruck"
+    },
+    "durchmesser_mm": {
+     "wert": 6.3,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    },
+    "hoehe_mm": {
+     "wert": 11,
+     "quelle": "katalog",
+     "hinweis": "Modellmaß, am Teil nachmessen"
+    }
+   },
+   "pins": {
+    "+": "S1:g23",
+    "-": "S1:g24"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Plusversorgung",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  },
+  {
+   "id": "B2",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Minusversorgung",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:-a2",
+    "-": "S1:-j1"
+   },
+   "lage": {
+    "x": -101,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b2",
+   "nach": "S1:+a2",
+   "farbe": "rot",
+   "laenge_mm": 25.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:b14",
+   "nach": "S1:-a11",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L3",
+   "von": "S1:b10",
+   "nach": "S1:h17",
+   "farbe": "blau",
+   "laenge_mm": 44.8
+  },
+  {
+   "id": "L4",
+   "von": "S1:h15",
+   "nach": "S1:h16",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L5",
+   "von": "S1:i15",
+   "nach": "S1:i6",
+   "farbe": "gruen",
+   "laenge_mm": 35
+  },
+  {
+   "id": "L6",
+   "von": "S1:i11",
+   "nach": "S1:c17",
+   "farbe": "gelb",
+   "laenge_mm": 45.7
+  },
+  {
+   "id": "L7",
+   "von": "S1:b20",
+   "nach": "S1:b17",
+   "farbe": "violett",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L8",
+   "von": "S1:c16",
+   "nach": "S1:c28",
+   "farbe": "orange",
+   "laenge_mm": 43.3
+  },
+  {
+   "id": "L9",
+   "von": "S1:c18",
+   "nach": "S1:-a15",
+   "farbe": "schwarz",
+   "laenge_mm": 23.2
+  },
+  {
+   "id": "L10",
+   "von": "S1:c13",
+   "nach": "S1:-a10",
+   "farbe": "schwarz",
+   "laenge_mm": 24.9
+  },
+  {
+   "id": "L11",
+   "von": "S1:j23",
+   "nach": "S1:-a19",
+   "farbe": "schwarz",
+   "laenge_mm": 49.5
+  },
+  {
+   "id": "L12",
+   "von": "S1:j24",
+   "nach": "S1:-j20",
+   "farbe": "braun",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L13",
+   "von": "S1:h18",
+   "nach": "S1:-j14",
+   "farbe": "braun",
+   "laenge_mm": 21.8
+  },
+  {
+   "id": "L14",
+   "von": "S1:a15",
+   "nach": "S1:+a12",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:11:03.435Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Erst puffern, dann das Vorzeichen wechseln.",
+  "naechstes": "Den Mittelpunkt der Batterien als 0 V verwenden. Grün und Orange vergleichen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "B1− und B2+ bilden den gemeinsamen Nullpunkt. Die schwarze Schiene oben ist 0 V, die untere Minusschiene −9 V. C2 hat seinen Pluspol am Nullpunkt.",
+   "L3": "Blau führt +3 V zu Pin 3.",
+   "L4": "Die erste Hälfte ist ein Spannungsfolger.",
+   "L5": "Grün führt das positive Signal an i6. Über R4 geht es auch zur zweiten Hälfte.",
+   "L7": "R5 führt vom Ausgang zurück zu Pin 6.",
+   "L8": "Orange führt das invertierte Signal nach c28.",
+   "L9": "Pin 5 liegt auf 0 V."
+  },
+  "notiz": "Die Werkbank berechnet +9 V, 0 V, −9 V und am Teiler +9 V / 3 = +3 V. Der erste Ausgang folgt ideal mit +3 V. R4 und R5 haben jeweils 10 kΩ. Der zweite Ausgang ergibt ideal −R5/R4 × 3 V = −3 V. TI NE5532, S. 2–3 https://www.ti.com/lit/ds/symlink/ne5532.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "beschreibung": "MOSFET Level 1 (Shichman-Hodges) in Sättigung mit Kanallängenmodulation",
+  "formel": "I_D = 0.5*KP*(U_GS - VTO)^2*(1 + LAMBDA*(U_DD - R_D*I_D))",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "VDD",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 10, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "VGS",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 3, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "RD",
+        "modell": "widerstand",
+        "pins": { "1": "VDD.+" },
+        "werte": { "R": { "wert": 500, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "M1",
+        "modell": "nmos",
+        "pins": { "G": "VGS.+", "D": "RD.2", "S": "VDD.-" },
+        "werte": {
+          "VTO": { "wert": 1, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "KP": { "wert": 0.002, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "LAMBDA": { "wert": 0.02, "quelle": "annahme", "hinweis": "Prüfwert" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

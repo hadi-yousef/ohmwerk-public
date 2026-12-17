@@ -1,0 +1,34 @@
+{
+ "titel": "Startseite: neuer Entwurf",
+ "art": "Entwurf",
+ "gruppe": "ruhend",
+ "format": "16:10",
+ "zahl": 5,
+ "einheit": "Seiten",
+ "beschreibung": "Ruht, bis die Texte da sind.",
+ "schritte": [
+  {
+   "name": "Skizze",
+   "ok": true
+  },
+  {
+   "name": "Entwurf",
+   "ok": true
+  },
+  {
+   "name": "Texte",
+   "ok": false
+  },
+  {
+   "name": "Bau",
+   "ok": false
+  },
+  {
+   "name": "Prüfung",
+   "ok": false
+  }
+ ],
+ "geaendert": "2026-11-03T10:00:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

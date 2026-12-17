@@ -1,0 +1,6 @@
+{ "id": "beispiel-lernplan-grundlagen", "titel": "Grundlagen", "kurs": "beispiel-lernplan", "fach": "grundlagen", "schritte": [
+ { "nr": "G-01", "titel": "Variablen und Zahlen", "status": "fertig" },
+ { "nr": "G-02", "titel": "Bedingungen und Schleifen", "status": "fertig" },
+ { "nr": "G-03", "titel": "Funktionen", "status": "skript" },
+ { "nr": "G-04", "titel": "Listen und Tabellen", "status": "idee" }
+] }

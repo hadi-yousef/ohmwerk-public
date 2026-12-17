@@ -1,0 +1,32 @@
+{
+  "ohmwerk": 1,
+  "id": "zwei-leds",
+  "titel": "Beispiel: Zwei LEDs am 9-V-Block",
+  "beschreibung": "Erfundenes Beispiel: rote LED über Taster, grüne LED immer an, Elko an der Versorgung.",
+  "erstellt": "2026-12-12T22:00:00.000Z",
+  "traeger": [
+    { "id": "S1", "art": "steckbrett-830", "name": "Steckbrett", "lage": { "x": 0, "z": 0, "drehung": 0 } }
+  ],
+  "bauteile": [
+    { "id": "B1", "typ": "batterie-9v", "modell": "spannungsquelle", "name": "9-V-Block", "lage": { "x": -118, "z": 6, "drehung": 90 },
+      "werte": { "U": { "wert": 9, "quelle": "aufdruck" } }, "pins": { "+": "S1:+a1", "-": "S1:-j1" } },
+    { "id": "R1", "typ": "widerstand-0207", "modell": "widerstand", "werte": { "R": { "wert": 330, "quelle": "aufdruck" } }, "pins": { "1": "S1:b10", "2": "S1:b14" } },
+    { "id": "D1", "typ": "led-5mm-rot", "modell": "led", "pins": { "A": "S1:c14", "K": "S1:c15" } },
+    { "id": "T1", "typ": "taster-6x6", "modell": "taster", "zustand": "gedrueckt", "pins": { "1": "S1:f15", "2": "S1:e15", "3": "S1:f17", "4": "S1:e17" } },
+    { "id": "R2", "typ": "widerstand-0207", "modell": "widerstand", "werte": { "R": { "wert": 1000, "quelle": "aufdruck" } }, "pins": { "1": "S1:b30", "2": "S1:b34" } },
+    { "id": "D2", "typ": "led-5mm-gruen", "modell": "led", "pins": { "A": "S1:c34", "K": "S1:c35" } },
+    { "id": "C1", "typ": "elko-100u-35v", "modell": "elko", "pins": { "+": "S1:+a45", "-": "S1:-a45" } }
+  ],
+  "leitungen": [
+    { "id": "L1", "von": "S1:+a8", "nach": "S1:a10", "farbe": "rot" },
+    { "id": "L2", "von": "S1:j17", "nach": "S1:-j19", "farbe": "schwarz" },
+    { "id": "L3", "von": "S1:+a28", "nach": "S1:a30", "farbe": "rot" },
+    { "id": "L4", "von": "S1:a35", "nach": "S1:-a37", "farbe": "schwarz" },
+    { "id": "L5", "von": "S1:-a50", "nach": "S1:-j50", "farbe": "blau" }
+  ],
+  "messungen": [
+    { "id": "M1", "groesse": "U", "an": { "bauteil": "R1" }, "wert": 7.04, "einheit": "V", "geraet": "Multimeter", "datum": "2026-12-12", "genauigkeit": { "prozent": 0.5, "digits": 2, "aufloesung": 0.01 } },
+    { "id": "M2", "groesse": "I", "an": { "bauteil": "D1" }, "wert": 0.0211, "einheit": "A", "geraet": "Multimeter", "datum": "2026-12-12" }
+  ],
+  "masse": []
+}

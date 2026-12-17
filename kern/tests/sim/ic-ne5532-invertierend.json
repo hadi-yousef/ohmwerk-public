@@ -1,0 +1,216 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "VP",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VM",
+        "modell": "spannungsquelle",
+        "pins": {
+          "+": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 9,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "V1",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 2,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "V2",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "VP.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 5,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": {
+          "1": "V1.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R2",
+        "modell": "widerstand",
+        "pins": {
+          "1": "R1.2"
+        },
+        "werte": {
+          "R": {
+            "wert": 20000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R3",
+        "modell": "widerstand",
+        "pins": {
+          "1": "V2.+"
+        },
+        "werte": {
+          "R": {
+            "wert": 10000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "R4",
+        "modell": "widerstand",
+        "pins": {
+          "1": "R3.2"
+        },
+        "werte": {
+          "R": {
+            "wert": 20000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "ne5532-dip8",
+        "modell": "ic",
+        "pins": {
+          "1": "R2.2",
+          "2": "R1.2",
+          "3": "VP.-",
+          "4": "VM.-",
+          "5": "VP.-",
+          "6": "R3.2",
+          "7": "R4.2",
+          "8": "VP.+"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.008,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments NE5532, SA5532 Dual Low-Noise Operational Amplifiers (SLOS075), Electrical Characteristics: Supply current I_CC (beide Verstärker, V_CC± = ±15 V, keine Last) typisch 8 mA, höchstens 16 mA"
+          },
+          "aufdruck": {
+            "wert": "NE5532",
+            "quelle": "aufdruck"
+          },
+          "A_OL": {
+            "wert": 100000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075K), Abschnitte 5.5 und 5.6, S. 4, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Dezember 2025 (A_VD typ. 100 V/mV bei V_CC± = ±15 V, R_L >= 2 kΩ, V_O = ±10 V, 25 °C)"
+          },
+          "GBW": {
+            "wert": 12000000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075K), Abschnitte 5.5 und 5.6, S. 4, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Dezember 2025 (B_1 Unity-gain bandwidth typ. 12 MHz bei V_CC± = ±15 V, 25 °C)"
+          },
+          "R_ein": {
+            "wert": 300000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075K), Abschnitte 5.5 und 5.6, S. 4, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Dezember 2025 (r_i Input resistance typ. 300 kΩ, min. 30 kΩ bei V_CC± = ±15 V, 25 °C)"
+          },
+          "SR": {
+            "wert": 5000000,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075K), Abschnitte 5.5 und 5.6, S. 4, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Dezember 2025 (SR Slew rate at unity gain typ. 5 V/µs = 5 000 000 V/s bei V_CC± = ±15 V, 25 °C)"
+          },
+          "U_aus_min": {
+            "wert": 2,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075J), Abschnitt 7.5 Electrical Characteristics, S. 5, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Januar 2015 (V_OPP typ. 26 V, min. 24 V bei V_CC± = ±15 V, R_L >= 600 Ω; in SLOS075K Rev. Dezember 2025 S. 12 entfernt) sowie onsemi NE5532/D, Electrical Characteristics, S. 4 (V_OUT typ. ±13 V, min. ±12 V bei V_S = ±15 V, R_L >= 600 Ω => Abstand 2,0 V je Schiene)",
+            "hinweis": "bei R_L >= 600 Ω typisch 2,0 V, maximal 3,0 V Abstand zur negativen Schiene"
+          },
+          "U_aus_max": {
+            "wert": 2,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075J), Abschnitt 7.5 Electrical Characteristics, S. 5, Modell NE5532, https://www.ti.com/lit/ds/symlink/ne5532.pdf, Stand Januar 2015 (V_OPP typ. 26 V, min. 24 V bei V_CC± = ±15 V, R_L >= 600 Ω; in SLOS075K Rev. Dezember 2025 S. 12 entfernt) sowie onsemi NE5532/D, Electrical Characteristics, S. 4 (V_OUT typ. ±13 V, min. ±12 V bei V_S = ±15 V, R_L >= 600 Ω => Abstand 2,0 V je Schiene)",
+            "hinweis": "bei R_L >= 600 Ω typisch 2,0 V, maximal 3,0 V Abstand zur positiven Schiene"
+          }
+        },
+        "versorgung": {
+          "plus": "8",
+          "minus": "4"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt NE5532x / SA5532x (SLOS075K Rev. Dezember 2025, Abschnitte 4, 5.5 und 5.6, S. 3–4; Ausgangshub SLOS075J Abschnitt 7.5, S. 5, Stand Januar 2015), https://www.ti.com/lit/ds/symlink/ne5532.pdf",
+          "elemente": [
+            {
+              "id": "A",
+              "modell": "opv",
+              "pins": {
+                "+": "@3",
+                "-": "@2",
+                "aus": "@1",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            },
+            {
+              "id": "B",
+              "modell": "opv",
+              "pins": {
+                "+": "@5",
+                "-": "@6",
+                "aus": "@7",
+                "V+": "@8",
+                "V-": "@4"
+              },
+              "werte": "ic",
+              "teilen": [
+                "I_ruhe"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

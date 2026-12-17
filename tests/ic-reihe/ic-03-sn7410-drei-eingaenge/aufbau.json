@@ -1,0 +1,483 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 03 · SN7410 – Drei Eingänge",
+ "beschreibung": "U5 aus test4. Alle Eingänge liegen über 10 kΩ an der geplanten 5-V-Versorgung. Jeder Taster schaltet seinen Eingang auf Masse.",
+ "erstellt": "2026-12-16T09:04:47.670Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-830",
+   "art": "steckbrett-830",
+   "name": "Steckbrett 830 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "sn7410",
+   "modell": "ic",
+   "werte": {
+    "I_ruhe": {
+     "wert": 0.003,
+     "quelle": "datenblatt",
+     "fundstelle": "TI SN7410 (SDLS035A), S. 3: I_CCH typisch 3 mA (Eingänge 0 V, Ausgänge high) bei 5 V, 25 °C",
+     "hinweis": "I_CCL typisch 9 mA, wenn alle Ausgänge low sind"
+    },
+    "aufdruck": {
+     "wert": "SN7410NE",
+     "quelle": "aufdruck",
+     "hinweis": "aus dem Inventareintrag, kein Foto"
+    }
+   },
+   "pins": {
+    "1": "S1:f24",
+    "2": "S1:f25",
+    "3": "S1:f26",
+    "4": "S1:f27",
+    "5": "S1:f28",
+    "6": "S1:f29",
+    "7": "S1:f30",
+    "8": "S1:e30",
+    "9": "S1:e29",
+    "10": "S1:e28",
+    "11": "S1:e27",
+    "12": "S1:e26",
+    "13": "S1:e25",
+    "14": "S1:e24"
+   },
+   "versorgung": {
+    "plus": "14",
+    "minus": "7"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "A auf LOW",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "T2",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "B auf LOW",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g10",
+    "2": "S1:d10",
+    "3": "S1:g12",
+    "4": "S1:d12"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "T3",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "C auf LOW",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g17",
+    "2": "S1:d17",
+    "3": "S1:g19",
+    "4": "S1:d19"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Auf HIGH ziehen",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Auf HIGH ziehen",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j12",
+    "2": "S1:j16"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Auf HIGH ziehen",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j19",
+    "2": "S1:j23"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b22",
+    "2": "S1:b24"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:a34",
+    "-": "S1:a36"
+   },
+   "lage": {
+    "x": -105.8,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  },
+  {
+   "id": "U2",
+   "typ": "abwaertswandler-hw411-lm2596",
+   "modell": "verbinder",
+   "name": "HW-411 · Soll 5 V, vor Anschluss messen",
+   "werte": {
+    "U_ein_max": {
+     "wert": 40,
+     "quelle": "datenblatt",
+     "fundstelle": "TI LM2596 (SNVS124G, März 2023), S. 1: „Input voltage range up to 40 V“",
+     "hinweis": "Grenze des Reglers. Der Eingangs-Elko trägt laut Produktbild 50 V"
+    },
+    "I_aus_max": {
+     "wert": 3,
+     "quelle": "datenblatt",
+     "fundstelle": "TI LM2596 (SNVS124G), S. 1: „3-A output load current“",
+     "hinweis": "Grenze des Reglers, nicht des Moduls; Kühlung des Moduls nicht belegt"
+    },
+    "U_aus_min": {
+     "wert": 1.2,
+     "quelle": "datenblatt",
+     "fundstelle": "TI LM2596 (SNVS124G), S. 1: einstellbare Fassung 1,2 V bis 37 V"
+    },
+    "U_aus_max": {
+     "wert": 37,
+     "quelle": "datenblatt",
+     "fundstelle": "TI LM2596 (SNVS124G), S. 1: einstellbare Fassung 1,2 V bis 37 V",
+     "hinweis": "Der Ausgangs-Elko trägt laut Produktbild 35 V"
+    },
+    "aufdruck": {
+     "wert": "LM2596S-ADJ",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "IN+": "S1:b34",
+    "IN-": "S1:b36",
+    "OUT+": "S1:+a1",
+    "OUT-": "S1:-a1"
+   },
+   "lage": {
+    "x": -18.2,
+    "y": 0,
+    "z": -47.8,
+    "drehung": 180
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:+a2",
+   "nach": "S1:+j2",
+   "farbe": "rot",
+   "laenge_mm": 64.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:-a3",
+   "nach": "S1:-j3",
+   "farbe": "schwarz",
+   "laenge_mm": 63.2
+  },
+  {
+   "id": "L3",
+   "von": "S1:b3",
+   "nach": "S1:-a4",
+   "farbe": "schwarz",
+   "laenge_mm": 23.1
+  },
+  {
+   "id": "L4",
+   "von": "S1:b10",
+   "nach": "S1:-a9",
+   "farbe": "schwarz",
+   "laenge_mm": 20.5
+  },
+  {
+   "id": "L5",
+   "von": "S1:b17",
+   "nach": "S1:-a14",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L6",
+   "von": "S1:i9",
+   "nach": "S1:+j7",
+   "farbe": "rot",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L7",
+   "von": "S1:i16",
+   "nach": "S1:+j12",
+   "farbe": "rot",
+   "laenge_mm": 21
+  },
+  {
+   "id": "L8",
+   "von": "S1:i23",
+   "nach": "S1:+j17",
+   "farbe": "rot",
+   "laenge_mm": 23.2
+  },
+  {
+   "id": "L9",
+   "von": "S1:i5",
+   "nach": "S1:h24",
+   "farbe": "blau",
+   "laenge_mm": 65.9
+  },
+  {
+   "id": "L10",
+   "von": "S1:i12",
+   "nach": "S1:h25",
+   "farbe": "gelb",
+   "laenge_mm": 49.5
+  },
+  {
+   "id": "L11",
+   "von": "S1:b19",
+   "nach": "S1:b25",
+   "farbe": "orange",
+   "laenge_mm": 28
+  },
+  {
+   "id": "L12",
+   "von": "S1:b26",
+   "nach": "S1:b33",
+   "farbe": "gruen",
+   "laenge_mm": 30.6
+  },
+  {
+   "id": "L13",
+   "von": "S1:h26",
+   "nach": "S1:-j21",
+   "farbe": "schwarz",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L14",
+   "von": "S1:h27",
+   "nach": "S1:-j22",
+   "farbe": "schwarz",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L15",
+   "von": "S1:h28",
+   "nach": "S1:-j23",
+   "farbe": "schwarz",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L16",
+   "von": "S1:b27",
+   "nach": "S1:-a22",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L17",
+   "von": "S1:b28",
+   "nach": "S1:-a23",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L18",
+   "von": "S1:b29",
+   "nach": "S1:-a24",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L19",
+   "von": "S1:a22",
+   "nach": "S1:-a18",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L20",
+   "von": "S1:h30",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L21",
+   "von": "S1:a24",
+   "nach": "S1:+a20",
+   "farbe": "rot",
+   "laenge_mm": 18.3
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:05:05.139Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Dreifach-Eingang am ersten NAND. Die drei Taster ziehen A, B und C einzeln auf LOW.",
+  "naechstes": "Erst alle Taster loslassen, dann einen beliebigen drücken."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "Der SN7410 braucht 4,75 bis 5,25 V. Vor dem Stecken die Ausgangsspannung des HW-411 separat auf 5 V einstellen und messen. Niemals den 9-V-Block direkt anschließen.",
+   "L9": "A an Pin 1, blau.",
+   "L10": "B an Pin 2, gelb.",
+   "L11": "C an Pin 13, orange.",
+   "L12": "Grün führt von Ausgang 1Y an Pin 12 zum Prüfpunkt a33."
+  },
+  "notiz": "Bei 5 V und drei offenen Tastern halten die Widerstände die Eingänge auf HIGH. Pin 12 ist LOW. Ein beliebiger Druck macht mindestens einen Eingang LOW und damit Pin 12 HIGH. Ausgänge 6 und 8 bleiben frei. Die Werkbank berechnet den Wandlerausgang nicht. 5 V sind der Sollwert, kein Messwert. Quelle TI SN7410, S. 1 und 3 https://www.ti.com/lit/ds/symlink/sn74ls10.pdf\nDer Kern bildet nur den Ruhestrom des IC ab. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

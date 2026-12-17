@@ -1,0 +1,28 @@
+{
+  "_hinweis": "Vorlage für ~/.config/ohmwerk/einstellungen.json (oder die Datei in OHMWERK_EINSTELLUNGEN). Alles ist freiwillig: Fehlt ein Feld, gilt die Vorgabe. Pfade mit ~ beginnen im Benutzerordner.",
+  "aufbauten": "",
+  "kern": {
+    "programm": "",
+    "cargo": ""
+  },
+  "inventar": {
+    "_hinweis": "art: \"eigen\" (Vorgabe, eigenes Inventar in der Bibliothek › Mein Inventar) oder \"aus\" (optional externer Client über client)",
+    "art": "eigen",
+    "client": "",
+    "python": "python3"
+  },
+  "modellsammlung": {
+    "_hinweis": "Ordner der Modellsammlung (mit 3d/blender/bauteile), nur gelesen von node werkzeuge/modellsammlung.mjs; die Umgebungsvariable MODELLSAMMLUNG geht vor",
+    "ordner": ""
+  },
+  "bibliothek": {
+    "ordner": "",
+    "regal": "bauteile"
+  },
+  "extern": {
+    "art": "aus",
+    "client": "",
+    "python": "python3",
+    "projekt": ""
+  }
+}

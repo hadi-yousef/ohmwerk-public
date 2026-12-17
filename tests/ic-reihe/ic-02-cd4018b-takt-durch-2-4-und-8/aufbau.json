@@ -1,0 +1,599 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 02 · CD4018B – Takt durch 2, 4 und 8",
+ "beschreibung": "U2 bis U4 aus test4. T1 gibt den Takt vor. T2 setzt alle Stufen zurück.",
+ "erstellt": "2026-12-16T09:04:09.960Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-830",
+   "art": "steckbrett-830",
+   "name": "Steckbrett 830 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "cd4018b",
+   "modell": "ic",
+   "name": "Stufe 1 · ÷2",
+   "werte": {
+    "I_ruhe": {
+     "wert": 4e-8,
+     "quelle": "datenblatt",
+     "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_DD typisch 0,04 µA bei 5 V, 25 °C",
+     "hinweis": "höchstens 5 µA; beim Zählen mehr"
+    },
+    "aufdruck": {
+     "wert": "CD4018BE",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f19",
+    "2": "S1:f20",
+    "3": "S1:f21",
+    "4": "S1:f22",
+    "5": "S1:f23",
+    "6": "S1:f24",
+    "7": "S1:f25",
+    "8": "S1:f26",
+    "9": "S1:e26",
+    "10": "S1:e25",
+    "11": "S1:e24",
+    "12": "S1:e23",
+    "13": "S1:e22",
+    "14": "S1:e21",
+    "15": "S1:e20",
+    "16": "S1:e19"
+   },
+   "versorgung": {
+    "plus": "16",
+    "minus": "8"
+   }
+  },
+  {
+   "id": "U2",
+   "typ": "cd4018b",
+   "modell": "ic",
+   "name": "Stufe 2 · ÷4",
+   "werte": {
+    "I_ruhe": {
+     "wert": 4e-8,
+     "quelle": "datenblatt",
+     "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_DD typisch 0,04 µA bei 5 V, 25 °C",
+     "hinweis": "höchstens 5 µA; beim Zählen mehr"
+    },
+    "aufdruck": {
+     "wert": "CD4018BE",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f33",
+    "2": "S1:f34",
+    "3": "S1:f35",
+    "4": "S1:f36",
+    "5": "S1:f37",
+    "6": "S1:f38",
+    "7": "S1:f39",
+    "8": "S1:f40",
+    "9": "S1:e40",
+    "10": "S1:e39",
+    "11": "S1:e38",
+    "12": "S1:e37",
+    "13": "S1:e36",
+    "14": "S1:e35",
+    "15": "S1:e34",
+    "16": "S1:e33"
+   },
+   "versorgung": {
+    "plus": "16",
+    "minus": "8"
+   }
+  },
+  {
+   "id": "U3",
+   "typ": "cd4018b",
+   "modell": "ic",
+   "name": "Stufe 3 · ÷8",
+   "werte": {
+    "I_ruhe": {
+     "wert": 4e-8,
+     "quelle": "datenblatt",
+     "fundstelle": "TI CD4018B (SCHS028C), S. 3 (3-59): I_DD typisch 0,04 µA bei 5 V, 25 °C",
+     "hinweis": "höchstens 5 µA; beim Zählen mehr"
+    },
+    "aufdruck": {
+     "wert": "CD4018BE",
+     "quelle": "aufdruck"
+    }
+   },
+   "pins": {
+    "1": "S1:f47",
+    "2": "S1:f48",
+    "3": "S1:f49",
+    "4": "S1:f50",
+    "5": "S1:f51",
+    "6": "S1:f52",
+    "7": "S1:f53",
+    "8": "S1:f54",
+    "9": "S1:e54",
+    "10": "S1:e53",
+    "11": "S1:e52",
+    "12": "S1:e51",
+    "13": "S1:e50",
+    "14": "S1:e49",
+    "15": "S1:e48",
+    "16": "S1:e47"
+   },
+   "versorgung": {
+    "plus": "16",
+    "minus": "8"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Takt",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "T2",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Reset",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g11",
+    "2": "S1:d11",
+    "3": "S1:g13",
+    "4": "S1:d13"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Takt auf 0",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j5",
+    "2": "S1:j9"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Reset auf 0",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j13",
+    "2": "S1:j17"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b17",
+    "2": "S1:b19"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -105.8,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:-a2",
+   "nach": "S1:-j2",
+   "farbe": "schwarz",
+   "laenge_mm": 59.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:b3",
+   "nach": "S1:+a3",
+   "farbe": "rot",
+   "laenge_mm": 22.4
+  },
+  {
+   "id": "L3",
+   "von": "S1:b11",
+   "nach": "S1:+a9",
+   "farbe": "rot",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L4",
+   "von": "S1:i9",
+   "nach": "S1:-j7",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L5",
+   "von": "S1:i17",
+   "nach": "S1:-j14",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L6",
+   "von": "S1:b5",
+   "nach": "S1:b21",
+   "farbe": "blau",
+   "laenge_mm": 53.4
+  },
+  {
+   "id": "L7",
+   "von": "S1:b13",
+   "nach": "S1:b20",
+   "farbe": "orange",
+   "laenge_mm": 33.3
+  },
+  {
+   "id": "L8",
+   "von": "S1:a20",
+   "nach": "S1:a34",
+   "farbe": "orange",
+   "laenge_mm": 48.4
+  },
+  {
+   "id": "L9",
+   "von": "S1:b34",
+   "nach": "S1:b48",
+   "farbe": "orange",
+   "laenge_mm": 48.4
+  },
+  {
+   "id": "L10",
+   "von": "S1:a17",
+   "nach": "S1:-a14",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L11",
+   "von": "S1:a19",
+   "nach": "S1:+a16",
+   "farbe": "rot",
+   "laenge_mm": 20.5
+  },
+  {
+   "id": "L12",
+   "von": "S1:h26",
+   "nach": "S1:-j22",
+   "farbe": "schwarz",
+   "laenge_mm": 23.1
+  },
+  {
+   "id": "L13",
+   "von": "S1:h19",
+   "nach": "S1:h23",
+   "farbe": "violett",
+   "laenge_mm": 18.7
+  },
+  {
+   "id": "L14",
+   "von": "S1:i23",
+   "nach": "S1:b35",
+   "farbe": "gruen",
+   "laenge_mm": 61.3
+  },
+  {
+   "id": "L15",
+   "von": "S1:j20",
+   "nach": "S1:-j16",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L16",
+   "von": "S1:j21",
+   "nach": "S1:-j17",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L17",
+   "von": "S1:j25",
+   "nach": "S1:-j21",
+   "farbe": "schwarz",
+   "laenge_mm": 18
+  },
+  {
+   "id": "L18",
+   "von": "S1:b23",
+   "nach": "S1:-a19",
+   "farbe": "schwarz",
+   "laenge_mm": 21
+  },
+  {
+   "id": "L19",
+   "von": "S1:b25",
+   "nach": "S1:-a21",
+   "farbe": "schwarz",
+   "laenge_mm": 23.2
+  },
+  {
+   "id": "L20",
+   "von": "S1:b26",
+   "nach": "S1:-a22",
+   "farbe": "schwarz",
+   "laenge_mm": 23.2
+  },
+  {
+   "id": "L21",
+   "von": "S1:a33",
+   "nach": "S1:+a27",
+   "farbe": "rot",
+   "laenge_mm": 21
+  },
+  {
+   "id": "L22",
+   "von": "S1:h40",
+   "nach": "S1:-j33",
+   "farbe": "schwarz",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L23",
+   "von": "S1:h33",
+   "nach": "S1:h37",
+   "farbe": "violett",
+   "laenge_mm": 18.7
+  },
+  {
+   "id": "L24",
+   "von": "S1:i37",
+   "nach": "S1:b49",
+   "farbe": "gruen",
+   "laenge_mm": 58.4
+  },
+  {
+   "id": "L25",
+   "von": "S1:j34",
+   "nach": "S1:-j27",
+   "farbe": "schwarz",
+   "laenge_mm": 13.6
+  },
+  {
+   "id": "L26",
+   "von": "S1:j35",
+   "nach": "S1:-j28",
+   "farbe": "schwarz",
+   "laenge_mm": 13.6
+  },
+  {
+   "id": "L27",
+   "von": "S1:j39",
+   "nach": "S1:-j32",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L28",
+   "von": "S1:b37",
+   "nach": "S1:-a30",
+   "farbe": "schwarz",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L29",
+   "von": "S1:b39",
+   "nach": "S1:-a32",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L30",
+   "von": "S1:b40",
+   "nach": "S1:-a33",
+   "farbe": "schwarz",
+   "laenge_mm": 18.3
+  },
+  {
+   "id": "L31",
+   "von": "S1:a47",
+   "nach": "S1:+a38",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L32",
+   "von": "S1:h54",
+   "nach": "S1:-j44",
+   "farbe": "schwarz",
+   "laenge_mm": 18.7
+  },
+  {
+   "id": "L33",
+   "von": "S1:h47",
+   "nach": "S1:h51",
+   "farbe": "violett",
+   "laenge_mm": 18.7
+  },
+  {
+   "id": "L34",
+   "von": "S1:i51",
+   "nach": "S1:i59",
+   "farbe": "gruen",
+   "laenge_mm": 31.5
+  },
+  {
+   "id": "L35",
+   "von": "S1:j48",
+   "nach": "S1:-j38",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L36",
+   "von": "S1:j49",
+   "nach": "S1:-j39",
+   "farbe": "schwarz",
+   "laenge_mm": 15.7
+  },
+  {
+   "id": "L37",
+   "von": "S1:j53",
+   "nach": "S1:-j43",
+   "farbe": "schwarz",
+   "laenge_mm": 13.6
+  },
+  {
+   "id": "L38",
+   "von": "S1:b51",
+   "nach": "S1:-a41",
+   "farbe": "schwarz",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L39",
+   "von": "S1:b53",
+   "nach": "S1:-a43",
+   "farbe": "schwarz",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L40",
+   "von": "S1:b54",
+   "nach": "S1:-a44",
+   "farbe": "schwarz",
+   "laenge_mm": 16.1
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:04:32.808Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Drei CD4018B teilen den Takt nacheinander durch zwei.",
+  "naechstes": "T2 kurz drücken, loslassen und T1 einzeln betätigen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "U1, U2 und U3 hier entsprechen U2, U3 und U4 auf test4. Die Ausgänge sind invertiert.",
+   "L6": "Blau gibt den Takt an Pin 14 der ersten Stufe.",
+   "L7": "Orange setzt alle Zähler über Pin 15 zurück.",
+   "L13": "Violett führt Pin 5 auf DATA an Pin 1 zurück. Das halbiert den Takt.",
+   "L14": "Grün führt den Ausgang als Takt zur nächsten Stufe.",
+   "L34": "Den letzten Ausgang an j59 gegen Minus prüfen."
+  },
+  "notiz": "Nach Reset liegen die drei Ausgänge an Pin 5 laut Datenblatt auf HIGH. Bei sauberen steigenden Flanken folgt für Stufe 1/2/3 nach 1, 2, 4 und 8 Impulsen LHH, HLH, HHL und HHH. Taster können prellen. Für exaktes Zählen einen entprellten Takt verwenden. Am echten Brett je IC einen Abblockkondensator vorsehen. Der Bestand enthält nur einen bestätigten 100-nF-Kerko. Quelle https://www.ti.com/product/CD4018B\nDer Kern bildet nur den Ruhestrom des IC ab. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

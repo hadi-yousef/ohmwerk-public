@@ -1,0 +1,11 @@
+{
+ "titel": "Beispiel: Zwei LEDs am 9-V-Block",
+ "art": "Aufbau",
+ "gruppe": "arbeit",
+ "beschreibung": "Erfundenes Beispiel: rote LED über Taster, grüne LED immer an, Elko an der Versorgung.",
+ "zahl": 7,
+ "einheit": "Bauteile",
+ "datei": "aufbau.json",
+ "schritte": [ { "name": "Aufgebaut", "ok": true, "wert": "7 Bauteile, 5 Leitungen" }, { "name": "Gerechnet", "ok": true, "wert": "0 Fehler" }, { "name": "Gemessen", "ok": true, "wert": "2 Messungen" }, { "name": "Exportiert", "ok": false, "wert": "" } ],
+ "geaendert": "2026-12-12T22:00:00.000Z"
+}

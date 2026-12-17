@@ -1,0 +1,54 @@
+/* Werkzeuge live im Fenster (Vorlage 0.6.0), Entwurf A „Leiste“ (docs/messungen/wunsch-1071/ im Baukasten). Eigene Vorsilbe ak-, auch für
+   Zusätze (ak-ok, ak-lauf …): assets.css setzt im Bereich Assets jede Klasse .lauf absolut (Vorlage 0.6.1),
+   Farben und Maße aus design-apple.css (--f1, --f2, --f3, --ink, --akz, --l, --schatten), hell und dunkel. Zeichnet public/aktionen-live.js. */
+.ak-leiste, .ak-karten { --ak-wolke: 0 12px 36px rgba(0,0,0,.16), 0 0 0 .5px var(--l2); font: 13px/1.35 var(--font); color: var(--ink); }
+@media (prefers-color-scheme: dark) { .ak-leiste, .ak-karten { --ak-wolke: 0 14px 40px rgba(0,0,0,.55), 0 0 0 .5px var(--l2); } }
+.ak-leiste *, .ak-karten * { box-sizing: border-box; }
+.ak-leiste .i, .ak-karten .i { width: 14px; height: 14px; }
+.ak-leiste { margin: 6px 8px 0; background: var(--f1); border-radius: 10px; box-shadow: var(--schatten); flex: none; overflow: hidden; }
+.ak-z { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 14px; min-height: 34px; }
+.ak-liste .ak-z + .ak-z { border-top: 1px solid var(--l); }
+.ak-liste { background: var(--f2); }
+.ak-liste.ak-alle-offen { max-height: 40vh; overflow-y: auto; }
+.ak-liste .ak-z { color: var(--ink2); }
+.ak-unten { cursor: pointer; padding-right: 130px; }   /* rechts Platz für die schwebende Taste „Agent“ */
+.ak-unten .ak-z { grid-template-columns: 22px minmax(0, 1fr) auto auto; }   /* letzte Aktion und Knopf zum Aufklappen in einer Zeile */
+.ak-liste + .ak-unten { border-top: 1px solid var(--l); }
+.ak-mono { width: 22px; height: 22px; border-radius: 50%; background: var(--f3); color: var(--ink2); font-weight: 600; font-size: 11px; display: inline-grid; place-items: center; }
+.ak-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink2); }
+.ak-t b { color: var(--ink); font-weight: 500; }
+.ak-r { display: flex; gap: 14px; align-items: center; }
+.ak-r time, .ak-knopf time { font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ak-erg { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink3); white-space: nowrap; }
+.ak-erg.ak-ok .i { color: var(--green); }
+.ak-erg.ak-lauf { color: var(--akz); }
+.ak-erg.ak-lauf .i { animation: ak-dreh 1s linear infinite; }
+.ak-erg.ak-wart .i { color: var(--orange); }
+.ak-erg.ak-fehler { color: var(--fehler); }
+@keyframes ak-dreh { to { transform: rotate(360deg); } }
+.ak-auf { all: unset; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; color: var(--ink2); cursor: pointer; }
+.ak-auf:hover { background: var(--hover); }
+.ak-alle { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 7px 14px 8px 46px; color: var(--akz); font-size: 12px; cursor: pointer; border-top: 1px solid var(--l); width: 100%; }
+/* Karten über der Leiste */
+.ak-karten { position: fixed; right: 16px; z-index: 170;   /* über dem offenen Agent-Chat (.agk 160): eine Karte wartet auf den Nutzer */
+  width: 420px; display: flex; flex-direction: column; gap: 6px; }
+.ak-karte { background: var(--f1); border-radius: 14px; padding: 14px; box-shadow: var(--ak-wolke); }
+.ak-kk { display: flex; gap: 10px; align-items: center; }
+.ak-sym { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--akz) 14%, transparent); color: var(--akz); flex: none; }
+.ak-sym.ak-rot { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.ak-sym .i { width: 16px; height: 16px; }
+.ak-wer { font-size: 12px; color: var(--ink3); }
+.ak-was { font-weight: 600; font-size: 14px; }
+.ak-txt { margin: 10px 0 0; color: var(--ink2); font-size: 13px; }
+.ak-knopf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+.ak-knopf time { margin-right: auto; }
+.ak-knopf .kn { height: 30px; padding: 0 14px; cursor: pointer; font-family: inherit; }
+.ak-knopf .kn.ak-leise { background: none; color: var(--ink3); }
+.ak-knopf .kn:disabled { opacity: .5; cursor: default; }
+.ak-weitere { align-self: flex-end; font-size: 12px; color: var(--ink3); padding: 0 6px; }
+/* Das Geänderte kurz markiert (Zeile im Lager, Eintrag in einer Liste) */
+.ak-neu { background: color-mix(in srgb, var(--yellow) 24%, transparent) !important; box-shadow: inset 3px 0 0 var(--orange) !important; transition: background .6s, box-shadow .6s; }
+.ak-fort { color: var(--ink3); }
+.ak-klein { all: unset; font-size: 12px; color: var(--akz); cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.ak-klein:hover { background: var(--hover); }
+.ak-klein:disabled { opacity: .5; cursor: default; }

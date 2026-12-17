@@ -1,0 +1,19 @@
+#!/bin/sh
+# Riegel im Agent-Chat (F-041): liegt vorne im PATH von Codex. git push, curl und open fragen den Nutzer über die
+# Engine (werkzeuge/agent-riegel.mjs), alles andere geht sofort an das echte Programm. Die Dateien git, curl und open sind gleich.
+n=${0##*/}
+hier=${0%/*}
+# git ohne „push“ in den Argumenten: ohne Node, sofort weiter
+if [ "$n" != git ] || case " $* " in *push*) true ;; *) false ;; esac; then
+  "${ENGINE_RIEGEL_NODE:-node}" "$hier/../agent-riegel.mjs" frage "$n" "$@" || exit $?
+fi
+# Das echte Programm: der erste Treffer im PATH außer diesem Ordner
+echt=
+set -f; alt=$IFS; IFS=:
+for d in $PATH; do
+  case $d in "$hier"|"$ENGINE_RIEGEL"|'') continue ;; esac
+  if [ -f "$d/$n" ] && [ -x "$d/$n" ]; then echt=$d/$n; break; fi
+done
+IFS=$alt; set +f
+[ -n "$echt" ] || { echo "Riegel der Engine: $n nicht gefunden" >&2; exit 127; }
+exec "$echt" "$@"

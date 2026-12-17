@@ -1,0 +1,41 @@
+{
+ "titel": "Lüfter: Variante B gegen die Basis",
+ "art": "Messung",
+ "gruppe": "arbeit",
+ "format": "16:9",
+ "zahl": 3,
+ "einheit": "Läufe",
+ "beschreibung": "Misst, ob die neue Lüfterkurve leiser ist, bei gleicher Temperatur. Drei Läufe je Variante.",
+ "datei": "messwerte.csv",
+ "schritte": [
+  {
+   "name": "Plan",
+   "ok": true
+  },
+  {
+   "name": "Aufbau",
+   "ok": true
+  },
+  {
+   "name": "Basis gemessen",
+   "ok": true,
+   "wert": "3 Läufe"
+  },
+  {
+   "name": "Variante B",
+   "ok": false,
+   "wert": "Lauf 2 von 3"
+  },
+  {
+   "name": "Auswertung",
+   "ok": false
+  },
+  {
+   "name": "Bericht",
+   "ok": false
+  }
+ ],
+ "geaendert": "2026-11-09T18:20:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

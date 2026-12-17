@@ -1,0 +1,10 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "R1", "modell": "widerstand", "pins": {}, "werte": {"R": {"wert": null, "quelle": "offen"}}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"R1.zustand": "nicht_gerechnet", "pruefungen": [["fehler", "R1", "R fehlt"]]}
+}

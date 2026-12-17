@@ -1,0 +1,44 @@
+{
+  "beschreibung": "Gedämpfter RLC-Reihenkreis auf Spannungssprung (RECHENWERK.md Abschnitt 8)",
+  "formel": "Analytische Sprungantwort für schwingend (R=40), aperiodisch (R=200) und kriechend (R=500) mit L=10 mH, C=1 uF",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 0, "quelle": "annahme", "hinweis": "Prüfwert" } },
+        "signal": { "art": "puls", "u1": 0, "u2": 5, "td": 0, "tr": 1e-9, "tf": 1e-9, "pw": 1, "per": 2 }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 40, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "L1",
+        "modell": "spule",
+        "pins": { "1": "R1.2" },
+        "werte": { "L": { "wert": 0.01, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "C1",
+        "modell": "kondensator",
+        "pins": { "1": "L1.2", "2": "B1.-" },
+        "werte": { "C": { "wert": 1e-6, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": {
+    "art": "tran",
+    "t_stop": 0.002,
+    "t_schritt": 5e-6,
+    "verfahren": "trapez",
+    "start": "arbeitspunkt"
+  }
+}

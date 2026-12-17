@@ -1,0 +1,9 @@
+# Werkzeuge dieser Engine für Codex (Vorlage 0.6.0, werkzeuge/engine-mcp.mjs). Codex liest diese Datei nur in Projekten, denen es vertraut (auch in ihren
+# Worktrees). env_vars: Codex gibt Servern sonst nur wenige Werte weiter; T3CODE_THREAD_ID zeigt im Fenster, welcher T3-Chat handelt, ENGINE_GESPRAECH
+# hält den Server im Agent-Chat der Engine still (dort heißen dieselben Werkzeuge mcp__app__…). tool_timeout_sec: Eine Karte im Fenster darf warten.
+[mcp_servers.engine]
+command = "node"
+args = ["werkzeuge/engine-mcp.mjs"]
+env_vars = ["T3CODE_THREAD_ID", "ENGINE_GESPRAECH"]
+startup_timeout_sec = 10
+tool_timeout_sec = 900

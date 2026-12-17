@@ -1,0 +1,340 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 10 · PC817 – Mit Licht schalten",
+ "beschreibung": "U12 aus test4. Der Optokoppler überträgt das Signal zwischen zwei getrennten Batteriekreisen.",
+ "erstellt": "2026-12-16T09:11:20.344Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "pc817-dip4",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f18",
+    "2": "S1:f19",
+    "3": "S1:e19",
+    "4": "S1:e18"
+   }
+  },
+  {
+   "id": "T1",
+   "typ": "taster-12x12",
+   "modell": "taster",
+   "name": "Lichtsignal",
+   "werte": {
+    "R_on": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Datenblatt nennt nur höchstens 100 mΩ (Omron B3F, S. 3), keinen typischen Wert: Kontakt ideal gerechnet"
+    },
+    "I_max": {
+     "wert": 0.05,
+     "quelle": "datenblatt",
+     "fundstelle": "Omron B3F (Cat. No. A070-E1-08), S. 3: Rating 1 to 50 mA, 3 to 24 VDC (resistive load)"
+    }
+   },
+   "pins": {
+    "1": "S1:g3",
+    "2": "S1:d3",
+    "3": "S1:g5",
+    "4": "S1:d5"
+   },
+   "zustand": "los"
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:f9",
+    "2": "S1:f13"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h9",
+    "2": "S1:h13"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j9",
+    "2": "S1:j13"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b18",
+    "2": "S1:b22"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:b24",
+    "2": "S1:b26"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "Eingang 9 V",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+j1",
+    "-": "S1:-j1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  },
+  {
+   "id": "B2",
+   "typ": "batterie-2aa",
+   "modell": "spannungsquelle",
+   "name": "Ausgang 3 V",
+   "werte": {
+    "U": {
+     "wert": 3,
+     "quelle": "aufdruck",
+     "hinweis": "2 × 1,5 V Nennspannung"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -103.7,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:j3",
+   "nach": "S1:+j3",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L2",
+   "von": "S1:j5",
+   "nach": "S1:i9",
+   "farbe": "blau",
+   "laenge_mm": 20.8
+  },
+  {
+   "id": "L3",
+   "von": "S1:i13",
+   "nach": "S1:h18",
+   "farbe": "blau",
+   "laenge_mm": 23.4
+  },
+  {
+   "id": "L4",
+   "von": "S1:h19",
+   "nach": "S1:-j16",
+   "farbe": "schwarz",
+   "laenge_mm": 20.1
+  },
+  {
+   "id": "L5",
+   "von": "S1:a19",
+   "nach": "S1:-a16",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L6",
+   "von": "S1:a22",
+   "nach": "S1:+a18",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L7",
+   "von": "S1:a18",
+   "nach": "S1:a12",
+   "farbe": "gruen",
+   "laenge_mm": 23.8
+  },
+  {
+   "id": "L8",
+   "von": "S1:a24",
+   "nach": "S1:+a20",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L9",
+   "von": "S1:a26",
+   "nach": "S1:-a21",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:15:01.785Z",
+ "zuletzt": "Steckliste abgehakt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Die interne LED steuert einen Fototransistor ohne gemeinsame Masse.",
+  "naechstes": "T1 betätigen. Den grünen Ausgang nur gegen Minus von B2 betrachten."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "B1 versorgt die interne LED über drei parallele 10-kΩ-Widerstände. B2 versorgt getrennt die Ausgangsseite. Keine Brücke zwischen den Minuspolen setzen.",
+   "L3": "Blau endet an der Anode, Pin 1. Der Ersatzwiderstand der drei parallelen Widerstände beträgt 10 kΩ / 3.",
+   "L5": "Der Emitter gehört zur Masse der zweiten Batterie.",
+   "L6": "R4 zieht den Kollektor auf die positive Schiene der zweiten Batterie.",
+   "L7": "Grün ist der Kollektor an Pin 4. Prüfpunkt b12."
+  },
+  "notiz": "T1 offen lässt die LED dunkel. R4 zieht den Ausgang auf die Nennspannung von B2. Beim Drücken beleuchtet die LED den Fototransistor, die Ausgangsspannung sinkt. Wie weit, hängt von der Stromübertragung des konkreten Exemplars ab. Der Kern lässt beide internen Bauteile weg. 9 V an Pin 1 sind daher nur ein Leerlaufwert. Sharp PC817X, S. 2 https://media.digikey.com/pdf/Data%20Sheets/Sharp%20PDFs/PC817X%20Series.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1,
+  "gesteckt": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5",
+   "L6",
+   "L7",
+   "L8",
+   "L9"
+  ]
+ }
+}

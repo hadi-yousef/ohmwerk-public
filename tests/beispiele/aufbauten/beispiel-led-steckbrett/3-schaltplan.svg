@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<rect width="1600" height="1000" fill="#fff"/>
+<rect x="40" y="40" width="1520" height="920" fill="none" stroke="#111" stroke-width="3"/>
+<g stroke="#111" stroke-width="5" fill="none" stroke-linecap="square">
+<path d="M400 300 H 700"/><path d="M900 300 H 1100 V 420"/><path d="M1100 580 V 700 H 400 V 560"/><path d="M400 440 V 300"/>
+<rect x="700" y="270" width="200" height="60"/>
+<path d="M360 440 H 440"/><path d="M380 470 H 420" stroke-width="9"/><path d="M360 500 H 440" /><path d="M380 530 H 420" stroke-width="9"/><path d="M400 530 V 560"/>
+<path d="M1060 420 H 1140 L 1100 500 Z"/><path d="M1060 500 H 1140"/><path d="M1100 500 V 580"/>
+<path d="M1150 440 l 40 -40 m -14 0 h 14 v 14"/><path d="M1150 480 l 40 -40 m -14 0 h 14 v 14"/>
+</g>
+<g font-family="Helvetica" font-size="34" fill="#111">
+<text x="250" y="430">G1</text><text x="250" y="475" font-size="28">9 V</text>
+<text x="745" y="245">R1</text><text x="745" y="380" font-size="28">470 Ω</text>
+<text x="1180" y="560">P1</text><text x="1180" y="600" font-size="28">LED rot</text>
+<text x="455" y="285" font-size="26">+</text>
+</g>
+<g font-family="Helvetica" font-size="22" fill="#111">
+<rect x="1040" y="840" width="520" height="120" fill="none" stroke="#111" stroke-width="2"/>
+<text x="1060" y="880">Beispiel: LED am Steckbrett</text><text x="1060" y="915">Stromlaufplan · Blatt 1 von 1</text><text x="1060" y="945" font-size="18">Erfundenes Beispiel der Vorlage</text>
+</g></svg>

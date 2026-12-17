@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de" data-design="apple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bausteine der Engine</title>
+<!--     (abgeschaut aus public/app/ansicht-filme.js, ansicht-assets.js, ansicht-websites.js, ansicht-agenten.js, engine.js, kontextmenue.js).
+     Neue Bereiche nehmen diese Bausteine, statt eigene zu erfinden. Aufruf: http://localhost:3100/app/bausteine.html (hell und dunkel nach Mac-Einstellung). -->
+<link rel="stylesheet" href="engine.css">
+<link rel="stylesheet" href="design-apple.css">
+<link rel="stylesheet" href="assets.css">
+<link rel="stylesheet" href="websites.css">
+<link rel="stylesheet" href="agenten.css">
+<link rel="stylesheet" href="vorlage.css">
+<link rel="stylesheet" href="wahlkarten.css">
+<style>
+  /* Nur für diese Seite (Vorsilbe bk-): Raster der Beispiele. Die Beispiele selbst tragen nur Klassen der Engine. */
+  html, body { height: auto; overflow: auto; }
+  body { background: var(--fenster); padding: 22px 26px 60px; }
+  .bk-kopf h1 { font-size: 21px; font-weight: 600; margin: 0 0 4px; }
+  .bk-kopf p { color: var(--ink2); margin: 0 0 18px; max-width: 900px; line-height: 1.45; }
+  .bk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 10px 22px; padding: 18px 0; border-top: 1px solid var(--l); }
+  .bk > div:first-child b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .bk > div:first-child p { color: var(--ink2); margin: 0 0 6px; line-height: 1.45; }
+  .bk code { font: 12px/1.5 var(--mono); color: var(--ink2); overflow-wrap: anywhere; }
+  .bk > div:last-child { align-self: start; min-width: 0; }
+  .bk-flaeche { background: var(--f1); border-radius: 10px; box-shadow: var(--schatten); overflow: hidden; position: relative; }
+  .bk-reihe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px; }
+  .bk-frei .km, .bk-frei .web-blatt, .bk-frei .toast, .bk-frei .pop { position: relative; inset: auto; left: auto; top: auto; bottom: auto; right: auto; transform: none; margin: 0; }
+  .bk-frei .pop { display: block; }
+</style>
+</head>
+<body>
+<div class="bk-kopf"><h1>Bausteine der Engine</h1><p>Jeder Baustein einmal, mit dem Markup, das die Stylesheets erwarten. Für einen neuen Bereich: Baustein hier suchen, Markup übernehmen, nur die Inhalte tauschen. Fehlt etwas, erst in den Bereichen dieser Engine nachsehen (public/bereiche/), dann fragen. Eigene Bausteine nur mit eigener Vorsilbe und nur, wenn es hier nichts Passendes gibt.</p></div>
+
+<section class="bk"><div><b>Kopfleiste</b><p>46 px. Links Titel und Suche, rechts Umschalter, Feld-Knöpfe, Trennstrich, Knöpfe. Höchstens ein Hauptknopf (blau).</p><code>header.top · .titelz · label.suche · .seg · button.ico · .trenn · .kn.rec · .kn.haupt</code></div>
+<div class="bk-flaeche"><header class="top" style="position:static"><div class="ampel"><i></i><i></i><i></i></div><div class="top-links"><span class="titelz">Lager</span><label class="suche"><i data-sym="search"></i><input placeholder="Durchsuchen"></label></div>
+<div class="top-rechts"><div class="seg"><b class="on">Liste</b><b>Raster</b></div><button class="ico on"><i data-sym="panel-left"></i></button><button class="ico on"><i data-sym="panel-right"></i></button><span class="trenn"></span><button class="kn rec"><i class="punkt"></i>Aufnehmen</button><button class="kn haupt"><i data-sym="plus"></i>Neu</button></div></header></div></section>
+
+<section class="bk"><div><b>Seitenleiste mit Gruppen</b><p>Gruppenkopf grau 600, Zeile 28 px mit Zahl rechts, gewählt blau mit weißer Schrift.</p><code>.rolle · .bh · button.li(.on) · span.n</code></div>
+<div class="bk-flaeche" style="width:230px"><div class="rolle"><div class="bh">Sammlung</div><button class="li">Alle<span class="n">12</span></button><button class="li on">In Arbeit<span class="n">4</span></button><button class="li">Fertig<span class="n">8</span></button><div class="bh">Arten</div><button class="li">Messung<span class="n">6</span></button><button class="li">Bericht<span class="n">2</span></button></div></div></section>
+
+<section class="bk"><div><b>Tabelle mit Vorschaubild und Stand</b><p>Kopfzeile mit Titel und Hinweis, Spaltenköpfe, Zeilen mit Vorschaubild. Stand als Punkte: grün erledigt, grau offen.</p><code>.kopfzeile-l · .tk2 · .liste-film · button.lf(.on) · .th · span.re · .st7 i.j</code></div>
+<div class="bk-flaeche"><div class="kopfzeile-l"><b>In Arbeit</b><span>3 Einträge, zuletzt bearbeitet zuerst</span></div><div class="tk2"><span></span><span>Titel</span><span>Art</span><span>Format</span><span class="re">Zahl</span><span>Stand</span></div>
+<div class="liste-film"><button class="lf on"><span class="th"></span><b>Lüfter: Variante B gegen die Basis</b><span>Messung</span><span>16:9</span><span class="re">3</span><div class="st7"><i class="j"></i><i class="j"></i><i class="j"></i><i></i><i></i><i></i></div></button><button class="lf"><span class="th"></span><b>Netzteil unter Last</b><span>Messung</span><span>16:9</span><span class="re">5</span><div class="st7"><i class="j"></i><i class="j"></i><i></i><i></i><i></i><i></i></div></button><button class="lf"><span class="th"></span><b>Wochenbericht</b><span>Bericht</span><span>A4</span><span class="re">12</span><div class="st7"><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i></i><i></i></div></button></div></div></section>
+
+<section class="bk"><div><b>Raster mit Karten</b><p>Karte mit Bild 16:9, Titel höchstens zwei Zeilen, graue Unterzeile, Fortschrittsbalken. Gewählt: blauer Ring.</p><code>.gitter · button.gk(.on) · .bild · .tx b · .u · .bar i</code></div>
+<div class="bk-flaeche" style="padding:12px"><div class="gitter"><button class="gk on"><span class="bild"></span><span class="tx"><b>Lüfter: Variante B</b><span class="u">Messung · 3</span><div class="bar"><i style="width:50%"></i></div></span></button><button class="gk"><span class="bild"></span><span class="tx"><b>Netzteil unter Last</b><span class="u">Messung · 5</span><div class="bar"><i style="width:33%"></i></div></span></button><button class="gk"><span class="bild"></span><span class="tx"><b>Wochenbericht</b><span class="u">Bericht · 12</span><div class="bar"><i style="width:66%"></i></div></span></button></div></div></section>
+
+<section class="bk"><div><b>Abschnitt mit „Alle anzeigen“</b><p>Kurze Listen: eine Reihe Kacheln, der Link öffnet alles. Kopf mit Symbol, Titel, grauem Zusatz.</p><code>section · .bib-h (Symbol, Titel, span, a) · .bib-raster · button.bib-kl · .bild · b · small · .bib-zahl</code></div>
+<div class="bk-flaeche" style="padding:4px 14px 14px"><div class="bib-m" style="padding:0"><section><div class="bib-h"><i data-sym="box"></i>Neu dazugekommen<span>4 Teile</span><a role="button">Alle anzeigen</a></div><div class="bib-raster"><button class="bib-kl on"><span class="bild"><i data-sym="box"></i></span><b>Lüfter 120 mm</b><small>Bauteil · 2 Fassungen</small></button><button class="bib-kl"><span class="bild"><i data-sym="box"></i></span><b>Netzteil 12 V</b><small>Bauteil</small></button><button class="bib-kl"><span class="bild"><i data-sym="box"></i></span><b>Fühler</b><small>Bauteil</small></button></div></section></div>
+<div class="bk-reihe" style="padding:10px 0 0"><div class="rolle" style="width:220px;padding:0"><button class="li">Neu im Store<span class="bib-zahl">3</span></button><button class="li">Wartet<span class="bib-zahl o">1</span></button></div> Chips: <span class="chipk">2 laufen</span><span class="ca g">fertig</span><span class="ca o">wartet</span><span class="ca r">Fehler</span><span class="ca b">neu</span></div></div></section>
+
+<section class="bk"><div><b>Banner</b><p>Hinweis mit Bild und Knöpfen, Fläche blau getönt. Für „Neu“-Meldungen.</p><code>.bib-neu · .bib-neusym · .tx b · span · .kn · .kn.haupt</code></div>
+<div class="bk-flaeche" style="padding:12px"><div class="bib-neu"><span class="bib-neusym"><i data-sym="box"></i></span><span class="tx"><b>Neu im Store: Lüfter 120 mm</b><span>von Werkstatt · 2 Fassungen · Prüfung grün</span></span><button class="kn">Ansehen</button><button class="kn haupt"><i data-sym="cloud-download"></i>Herunterladen</button></div></div></section>
+
+<section class="bk"><div><b>Inspektor rechts</b><p>Vorschau, Titel 15 px, graue Zeile, Kasten für Text, Knöpfe (ein blauer), „Stand“ als Liste mit Haken, unten leise Knöpfe.</p><code>.det · .vorschau-gross · .in h3 · .mt · .kasten · .akt · .dh span · .stufen · .stufe(.ok) i.m · span.w · .dr .kn.leer.klein</code></div>
+<div class="bk-flaeche" style="width:372px"><div class="det"><div class="vorschau-gross"></div><div class="in"><h3>Lüfter: Variante B gegen die Basis</h3><div class="mt">Messung, 16:9</div><div class="kasten">Misst, ob die neue Kurve leiser ist, bei gleicher Temperatur.</div><div class="akt"><button class="kn haupt">Öffnen</button><button class="kn">Im Finder zeigen</button></div></div>
+<div class="dh">Stand<span>2 von 4</span></div><div class="stufen"><div class="stufe ok"><i class="m"><i data-sym="check"></i></i><span>Plan</span><span class="w"></span></div><div class="stufe ok"><i class="m"><i data-sym="check"></i></i><span>Messung</span><span class="w">3 Läufe</span></div><div class="stufe"><i class="m"></i><span>Auswertung</span><span class="w"></span></div><div class="stufe"><i class="m"></i><span>Bericht</span><span class="w"></span></div></div>
+<div class="dr" style="display:flex;gap:14px"><button class="kn leer klein">Im Studio ansehen</button><button class="kn leer klein">Im Finder zeigen</button></div></div></div></section>
+
+<section class="bk"><div><b>Knöpfe und Eingaben</b><p>Knopf 28 px, klein 24 px, leer ohne Fläche, gesperrt blass. Aufnahme mit rotem Punkt. Schalter grün, Regler wie macOS.</p><code>.kn · .kn.haupt · .kn.klein · .kn.leer · .kn.rec i.punkt · [disabled] · .seg b.on · span.sw(.on) · input[type=range]</code></div>
+<div class="bk-flaeche"><div class="bk-reihe"><button class="kn haupt"><i data-sym="plus"></i>Hauptknopf</button><button class="kn">Normal</button><button class="kn klein">Klein</button><button class="kn leer">Leer</button><button class="kn" disabled>Gesperrt</button><button class="kn rec"><i class="punkt"></i>Aufnehmen</button></div>
+<div class="bk-reihe"><div class="seg"><b class="on">Liste</b><b>Raster</b></div><label class="suche" style="width:240px"><i data-sym="search"></i><input placeholder="Suchen"></label><span class="sw on" role="switch" aria-checked="true"></span><span class="sw" role="switch" aria-checked="false"></span><input type="range" value="60" style="width:160px"></div></div></section>
+
+<section class="bk"><div><b>Leer, Fehler, Hinweis</b><p>Leerer Zustand sagt, was fehlt und wie es kommt. Fehler rot getönt, in einfachen Worten, ohne Fachchinesisch.</p><code>.leerzustand (Symbol, b, p) · .fehlerbox b · .hinweis</code></div>
+<div class="bk-flaeche"><div class="leerzustand" style="position:static;padding:22px"><i data-sym="inbox"></i><b>Noch nichts da</b><p>Sobald eine Messung fertig ist, steht sie hier.</p></div><div class="fehlerbox"><b>Lager nicht lesbar</b> Die Engine antwortet nicht. Läuft der Server?</div><div class="hinweis" style="padding:0 12px 12px">Lädt …</div></div></section>
+
+<section class="bk"><div><b>Kontextmenü und Toast</b><p>Rechtsklick-Menü: Einträge 26 px, Löschen rot, gesperrt blass, Trennlinie. Toast: kurze Rückmeldung unten.</p><code>.km button(.rot, .aus) · hr · .toast</code></div>
+<div class="bk-frei" style="display:flex;gap:22px;align-items:flex-start"><div class="km" style="width:220px"><button><i data-sym="play"></i>Öffnen</button><button><i data-sym="folder"></i>Im Finder zeigen</button><hr><button class="aus" aria-disabled="true"><i data-sym="copy"></i>Kopieren</button><button class="rot"><i data-sym="trash-2"></i>Löschen</button></div><div class="toast">Gesichert.</div></div></section>
+
+<section class="bk"><div><b>Blatt (Dialog)</b><p>Hängt von der Kopfleiste herab, mittig, Schleier dahinter. Überschrift 17 px, Text grau, Felder, unten rechts Abbrechen und ein Hauptknopf.</p><code>.web-schleier · .web-blatt h2 · p · .web-feld (label, .web-ein) · .web-knoepfe</code></div>
+<div class="bk-frei"><div class="web-blatt" style="width:560px"><h2>Neues Thema</h2><p>Gib dem Thema einen Namen. Quellen kannst du danach einwerfen.</p><div class="web-feld"><label for="bk-n">Name</label><input class="web-ein" id="bk-n" placeholder="Zum Beispiel: Lüfter leiser"></div><div class="web-knoepfe"><button class="kn">Abbrechen</button><button class="kn haupt">Anlegen</button></div></div></div></section>
+
+<section class="bk"><div><b>Untere Leiste und Pop-up</b><p>Links Statuspunkte (grün, orange wartet, rot Fehler, grau aus), Mitte die Bereiche als Pillen, rechts die Lage. Klick auf einen Punkt öffnet Einzelheiten.</p><code>footer.seiten · .st-l button i(.w, .r, .g) · nav.pages · button.pg(.on) · .pg-t · .pg-zahl · .st-r · .pop h3 · .zl</code></div>
+<div><div class="bk-flaeche"><footer class="seiten" style="position:static"><div class="st-l"><button><i></i><span>Server</span></button><button><i class="w"></i><span>Werkstatt</span></button><button><i class="r"></i><span>Agenten</span></button><button><i class="g"></i><span>Aus</span></button></div><nav class="pages"><button class="pg on"><i data-sym="warehouse"></i><span class="pg-t">Lager</span></button><button class="pg"><i data-sym="hammer"></i><span class="pg-t">Werkstatt</span></button><button class="pg"><i data-sym="bot"></i><span class="pg-t">Agenten</span><span class="pg-zahl">1</span></button></nav><div class="st-r"><button>1 Agent braucht dich</button><button class="ico"><i data-sym="cpu"></i></button></div></footer></div>
+<div class="bk-frei" style="margin-top:10px;width:330px"><div class="pop"><h3>Werkstatt</h3><div class="zl"><span>Arbeiten gerade</span><span>2</span></div><div class="zl lang"><span>Melden</span><span>node werkzeuge/stand.mjs &lt;kennung&gt; "Text"</span></div></div></div></div></section>
+
+<section class="bk"><div><b>Agenten-Kachel</b><p>Live-Wand: Bild oder letzte Schritte oben, Marke „Live“, „Braucht dich“ (orange) oder „Abgebrochen“ (rot), darunter Zustand, Zeit, Titel, letzter Satz.</p><code>.agw-raster · button.agw-k(.arbeitet, .braucht, .fehler) · .agw-b · .agw-ticker · .agw-marke · .agw-i .st i · .wann · b · p</code></div>
+<div class="bk-flaeche" style="padding:12px"><div class="agw-raster"><button class="agw-k braucht"><div class="agw-b"><div class="agw-ticker"><div><span class="z">✓</span>sucht Dateien in ausgabe/tests</div></div><span class="agw-marke braucht"><i></i>Braucht dich</span></div><div class="agw-i"><span class="st"><i></i>Braucht dich · Engine</span><span class="wann">vor 2 min</span><b>Räum die alten Testergebnisse auf</b><p>Soll ich sie vom Mac löschen?</p></div></button><button class="agw-k arbeitet"><div class="agw-b"><div class="agw-ticker"><div><span class="z">✓</span>Basis gemessen</div><div class="jetzt"><span class="z">›</span>misst Variante B, Lauf 2 von 3</div></div><span class="agw-marke"><i></i>Live</span></div><div class="agw-i"><span class="st"><i></i>Arbeitet · Terminal</span><span class="wann">gerade eben</span><b>Miss Variante B gegen die Basis</b><p>misst Variante B, Lauf 2 von 3</p></div></button></div></div></section>
+
+<section class="bk"><div><b>Wahlkarten</b><p>Offene Fragen und Entwurfswahlen der Agenten (Baustein E-019): Bilder groß ansehbar, Knöpfe A/B/C oder Ja/Nein, Empfehlung blau, „Antworten …“ für freien Text. Bleiben stehen, bis jemand antwortet; die Antwort wird erst gespeichert, dann an den Chat und den Wunsch weitergegeben. Agenten legen sie an mit <code>node werkzeuge/frage.mjs neu …</code>. Hier mit erfundenen Fragen; Antworten gehen nirgends hin.</p><code>wahlkarten(element, { adresse, bei, symbol, toast }) · .wk · .wk-karte · .wk-pille(.blau) · public/wahlkarten.css</code></div>
+<div class="bk-flaeche" style="padding:12px"><div id="bk-wahl"></div></div></section>
+
+<script type="module">
+  import { sym } from './symbole.js';
+  import { wahlkarten } from './bausteine/wahlkarten.js';
+  for (const el of document.querySelectorAll('[data-sym]')) el.outerHTML = sym(el.dataset.sym);
+  // Erfundene Fragen für die Wahlkarten (ohne Server: setzen statt holen)
+  const jetzt = Date.now(), frage = (o) => ({ wahl: [], empfehlung: '', bilder: [], wunsch: null, herkunft: { chat: null, von: '' }, status: 'offen', antwort: null, weitergabe: null, zurueckgezogen: null, haengt: false, ...o });
+  wahlkarten(document.getElementById('bk-wahl'), { adresse: '/api/app/fragen-beispiel', symbol: sym }).setzen({
+    offen: [frage({ id: 'beispiel-lueftung', titel: 'Lüfter-Halter', frage: 'Welche Befestigung soll der Halter bekommen?', wahl: [{ k: 'A', text: 'Zwei Schrauben' }, { k: 'B', text: 'Klemme' }, { k: 'C', text: 'Kleben' }], empfehlung: 'A', wunsch: 42, erstellt: jetzt - 25 * 60e3 }),
+      frage({ id: 'beispiel-messung', titel: 'Messreihe', frage: 'Soll ich die Messreihe mit drei Läufen wiederholen?', wahl: [{ k: 'Ja', text: '' }, { k: 'Nein', text: '' }], erstellt: jetzt - 3 * 60e3 })],
+    haengt: [], beantwortet: [frage({ id: 'beispiel-bericht', titel: 'Wochenbericht', frage: 'Bericht als PDF oder als Seite?', wahl: [{ k: 'A', text: 'PDF' }, { k: 'B', text: 'Seite' }], status: 'beantwortet', erstellt: jetzt - 90 * 60e3, antwort: { text: '', wahl: 'B', zeit: jetzt - 60 * 60e3, quelle: 'app' }, weitergabe: { chat: null, wunsch: null } })],
+  });
+</script>
+</body>
+</html>

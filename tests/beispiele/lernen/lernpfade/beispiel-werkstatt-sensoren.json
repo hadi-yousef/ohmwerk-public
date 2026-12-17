@@ -1,0 +1,4 @@
+{ "id": "beispiel-werkstatt-sensoren", "titel": "Sensoren", "kurs": "beispiel-werkstatt", "fach": "sensoren", "schritte": [
+ { "nr": "S-01", "titel": "Temperatur mit NTC", "status": "geruest" },
+ { "nr": "S-02", "titel": "Licht mit LDR", "status": "idee" }
+] }

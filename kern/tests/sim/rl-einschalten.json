@@ -1,0 +1,38 @@
+{
+  "beschreibung": "RL-Einschaltvorgang (RECHENWERK.md Abschnitt 8)",
+  "formel": "i(t) = (U / R) * (1 - exp(-t * R / L)), tau = L / R = 0.1 ms",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 0, "quelle": "annahme", "hinweis": "Prüfwert" } },
+        "signal": { "art": "puls", "u1": 0, "u2": 5, "td": 0, "tr": 1e-9, "tf": 1e-9, "pw": 1, "per": 2 }
+      },
+      {
+        "id": "R1",
+        "modell": "widerstand",
+        "pins": { "1": "B1.+" },
+        "werte": { "R": { "wert": 100, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "L1",
+        "modell": "spule",
+        "pins": { "1": "R1.2", "2": "B1.-" },
+        "werte": { "L": { "wert": 0.01, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": {
+    "art": "tran",
+    "t_stop": 0.0005,
+    "t_schritt": 5e-6,
+    "verfahren": "trapez",
+    "start": "arbeitspunkt"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "bauteile": [
+      {
+        "id": "B1",
+        "modell": "spannungsquelle",
+        "werte": {
+          "U": {
+            "wert": 6,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "VIN",
+        "modell": "spannungsquelle",
+        "pins": {
+          "-": "B1.-"
+        },
+        "werte": {
+          "U": {
+            "wert": 0.05,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "RL",
+        "modell": "widerstand",
+        "pins": {
+          "2": "B1.-"
+        },
+        "werte": {
+          "R": {
+            "wert": 1000000,
+            "quelle": "annahme",
+            "hinweis": "Prüfwert"
+          }
+        }
+      },
+      {
+        "id": "U1",
+        "typ": "lm386-dip8",
+        "modell": "ic",
+        "pins": {
+          "2": "B1.-",
+          "3": "VIN.+",
+          "4": "B1.-",
+          "5": "RL.1",
+          "6": "B1.+"
+        },
+        "werte": {
+          "I_ruhe": {
+            "wert": 0.004,
+            "quelle": "datenblatt",
+            "fundstelle": "Texas Instruments LM386 Low Voltage Audio Power Amplifier (SNAS545C), Electrical Characteristics: Quiescent Current typisch 4 mA (V_S = 6 V, V_IN = 0, max. 8 mA)"
+          },
+          "aufdruck": {
+            "wert": "LM386",
+            "quelle": "aufdruck"
+          }
+        },
+        "versorgung": {
+          "plus": "6",
+          "minus": "4"
+        },
+        "ersatz": {
+          "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023",
+          "elemente": [
+            {
+              "id": "R_in_m",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@2",
+                "2": "@4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Eingangswiderstand R_IN = 50 kΩ an −INPUT gegen GND)"
+                }
+              }
+            },
+            {
+              "id": "R_in_p",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@3",
+                "2": "@4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Eingangswiderstand R_IN = 50 kΩ an +INPUT gegen GND)"
+                }
+              }
+            },
+            {
+              "id": "R_bias_o",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@6",
+                "2": "@7"
+              },
+              "werte": {
+                "R": {
+                  "wert": 15000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Vorspannungsteiler 15 kΩ von V_S nach Pin 7 BYPASS)"
+                }
+              }
+            },
+            {
+              "id": "R_bias_u",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@7",
+                "2": "@4"
+              },
+              "werte": {
+                "R": {
+                  "wert": 15000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Vorspannungsteiler 15 kΩ von Pin 7 BYPASS nach GND für Ruhepunkt V_S/2)"
+                }
+              }
+            },
+            {
+              "id": "R_d1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@7",
+                "2": "#sp"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (hochohmige Differenzbrücke des Makromodells, 50 MΩ << 1/gmin und >> 50 kΩ)"
+                }
+              }
+            },
+            {
+              "id": "R_d2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@2",
+                "2": "#sp"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (hochohmige Differenzbrücke des Makromodells)"
+                }
+              }
+            },
+            {
+              "id": "R_d3",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@3",
+                "2": "#sm"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (hochohmige Differenzbrücke des Makromodells)"
+                }
+              }
+            },
+            {
+              "id": "R_d4",
+              "modell": "widerstand",
+              "pins": {
+                "1": "#drv",
+                "2": "#sm"
+              },
+              "werte": {
+                "R": {
+                  "wert": 50000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (hochohmige Differenzbrücke des Makromodells)"
+                }
+              }
+            },
+            {
+              "id": "U_diff",
+              "modell": "opv",
+              "pins": {
+                "+": "#sp",
+                "-": "#sm",
+                "aus": "#drv",
+                "V+": "@6",
+                "V-": "@4"
+              },
+              "werte": {
+                "A_OL": {
+                  "wert": 1000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (idealisierte Differenz-Eingangsstufe des Makromodells, Stromrückführung über V_S/GND)"
+                },
+                "GBW": {
+                  "wert": 100000000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Eingangsstufe breitbandig gegenüber 300-kHz-Endstufenpol)"
+                },
+                "R_aus": {
+                  "wert": 0,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Treiberknoten der Gegenkopplungskette 150 Ω + 1,35 kΩ)"
+                },
+                "U_aus_min": {
+                  "wert": 0,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (innerer Knoten liegt bei V_S/2, keine vorzeitige Klemmung)"
+                },
+                "U_aus_max": {
+                  "wert": 0,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (innerer Knoten liegt bei V_S/2, keine vorzeitige Klemmung)"
+                },
+                "I_ruhe": {
+                  "wert": 0,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Ruhestrom 4 mA wird über Vorspannungsteiler und Endstufe U_out abgebildet)"
+                }
+              }
+            },
+            {
+              "id": "R_g1",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@1",
+                "2": "@8"
+              },
+              "werte": {
+                "R": {
+                  "wert": 1350,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Verstärkungswiderstand 1,35 kΩ zwischen Pin 1 und Pin 8)"
+                }
+              }
+            },
+            {
+              "id": "R_g2",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@8",
+                "2": "#drv"
+              },
+              "werte": {
+                "R": {
+                  "wert": 150,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Verstärkungswiderstand 150 Ω an Pin 8)"
+                }
+              }
+            },
+            {
+              "id": "R_f",
+              "modell": "widerstand",
+              "pins": {
+                "1": "@5",
+                "2": "@1"
+              },
+              "werte": {
+                "R": {
+                  "wert": 30000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (wirksamer Gegenkopplungswiderstand 2 × 15 kΩ der Gegentakt-Spiegelstufe: A_V = 30 kΩ / 1,5 kΩ = 20 offen, 30 kΩ / 150 Ω = 200 gebrückt)"
+                }
+              }
+            },
+            {
+              "id": "U_out",
+              "modell": "opv",
+              "pins": {
+                "+": "@7",
+                "-": "@1",
+                "aus": "@5",
+                "V+": "@6",
+                "V-": "@4"
+              },
+              "werte": {
+                "A_OL": {
+                  "wert": 100000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (hohe Leerlaufverstärkung der Endstufe für genaue geschlossene Verstärkung 20 bis 200)"
+                },
+                "GBW": {
+                  "wert": 6300000,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Bandbreite BW = 300 kHz typ. bei offenen Pins 1/8, Rückkoppelfaktor 1/21 => GBW = 6,3 MHz, Fig. 6-4 S. 6)"
+                },
+                "R_aus": {
+                  "wert": 1,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Ausgangswiderstand aus Fig. 6-3 S. 6, Ausgangsspannung über Last 8 Ω / 16 Ω / ∞)"
+                },
+                "U_aus_min": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Fig. 6-3 S. 6, R_L = ∞: V_PP ≈ V_S − 1,6 V => ca. 0,8 V Abstand je Schiene)"
+                },
+                "U_aus_max": {
+                  "wert": 0.8,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (Fig. 6-3 S. 6, R_L = ∞: V_PP ≈ V_S − 1,6 V => ca. 0,8 V Abstand je Schiene)"
+                },
+                "I_ruhe": {
+                  "wert": 0.0038,
+                  "quelle": "datenblatt",
+                  "fundstelle": "Texas Instruments, Datenblatt LM386 (SNAS545D), Schematic S. 1, Abschnitte 6.5–6.6 S. 5–6 und Abschnitt 9.2.1.2 S. 10–11, https://www.ti.com/lit/ds/symlink/lm386.pdf, Stand August 2023 (I_Q = 4,0 mA typ. bei V_S = 6 V abzüglich 0,2 mA im 30-kΩ-Vorspannungsteiler = 3,8 mA)"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "analyse": {
+    "art": "op"
+  }
+}

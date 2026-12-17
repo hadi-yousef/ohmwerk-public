@@ -1,0 +1,29 @@
+{
+ "titel": "Prüfstand aufbauen",
+ "art": "Aufbau",
+ "gruppe": "fertig",
+ "zahl": 4,
+ "einheit": "Teile",
+ "beschreibung": "Rahmen, Lüfter, Fühler und Messkarte.",
+ "schritte": [
+  {
+   "name": "Teile",
+   "ok": true
+  },
+  {
+   "name": "Aufbau",
+   "ok": true
+  },
+  {
+   "name": "Probelauf",
+   "ok": true
+  },
+  {
+   "name": "Abgelegt",
+   "ok": true
+  }
+ ],
+ "geaendert": "2026-11-05T14:00:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

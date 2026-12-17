@@ -1,0 +1,26 @@
+{
+ "titel": "Netzteil 24 V: Schaltplan",
+ "art": "Plan",
+ "gruppe": "arbeit",
+ "format": "A4",
+ "zahl": 2,
+ "einheit": "Seiten",
+ "beschreibung": "Trafo, Gleichrichter, Glättung und Regler auf zwei Blättern.",
+ "schritte": [
+  {
+   "name": "Entwurf",
+   "ok": true
+  },
+  {
+   "name": "Prüfung",
+   "ok": false
+  },
+  {
+   "name": "Freigabe",
+   "ok": false
+  }
+ ],
+ "geaendert": "2026-11-08T16:40:00+01:00",
+ "bild": "bild.svg",
+ "beispiel": true
+}

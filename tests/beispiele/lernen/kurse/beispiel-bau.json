@@ -1,0 +1,19 @@
+{
+ "id": "beispiel-bau",
+ "titel": "Beispiel: Bau einer Lichtschranke",
+ "ort": "Beispielbau, erfunden",
+ "quelle": "Erfundenes Beispiel der Vorlage (Bau-Kurs, E-015)",
+ "art": "bau",
+ "jetzt": { "text": "Der Deckel des Gehäuses druckt noch. Danach prüfen, ob die Leuchtdiode in die Öffnung passt.", "schritt": "s2-gehaeuse-drucken", "titel": "Jetzt: wartet auf dich" },
+ "naechster": { "titel": "Einbau und Dauertest", "text": "Platine ins Gehäuse setzen, Netzteil anschließen und die Schranke einen Abend lang beobachten." },
+ "faecher": [
+  { "id": "s0-plan-und-teile", "titel": "0 · Plan und Teile", "lernpfad": "beispiel-bau-s0", "stand": "erledigt", "befund": "Schaltung auf dem Papier fertig, alle Teile liegen bereit." },
+  { "id": "s1-schaltung-aufbauen", "titel": "1 · Schaltung aufbauen", "lernpfad": "beispiel-bau-s1", "stand": "erledigt", "befund": "Die Schranke schaltet auf dem Steckbrett, wenn ein Stift den Strahl unterbricht." },
+  { "id": "s2-gehaeuse-drucken", "titel": "2 · Gehäuse drucken", "lernpfad": "beispiel-bau-s2", "stand": "laeuft", "standText": "Deckel druckt" }
+ ],
+ "termine": [
+  { "datum": "2026-11-08", "von": "18:00", "bis": "18:40", "gegenstand": "0 · Plan und Teile", "fach": "s0-plan-und-teile", "teil": null },
+  { "datum": "2026-11-09", "von": "18:00", "bis": "19:30", "gegenstand": "1 · Schaltung aufbauen", "fach": "s1-schaltung-aufbauen", "teil": null },
+  { "datum": "2026-11-11", "von": "19:00", "bis": "19:20", "gegenstand": "2 · Gehäuse drucken", "fach": "s2-gehaeuse-drucken", "teil": null }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "ohmwerk": 1,
+  "traeger": [],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {}, "werte": {"U": 9}},
+    {"id": "S1", "modell": "taster", "pins": {"1": "B1.+"}, "werte": {}, "zustand": "gedrueckt"},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "S1.4", "2": "B1.-"}, "werte": {"R": 1000}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"strom": "S1", "strom_last": "R1"}
+}

@@ -1,0 +1,53 @@
+{
+  "beschreibung": "Komparator mit offenem Kollektor (Art LM393) mit Pull-up-Widerstand (RECHENWERK.md Abschnitt 5.4)",
+  "formel": "u_+ > u_-: Ausgang hochohmig -> u_aus = V_CC; u_+ < u_-: Ausgang zieht auf V- + U_CE_sat (strombegrenzt auf I_aus_max)",
+  "aufbau": {
+    "ohmwerk": 1,
+    "traeger": [],
+    "bauteile": [
+      {
+        "id": "VCC",
+        "modell": "spannungsquelle",
+        "pins": {},
+        "werte": { "U": { "wert": 5, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "VREF",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VCC.-" },
+        "werte": { "U": { "wert": 2.5, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "VIN",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VCC.-" },
+        "werte": { "U": { "wert": 1.0, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "RP",
+        "modell": "widerstand",
+        "pins": { "1": "VCC.+" },
+        "werte": { "R": { "wert": 1000, "quelle": "annahme", "hinweis": "Prüfwert" } }
+      },
+      {
+        "id": "U1",
+        "modell": "komparator",
+        "pins": {
+          "+": "VIN.+",
+          "-": "VREF.+",
+          "aus": "RP.2",
+          "V+": "VCC.+",
+          "V-": "VCC.-"
+        },
+        "werte": {
+          "A_OL": { "wert": 200000, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "U_CE_sat": { "wert": 0.2, "quelle": "annahme", "hinweis": "Prüfwert" },
+          "I_aus_max": { "wert": 0.02, "quelle": "annahme", "hinweis": "Prüfwert" }
+        }
+      }
+    ],
+    "leitungen": [],
+    "messungen": []
+  },
+  "analyse": { "art": "op" }
+}

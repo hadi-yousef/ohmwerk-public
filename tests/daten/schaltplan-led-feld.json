@@ -1,0 +1,2108 @@
+{
+ "ohmwerk": 1,
+ "titel": "LED-Feld 9 V",
+ "beschreibung": "18 Ketten aus Vorwiderstand und zwei LEDs in Reihe, alle parallel an einem 9-V-Block; füllt alle 63 Spalten beider Hälften.",
+ "erstellt": "2026-12-15T20:56:12.327Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-830",
+   "art": "steckbrett-830",
+   "name": "Steckbrett 830 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "masse": [],
+ "messungen": [],
+ "bauteile": [
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "name": "9-V-Block mit Clip",
+   "lage": {
+    "x": -118,
+    "z": 6,
+    "drehung": 90
+   },
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b1",
+    "2": "S1:b5"
+   }
+  },
+  {
+   "id": "D1",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c5",
+    "K": "S1:c6"
+   }
+  },
+  {
+   "id": "D2",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d6",
+    "K": "S1:d7"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b8",
+    "2": "S1:b12"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b15",
+    "2": "S1:b19"
+   }
+  },
+  {
+   "id": "D5",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c19",
+    "K": "S1:c20"
+   }
+  },
+  {
+   "id": "D6",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d20",
+    "K": "S1:d21"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b22",
+    "2": "S1:b26"
+   }
+  },
+  {
+   "id": "D7",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c26",
+    "K": "S1:c27"
+   }
+  },
+  {
+   "id": "D8",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d27",
+    "K": "S1:d28"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b29",
+    "2": "S1:b33"
+   }
+  },
+  {
+   "id": "R6",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b36",
+    "2": "S1:b40"
+   }
+  },
+  {
+   "id": "D11",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c40",
+    "K": "S1:c41"
+   }
+  },
+  {
+   "id": "D12",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d41",
+    "K": "S1:d42"
+   }
+  },
+  {
+   "id": "R7",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b43",
+    "2": "S1:b47"
+   }
+  },
+  {
+   "id": "D13",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c47",
+    "K": "S1:c48"
+   }
+  },
+  {
+   "id": "D14",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d48",
+    "K": "S1:d49"
+   }
+  },
+  {
+   "id": "R8",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b50",
+    "2": "S1:b54"
+   }
+  },
+  {
+   "id": "R9",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:b57",
+    "2": "S1:b61"
+   }
+  },
+  {
+   "id": "D17",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c61",
+    "K": "S1:c62"
+   }
+  },
+  {
+   "id": "D18",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d62",
+    "K": "S1:d63"
+   }
+  },
+  {
+   "id": "R10",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i1",
+    "2": "S1:i5"
+   }
+  },
+  {
+   "id": "D19",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h5",
+    "K": "S1:h6"
+   }
+  },
+  {
+   "id": "D20",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g6",
+    "K": "S1:g7"
+   }
+  },
+  {
+   "id": "R11",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i8",
+    "2": "S1:i12"
+   }
+  },
+  {
+   "id": "R12",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i15",
+    "2": "S1:i19"
+   }
+  },
+  {
+   "id": "D23",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h19",
+    "K": "S1:h20"
+   }
+  },
+  {
+   "id": "D24",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g20",
+    "K": "S1:g21"
+   }
+  },
+  {
+   "id": "R13",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i22",
+    "2": "S1:i26"
+   }
+  },
+  {
+   "id": "D25",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h26",
+    "K": "S1:h27"
+   }
+  },
+  {
+   "id": "D26",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g27",
+    "K": "S1:g28"
+   }
+  },
+  {
+   "id": "R14",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i29",
+    "2": "S1:i33"
+   }
+  },
+  {
+   "id": "R15",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i36",
+    "2": "S1:i40"
+   }
+  },
+  {
+   "id": "D29",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h40",
+    "K": "S1:h41"
+   }
+  },
+  {
+   "id": "D30",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g41",
+    "K": "S1:g42"
+   }
+  },
+  {
+   "id": "R16",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 510,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 510 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i43",
+    "2": "S1:i47"
+   }
+  },
+  {
+   "id": "D31",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h47",
+    "K": "S1:h48"
+   }
+  },
+  {
+   "id": "D32",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "name": "LED 5 mm grün",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g48",
+    "K": "S1:g49"
+   }
+  },
+  {
+   "id": "R17",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i50",
+    "2": "S1:i54"
+   }
+  },
+  {
+   "id": "R18",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "name": "Widerstand ¼ W, Metallschicht 0207",
+   "werte": {
+    "R": {
+     "wert": 390,
+     "quelle": "annahme",
+     "hinweis": "gewählt für etwa 10 mA: (9 V − U_F beider LEDs) / 390 Ω"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:i57",
+    "2": "S1:i61"
+   }
+  },
+  {
+   "id": "D35",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "name": "LED 5 mm blau",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h61",
+    "K": "S1:h62"
+   }
+  },
+  {
+   "id": "D36",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "name": "LED 5 mm rot",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g62",
+    "K": "S1:g63"
+   }
+  },
+  {
+   "id": "D3",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c12",
+    "K": "S1:c13"
+   }
+  },
+  {
+   "id": "D4",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d13",
+    "K": "S1:d14"
+   }
+  },
+  {
+   "id": "D9",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c33",
+    "K": "S1:c34"
+   }
+  },
+  {
+   "id": "D10",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d34",
+    "K": "S1:d35"
+   }
+  },
+  {
+   "id": "D15",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:c54",
+    "K": "S1:c55"
+   }
+  },
+  {
+   "id": "D16",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:d55",
+    "K": "S1:d56"
+   }
+  },
+  {
+   "id": "D21",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h12",
+    "K": "S1:h13"
+   }
+  },
+  {
+   "id": "D22",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g13",
+    "K": "S1:g14"
+   }
+  },
+  {
+   "id": "D27",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h33",
+    "K": "S1:h34"
+   }
+  },
+  {
+   "id": "D28",
+   "typ": "led-5mm-rot",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "rot",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 1.9,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: typisch bei I_F = 10 mA, höchstens 2,3 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.075,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 75 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113ID, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g34",
+    "K": "S1:g35"
+   }
+  },
+  {
+   "id": "D33",
+   "typ": "led-5mm-gruen",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "gruen",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 2,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: typisch bei I_F = 10 mA, höchstens 2,4 V"
+    },
+    "I_max": {
+     "wert": 0.025,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: DC-Durchlassstrom 25 mA"
+    },
+    "P_max": {
+     "wert": 0.0625,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 62,5 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113GD, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:h54",
+    "K": "S1:h55"
+   }
+  },
+  {
+   "id": "D34",
+   "typ": "led-5mm-blau",
+   "modell": "led",
+   "werte": {
+    "farbe": {
+     "wert": "blau",
+     "quelle": "katalog"
+    },
+    "U_F": {
+     "wert": 3.3,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: typisch bei I_F = 20 mA, höchstens 4,0 V"
+    },
+    "I_max": {
+     "wert": 0.03,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: DC-Durchlassstrom 30 mA"
+    },
+    "P_max": {
+     "wert": 0.12,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 120 mW"
+    },
+    "U_R_max": {
+     "wert": 5,
+     "quelle": "datenblatt",
+     "fundstelle": "Kingbright WP7113QBC/D, S. 2: 5 V"
+    }
+   },
+   "pins": {
+    "A": "S1:g55",
+    "K": "S1:g56"
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:+a50",
+   "nach": "S1:+j50",
+   "farbe": "rot",
+   "laenge_mm": 55.3
+  },
+  {
+   "id": "L2",
+   "von": "S1:-a50",
+   "nach": "S1:-j50",
+   "farbe": "schwarz",
+   "laenge_mm": 49.6
+  },
+  {
+   "id": "L3",
+   "von": "S1:+a2",
+   "nach": "S1:a1",
+   "farbe": "rot",
+   "laenge_mm": 19.1
+  },
+  {
+   "id": "L4",
+   "von": "S1:e7",
+   "nach": "S1:-a5",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L5",
+   "von": "S1:+a5",
+   "nach": "S1:a8",
+   "farbe": "rot",
+   "laenge_mm": 16.5
+  },
+  {
+   "id": "L6",
+   "von": "S1:e14",
+   "nach": "S1:-a10",
+   "farbe": "schwarz",
+   "laenge_mm": 24.3
+  },
+  {
+   "id": "L7",
+   "von": "S1:+a11",
+   "nach": "S1:a15",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L8",
+   "von": "S1:e21",
+   "nach": "S1:-a16",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L9",
+   "von": "S1:+a17",
+   "nach": "S1:a22",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L10",
+   "von": "S1:e28",
+   "nach": "S1:-a22",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L11",
+   "von": "S1:+a23",
+   "nach": "S1:a29",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L12",
+   "von": "S1:e35",
+   "nach": "S1:-a28",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L13",
+   "von": "S1:+a29",
+   "nach": "S1:a36",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L14",
+   "von": "S1:e42",
+   "nach": "S1:-a34",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L15",
+   "von": "S1:+a35",
+   "nach": "S1:a43",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L16",
+   "von": "S1:e49",
+   "nach": "S1:-a40",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L17",
+   "von": "S1:+a40",
+   "nach": "S1:a50",
+   "farbe": "rot",
+   "laenge_mm": 16.5
+  },
+  {
+   "id": "L18",
+   "von": "S1:e56",
+   "nach": "S1:-a45",
+   "farbe": "schwarz",
+   "laenge_mm": 24.3
+  },
+  {
+   "id": "L19",
+   "von": "S1:+a46",
+   "nach": "S1:a57",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L20",
+   "von": "S1:e63",
+   "nach": "S1:-a49",
+   "farbe": "schwarz",
+   "laenge_mm": 26
+  },
+  {
+   "id": "L21",
+   "von": "S1:+j1",
+   "nach": "S1:j1",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L22",
+   "von": "S1:f7",
+   "nach": "S1:-j5",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L23",
+   "von": "S1:+j5",
+   "nach": "S1:j8",
+   "farbe": "rot",
+   "laenge_mm": 16.5
+  },
+  {
+   "id": "L24",
+   "von": "S1:f14",
+   "nach": "S1:-j10",
+   "farbe": "schwarz",
+   "laenge_mm": 24.3
+  },
+  {
+   "id": "L25",
+   "von": "S1:+j11",
+   "nach": "S1:j15",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L26",
+   "von": "S1:f21",
+   "nach": "S1:-j16",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L27",
+   "von": "S1:+j17",
+   "nach": "S1:j22",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L28",
+   "von": "S1:f28",
+   "nach": "S1:-j22",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L29",
+   "von": "S1:+j23",
+   "nach": "S1:j29",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L30",
+   "von": "S1:f35",
+   "nach": "S1:-j28",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L31",
+   "von": "S1:+j29",
+   "nach": "S1:j36",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L32",
+   "von": "S1:f42",
+   "nach": "S1:-j34",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L33",
+   "von": "S1:+j35",
+   "nach": "S1:j43",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L34",
+   "von": "S1:f49",
+   "nach": "S1:-j40",
+   "farbe": "schwarz",
+   "laenge_mm": 24
+  },
+  {
+   "id": "L35",
+   "von": "S1:+j40",
+   "nach": "S1:j50",
+   "farbe": "rot",
+   "laenge_mm": 16.5
+  },
+  {
+   "id": "L36",
+   "von": "S1:f56",
+   "nach": "S1:-j45",
+   "farbe": "schwarz",
+   "laenge_mm": 24.3
+  },
+  {
+   "id": "L37",
+   "von": "S1:+j46",
+   "nach": "S1:j57",
+   "farbe": "rot",
+   "laenge_mm": 16.1
+  },
+  {
+   "id": "L38",
+   "von": "S1:f63",
+   "nach": "S1:-j49",
+   "farbe": "schwarz",
+   "laenge_mm": 26
+  }
+ ],
+ "geaendert": "2026-12-15T21:09:53.519Z",
+ "zuletzt": "R17 geändert"
+}

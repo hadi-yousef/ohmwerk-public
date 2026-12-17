@@ -1,0 +1,5 @@
+{ "id": "beispiel-lernplan-mikrocontroller", "titel": "Mikrocontroller", "kurs": "beispiel-lernplan", "fach": "mikrocontroller", "schritte": [
+ { "nr": "MC-01", "titel": "LED blinken lassen", "status": "fertig" },
+ { "nr": "MC-02", "titel": "Taster entprellen", "status": "idee" },
+ { "nr": "MC-03", "titel": "Sensor über I2C lesen", "status": "idee" }
+] }

@@ -1,0 +1,18 @@
+{
+  "zweck": "Was windows/bauen.ps1 am PC braucht (Baustein E-022 der Bürohengst Engine). Größen und Prüfsummen vom Hersteller, gelesen am 16.11.2026 vom Bürohengst (Kopfzeilen, GitHub- und NuGet-Schnittstelle). Neuere Fassungen: Größe und Prüfsumme neu beim Hersteller lesen.",
+  "node": {
+    "name": "Node.js", "version": "26.13.1", "lizenz": "MIT",
+    "datei": "node-v26.13.1-win-x64.zip", "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip",
+    "bytes": 41166246, "sha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7", "quelle_pruefsumme": "https://nodejs.org/dist/v26.13.1/SHASUMS256.txt"
+  },
+  "webview2": {
+    "name": "Microsoft.Web.WebView2 (SDK)", "version": "1.0.4314.35", "lizenz": "Microsoft, LICENSE.txt im Paket",
+    "datei": "microsoft.web.webview2.1.0.4314.35.nupkg", "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4314.35/microsoft.web.webview2.1.0.4314.35.nupkg",
+    "bytes": 9818548, "sha512_base64": "cOaiVqP3BmQHMnxGpZzANM22tUXgycrisyJHjIGNzIaMsm8iXj7Kx+ceYg+RbYwJtzT009qfcFTocvVLY+ekMw==", "quelle_pruefsumme": "NuGet-Katalog, Eintrag der Version 1.0.4314.35 (packageHash, SHA512), gelesen am 16.11.2026 vom Bürohengst (Baustein E-022)"
+  },
+  "inno": {
+    "name": "Inno Setup", "version": "7.1.1", "lizenz": "Inno Setup License",
+    "datei": "innosetup-7.1.1-x64.exe", "url": "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe",
+    "bytes": 14336568, "sha256": "8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0", "quelle_pruefsumme": "https://api.github.com/repos/jrsoftware/issrc/releases/latest (digest)"
+  }
+}

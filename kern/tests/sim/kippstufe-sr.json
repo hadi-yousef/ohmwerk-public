@@ -1,0 +1,82 @@
+{
+  "aufbau": {
+    "ohmwerk": 1,
+    "titel": "Kippstufe SR (NE555-Stufe) – Wahrheitstafel, Priorität, Ereigniszeit und Flanken",
+    "bauteile": [
+      {
+        "id": "VDD",
+        "modell": "spannungsquelle",
+        "werte": { "U": { "wert": 5.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: V_CC = 5 V" } }
+      },
+      {
+        "id": "VSP",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 0.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "VSM",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 2.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "VRP",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 0.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "VRM",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 3.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "VRST",
+        "modell": "spannungsquelle",
+        "pins": { "-": "VDD.-" },
+        "werte": { "U": { "wert": 5.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "RDIS",
+        "modell": "widerstand",
+        "pins": { "1": "VDD.+", "2": "FF1.DISCH" },
+        "werte": { "R": { "wert": 1000.0, "quelle": "annahme" } }
+      },
+      {
+        "id": "FF1",
+        "modell": "kippstufe",
+        "pins": {
+          "S+": "VSP.+",
+          "S-": "VSM.+",
+          "R+": "VRP.+",
+          "R-": "VRM.+",
+          "RST": "VRST.+",
+          "VDD": "VDD.+",
+          "VSS": "VDD.-"
+        },
+        "werte": {
+          "U_DD_ref": { "wert": 5.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5–6" },
+          "U_OH": { "wert": 3.3, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: V_OH typ. 3,3 V bei V_CC = 5 V, I_OH = -100 mA" },
+          "I_OH": { "wert": -0.1, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6" },
+          "R_OH": { "wert": 8.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: ΔV_OH / ΔI_OH = (13,3 V − 12,5 V) / 100 mA = 8 Ω" },
+          "U_OL": { "wert": 0.15, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: V_OL typ. 0,15 V bei V_CC = 5 V, I_OL = 8 mA" },
+          "I_OL": { "wert": 0.008, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6" },
+          "U_RST": { "wert": 0.7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: V_IT(RESET) typ. 0,7 V" },
+          "U_DISCH_on": { "wert": 0.15, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: DISCH on-state typ. 0,15 V bei I_O = 8 mA, V_CC = 5 V" },
+          "I_DISCH_on": { "wert": 0.008, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5" },
+          "I_DISCH_off": { "wert": 2e-8, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5: DISCH off-state typ. 20 nA bei 15 V" },
+          "U_DISCH_off_ref": { "wert": 15.0, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 5" },
+          "I_ruhe": { "wert": 0.003, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: I_CC typ. 3 mA (Output low, 5 V)" },
+          "I_ruhe_high": { "wert": 0.002, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 6: I_CC typ. 2 mA (Output high, 5 V)" },
+          "t_r": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: t_r typ. 100 ns (20%–80%)" },
+          "t_f": { "wert": 1e-7, "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: t_f typ. 100 ns (80%–20%)" },
+          "flanke_bezug": { "wert": "20_80", "quelle": "datenblatt", "fundstelle": "TI NE555 (SLFS022K), S. 7: 20% to 80%" },
+          "anfangszustand": { "wert": "low", "quelle": "annahme" }
+        }
+      }
+    ]
+  },
+  "analyse": { "art": "op" }
+}

@@ -1,0 +1,7 @@
+{ "id": "beispiel-werkstatt-messen", "titel": "Messen", "kurs": "beispiel-werkstatt", "fach": "messen", "schritte": [
+ { "nr": "M-01", "titel": "Spannung messen am Netzteil", "status": "fertig", "film": "beispiel-spannung", "kurstag": "2026-11-03" },
+ { "nr": "M-02", "titel": "Strom messen: Messgerät in Reihe", "status": "fertig", "kurstag": "2026-11-03" },
+ { "nr": "M-03", "titel": "Widerstand und Durchgang", "status": "skript", "kurstag": "2026-11-10" },
+ { "nr": "M-04", "titel": "Oszilloskop: Rechteck und Sinus", "status": "geruest" },
+ { "nr": "M-05", "titel": "Messfehler und Genauigkeit", "status": "idee" }
+] }

@@ -1,0 +1,14 @@
+{
+  "ohmwerk": 1,
+  "traeger": [
+    {"id": "S1", "art": "streifenraster", "spalten": 10, "reihen": 5, "schnitte": ["x5y2"]}
+  ],
+  "bauteile": [
+    {"id": "B1", "modell": "spannungsquelle", "pins": {"+": "S1:x1y1", "-": "S1:x1y3"}, "werte": {"U": 9}},
+    {"id": "R1", "modell": "widerstand", "pins": {"1": "S1:x2y1", "2": "S1:x2y2"}, "werte": {"R": 1000}},
+    {"id": "R2", "modell": "widerstand", "pins": {"1": "S1:x6y2", "2": "S1:x6y3"}, "werte": {"R": 1000}}
+  ],
+  "leitungen": [],
+  "messungen": [],
+  "erwartet": {"kein_strom": "R2"}
+}

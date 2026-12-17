@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#1c1c1e"/>
+<ellipse cx="320" cy="300" rx="230" ry="26" fill="#000" opacity=".35"/>
+<g stroke="#aeaeb2" stroke-width="10" stroke-linecap="round" fill="none"><path d="M170 290 L170 110 L320 60 L470 110 L470 290"/><path d="M170 110 L320 160 L470 110 M320 160 L320 300"/></g>
+<g stroke="#8e8e93" stroke-width="10" stroke-linecap="round"><path d="M170 290 L320 300 L470 290"/></g>
+<circle cx="245" cy="210" r="46" fill="#2c2c2e" stroke="#636366" stroke-width="5"/><g fill="#8e8e93"><ellipse cx="245" cy="186" rx="9" ry="22" transform="rotate(0 245 210)"/><ellipse cx="245" cy="186" rx="9" ry="22" transform="rotate(72 245 210)"/><ellipse cx="245" cy="186" rx="9" ry="22" transform="rotate(144 245 210)"/><ellipse cx="245" cy="186" rx="9" ry="22" transform="rotate(216 245 210)"/><ellipse cx="245" cy="186" rx="9" ry="22" transform="rotate(288 245 210)"/></g><circle cx="245" cy="210" r="8" fill="#d1d1d6"/>
+<rect x="378" y="186" width="44" height="30" rx="5" fill="#30d158"/><path d="M400 216 C 400 250, 340 240, 300 262" stroke="#ff9f0a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="#8e8e93" font-size="13"><text x="400" y="178" text-anchor="middle">Fühler</text></g></svg>

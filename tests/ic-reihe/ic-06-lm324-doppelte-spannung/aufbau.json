@@ -1,0 +1,375 @@
+{
+ "ohmwerk": 1,
+ "titel": "IC 06 · LM324 – Doppelte Spannung",
+ "beschreibung": "U8 aus test4. Ein Verstärker verdoppelt die Spannung, die übrigen puffern den Eingang.",
+ "erstellt": "2026-12-16T09:08:29.060Z",
+ "traeger": [
+  {
+   "id": "S1",
+   "typ": "steckbrett-400",
+   "art": "steckbrett-400",
+   "name": "Steckbrett 400 Kontakte",
+   "lage": {
+    "x": 0,
+    "z": 0,
+    "drehung": 0
+   }
+  }
+ ],
+ "bauteile": [
+  {
+   "id": "U1",
+   "typ": "lm324-dip14",
+   "modell": "verbinder",
+   "werte": {},
+   "pins": {
+    "1": "S1:f17",
+    "2": "S1:f18",
+    "3": "S1:f19",
+    "4": "S1:f20",
+    "5": "S1:f21",
+    "6": "S1:f22",
+    "7": "S1:f23",
+    "8": "S1:e23",
+    "9": "S1:e22",
+    "10": "S1:e21",
+    "11": "S1:e20",
+    "12": "S1:e19",
+    "13": "S1:e18",
+    "14": "S1:e17"
+   }
+  },
+  {
+   "id": "R1",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a2",
+    "2": "S1:a6"
+   }
+  },
+  {
+   "id": "R2",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:c6",
+    "2": "S1:c10"
+   }
+  },
+  {
+   "id": "R3",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:a10",
+    "2": "S1:a14"
+   }
+  },
+  {
+   "id": "R4",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:j13",
+    "2": "S1:j17"
+   }
+  },
+  {
+   "id": "R5",
+   "typ": "widerstand-0207",
+   "modell": "widerstand",
+   "werte": {
+    "R": {
+     "wert": 10000,
+     "quelle": "katalog",
+     "fundstelle": "Inventar 3e269f, Widerstand 10 kΩ"
+    },
+    "P_max": {
+     "wert": 0.25,
+     "quelle": "datenblatt",
+     "fundstelle": "Yageo MFR (V.4 2024), S. 3: MFR-25 ¼ W"
+    },
+    "toleranz": {
+     "wert": 0.01,
+     "quelle": "aufdruck",
+     "hinweis": "brauner Toleranzring = ±1 %",
+     "fundstelle": "Yageo MFR, S. 1: F = ±1 %"
+    }
+   },
+   "pins": {
+    "1": "S1:h9",
+    "2": "S1:h13"
+   }
+  },
+  {
+   "id": "C1",
+   "typ": "kerko",
+   "modell": "kondensator",
+   "werte": {
+    "C": {
+     "wert": 1e-7,
+     "quelle": "aufdruck",
+     "hinweis": "Aufdruck 104 = 100 nF"
+    },
+    "U_max": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Nennspannung steht nicht auf dem Teil, aus dem Datenblatt eintragen"
+    }
+   },
+   "pins": {
+    "1": "S1:h24",
+    "2": "S1:h26"
+   }
+  },
+  {
+   "id": "B1",
+   "typ": "batterie-9v",
+   "modell": "spannungsquelle",
+   "werte": {
+    "U": {
+     "wert": 9,
+     "quelle": "aufdruck",
+     "hinweis": "Nennspannung; frisch gemessen meist anders, dann Messwert eintragen"
+    },
+    "R_i": {
+     "wert": null,
+     "quelle": "offen",
+     "hinweis": "Innenwiderstand unbekannt: Quelle gilt als ideal"
+    }
+   },
+   "pins": {
+    "+": "S1:+a1",
+    "-": "S1:-a1"
+   },
+   "lage": {
+    "x": -64.5,
+    "y": 0,
+    "z": 0,
+    "drehung": 90
+   }
+  }
+ ],
+ "leitungen": [
+  {
+   "id": "L1",
+   "von": "S1:b2",
+   "nach": "S1:+a2",
+   "farbe": "rot",
+   "laenge_mm": 21.8
+  },
+  {
+   "id": "L2",
+   "von": "S1:b14",
+   "nach": "S1:-a11",
+   "farbe": "schwarz",
+   "laenge_mm": 19.9
+  },
+  {
+   "id": "L3",
+   "von": "S1:b10",
+   "nach": "S1:i19",
+   "farbe": "blau",
+   "laenge_mm": 51.5
+  },
+  {
+   "id": "L4",
+   "von": "S1:i13",
+   "nach": "S1:h18",
+   "farbe": "violett",
+   "laenge_mm": 26
+  },
+  {
+   "id": "L5",
+   "von": "S1:j9",
+   "nach": "S1:-j7",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L6",
+   "von": "S1:h17",
+   "nach": "S1:j28",
+   "farbe": "gruen",
+   "laenge_mm": 45.5
+  },
+  {
+   "id": "L7",
+   "von": "S1:h19",
+   "nach": "S1:h21",
+   "farbe": "blau",
+   "laenge_mm": 13.6
+  },
+  {
+   "id": "L8",
+   "von": "S1:h22",
+   "nach": "S1:h23",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L9",
+   "von": "S1:d10",
+   "nach": "S1:b19",
+   "farbe": "blau",
+   "laenge_mm": 38.5
+  },
+  {
+   "id": "L10",
+   "von": "S1:a19",
+   "nach": "S1:a21",
+   "farbe": "blau",
+   "laenge_mm": 17.9
+  },
+  {
+   "id": "L11",
+   "von": "S1:b17",
+   "nach": "S1:b18",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L12",
+   "von": "S1:b22",
+   "nach": "S1:b23",
+   "farbe": "violett",
+   "laenge_mm": 11.3
+  },
+  {
+   "id": "L13",
+   "von": "S1:-a25",
+   "nach": "S1:-j25",
+   "farbe": "schwarz",
+   "laenge_mm": 46.6
+  },
+  {
+   "id": "L14",
+   "von": "S1:+a24",
+   "nach": "S1:+j24",
+   "farbe": "rot",
+   "laenge_mm": 54.4
+  },
+  {
+   "id": "L15",
+   "von": "S1:j24",
+   "nach": "S1:+j20",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  },
+  {
+   "id": "L16",
+   "von": "S1:j26",
+   "nach": "S1:-j21",
+   "farbe": "schwarz",
+   "laenge_mm": 15
+  },
+  {
+   "id": "L17",
+   "von": "S1:a20",
+   "nach": "S1:-a17",
+   "farbe": "schwarz",
+   "laenge_mm": 17.7
+  },
+  {
+   "id": "L18",
+   "von": "S1:j20",
+   "nach": "S1:+j17",
+   "farbe": "rot",
+   "laenge_mm": 17.6
+  }
+ ],
+ "messungen": [],
+ "masse": [],
+ "geaendert": "2026-12-16T09:09:12.924Z",
+ "zuletzt": "Doku ergänzt",
+ "feldbuch": {
+  "stufe": "steckbrett",
+  "projekt": "ICs aus test4",
+  "schritt": "Der erste Verstärker verdoppelt 3 V auf ideal 6 V.",
+  "naechstes": "R4 und R5 bilden die Gegenkopplung. Den blauen Eingang mit dem grünen Ausgang vergleichen."
+ },
+ "doku": {
+  "hinweise": {
+   "00": "R1 bis R3 teilen die Batteriespannung in drei gleiche Abschnitte.",
+   "L3": "3 V an Pin 3.",
+   "L4": "R4 kommt vom Ausgang, R5 führt nach Masse. Ihr Mittelpunkt liegt an Pin 2.",
+   "L6": "Der grüne Ausgang ist an i28 abgreifbar.",
+   "L7": "Die übrigen drei Verstärker arbeiten als Folger desselben Signals."
+  },
+  "notiz": "R3 erhält 9 V × 10 kΩ / 30 kΩ = 3 V. Mit R4 = R5 = 10 kΩ ergibt sich ideal 1 + R4/R5 = 2. Der Ausgang liefert dann 2 × 3 V = 6 V. Der Kern kann die aktive Gegenkopplung nicht berechnen. TI LM324, Pinbelegung S. 3 https://www.ti.com/lit/ds/symlink/lm324.pdf\nIC laut Inventar ohne Bestand. Reines Steckmodell ohne elektrische IC-Funktion. Vor einem realen Aufbau Spannungsfestigkeit von C1 und genaue Variante prüfen.",
+  "version": 1
+ }
+}

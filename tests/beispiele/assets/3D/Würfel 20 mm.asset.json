@@ -1,0 +1,9 @@
+{
+ "name": "Würfel 20 mm",
+ "art": "Prüfkörper",
+ "unter": "Beispiel · STL in Millimetern",
+ "beschreibung": "Erfundenes Beispiel der Referenz-Engine: ein Würfel mit 20 mm Kante, wie er zum Einmessen eines 3D-Druckers dient. Auf der Bühne drehen und zoomen, rechts eine Ansicht wählen oder ihn in Blender öffnen.",
+ "masse": [["Kante", "20 mm"], ["Fläche je Seite", "400 mm²"], ["Rauminhalt", "8 cm³"]],
+ "verwendet": ["Beispiel: Prüfstand-Aufbau (Lager)"],
+ "farbe": "#b9bdc5"
+}
